@@ -1,12 +1,12 @@
 name: Deploy to Cloudflare
 
 on:
-  # Manual deploy. Enter a release version to deploy that release; leave it
-  # empty to deploy the branch or tag picked in "Use workflow from".
+  # Manual deploy to production. Enter a release version to deploy that
+  # release; leave it empty to deploy main.
   workflow_dispatch:
     inputs:
       ref:
-        description: Release version to deploy, without the v prefix (for example 1.2.3)
+        description: Release version to deploy, without the v prefix (for example 1.2.3). Empty deploys main.
         required: false
         type: string
 
@@ -47,8 +47,11 @@ jobs:
               exit 1
             fi
             ref="v$INPUT_REF"
-          else
+          elif [ "$GITHUB_REF" = refs/heads/main ]; then
             ref="$GITHUB_REF"
+          else
+            echo "::error::Production deploys come from main or a release version, not $GITHUB_REF."
+            exit 1
           fi
           echo "Deploying $ref"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"

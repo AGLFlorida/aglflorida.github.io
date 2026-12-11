@@ -27,8 +27,8 @@ Cloudflare Worker on the `aglflorida.com` custom domain (`wrangler.jsonc`, respo
 headers in `public/_headers`). There is no `workers.dev` URL.
 
 - Manual: run the workflow from the Actions tab. Enter a release version such as
-  `1.2.3` (no `v` prefix) in `ref`, or leave it empty to deploy the branch or tag
-  picked in "Use workflow from".
+  `1.2.3` (no `v` prefix) in `ref`, or leave it empty to deploy `main`. Any other
+  branch is refused, because every deploy goes to production.
 - Automatic: every Friday it rebuilds the release marked "Latest".
 
 It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository
