@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "aglflorida",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Static export; matches trailingSlash in next.config.ts
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  }
+}

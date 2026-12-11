@@ -20,6 +20,22 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Deploying to Cloudflare
+
+`.github/workflows/deploy-cloudflare.yml` serves the static export from a
+Cloudflare Worker (`wrangler.jsonc`, response headers in `public/_headers`).
+
+- Manual: run the workflow from the Actions tab and pick a branch or tag.
+- Automatic: every Friday it rebuilds the release marked "Latest".
+
+It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository
+secrets. To preview the Worker locally:
+
+```bash
+npm run build
+npx wrangler dev
+```
+
 ## Quality and security gates
 
 These run in CI (`.github/workflows/ci.yml`) and can also be run locally:

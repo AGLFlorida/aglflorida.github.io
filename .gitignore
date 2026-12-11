@@ -62,3 +62,6 @@ SPEC.md
 ralph-loop.local.md
 .mcp.json
 completion-promise.md
+# wrangler
+.wrangler/
+.dev.vars*
