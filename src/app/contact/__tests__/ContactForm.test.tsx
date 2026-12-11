@@ -87,6 +87,7 @@ describe('ContactForm', () => {
       unmount();
 
       expect(turnstile.remove).toHaveBeenCalledWith('widget-1');
+      expect(turnstile.reset).not.toHaveBeenCalled();
     });
 
     it('shows a notice instead of a widget when a production build has no site key', async () => {
@@ -148,25 +149,23 @@ describe('ContactForm', () => {
       );
     });
 
-    it('confirms success and clears the fields', async () => {
+    it('replaces the form with the confirmation after success', async () => {
       const user = await renderReadyForm();
 
       await submit(user);
 
       expect(await screen.findByRole('status')).toBeInTheDocument();
-      expect(screen.getByLabelText(/^name/i)).toHaveValue('');
-      expect(screen.getByLabelText(/^message/i)).toHaveValue('');
+      expect(document.querySelector('form')).toBeNull();
+      expect(screen.getByRole('status')).toHaveFocus();
     });
 
-    it('requires a new token for the next submission', async () => {
+    it('removes the widget after success', async () => {
       const user = await renderReadyForm();
+
       await submit(user);
+
       await screen.findByRole('status');
-      await fillForm(user);
-
-      await submit(user);
-
-      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(turnstile.remove).toHaveBeenCalledWith('widget-1');
     });
 
     it('disables the button while sending', async () => {
@@ -194,6 +193,28 @@ describe('ContactForm', () => {
       expect(screen.queryByRole('status')).not.toBeInTheDocument();
     });
 
+    it('keeps the form and what was typed after a failed send', async () => {
+      fetchMock.mockResolvedValue(reply(false, { ok: false, error: 'Nope.' }));
+      const user = await renderReadyForm();
+
+      await submit(user);
+
+      await screen.findByRole('alert');
+      expect(screen.getByRole('button', { name: /send message/i })).toBeInTheDocument();
+      expect(screen.getByLabelText(/^message/i)).toHaveValue('Hello there');
+    });
+
+    it('needs a fresh token to retry after a failed send', async () => {
+      fetchMock.mockResolvedValue(reply(false, { ok: false }));
+      const user = await renderReadyForm();
+      await submit(user);
+      await screen.findByRole('alert');
+
+      await submit(user);
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
     it('shows an error when the response is not JSON', async () => {
       fetchMock.mockResolvedValue({
         ok: false,
@@ -219,16 +240,15 @@ describe('ContactForm', () => {
     });
 
     it.each([
-      ['a server error', 'alert', () => fetchMock.mockResolvedValue(reply(false, { ok: false }))],
-      ['a network error', 'alert', () => fetchMock.mockRejectedValue(new Error('offline'))],
-      ['success', 'status', () => {}],
-    ])('resets the widget after %s', async (_label, role, arrange) => {
+      ['a server error', () => fetchMock.mockResolvedValue(reply(false, { ok: false }))],
+      ['a network error', () => fetchMock.mockRejectedValue(new Error('offline'))],
+    ])('resets the widget after %s', async (_label, arrange) => {
       arrange();
       const user = await renderReadyForm();
 
       await submit(user);
 
-      await screen.findByRole(role);
+      await screen.findByRole('alert');
       expect(turnstile.reset).toHaveBeenCalledWith('widget-1');
     });
   });
