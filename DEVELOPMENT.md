@@ -25,7 +25,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 `.github/workflows/deploy-cloudflare.yml` serves the static export from a
 Cloudflare Worker (`wrangler.jsonc`, response headers in `public/_headers`).
 
-- Manual: run the workflow from the Actions tab and pick a branch or tag.
+- Manual: run the workflow from the Actions tab. Enter a release version such as
+  `1.2.3` (no `v` prefix) in `ref`, or leave it empty to deploy the branch or tag
+  picked in "Use workflow from".
 - Automatic: every Friday it rebuilds the release marked "Latest".
 
 It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository
