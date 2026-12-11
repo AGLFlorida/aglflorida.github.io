@@ -36,6 +36,14 @@ jobs:
         with:
           ref: ${{ steps.release.outputs.tag || github.ref }}
 
+      # Releases older than the Worker config cannot be deployed
+      - name: Require Worker config
+        run: |
+          if [ ! -f wrangler.jsonc ]; then
+            echo '::error::This ref has no wrangler.jsonc, so it cannot be deployed.'
+            exit 1
+          fi
+
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
