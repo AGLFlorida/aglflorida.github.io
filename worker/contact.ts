@@ -2,6 +2,9 @@ import type { Env } from './env';
 
 export const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
+export const MAX_BODY_BYTES = 16 * 1024;
+const SITEVERIFY_TIMEOUT_MS = 5000;
+
 export const LIMITS = {
   name: 100,
   email: 254,
@@ -32,10 +35,37 @@ function field(raw: Record<string, string | undefined>, key: string): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-async function readFields(request: Request): Promise<ContactFields | null> {
+// Content-Length can be absent (chunked bodies), so the cap is enforced while reading bytes
+async function readBody(request: Request): Promise<string | 'too-large'> {
+  if (!request.body) {
+    return '';
+  }
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let received = 0;
+  let text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) {
+      return text + decoder.decode();
+    }
+    received += value.byteLength;
+    if (received > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return 'too-large';
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
+async function readFields(request: Request): Promise<ContactFields | 'too-large' | null> {
+  const text = await readBody(request);
+  if (text === 'too-large') {
+    return 'too-large';
+  }
   let raw: Record<string, string | undefined>;
   try {
-    raw = await request.json();
+    raw = JSON.parse(text);
   } catch {
     return null;
   }
@@ -78,7 +108,11 @@ async function verifyToken(
     body.set('remoteip', ip);
   }
   try {
-    const response = await fetch(SITEVERIFY_URL, { method: 'POST', body });
+    const response = await fetch(SITEVERIFY_URL, {
+      method: 'POST',
+      body,
+      signal: AbortSignal.timeout(SITEVERIFY_TIMEOUT_MS),
+    });
     if (!response.ok) {
       return 'unavailable';
     }
@@ -104,7 +138,14 @@ export async function handleContact(request: Request, env: Env): Promise<Respons
     return json({ ok: false, error: 'Contact form is not configured' }, 503);
   }
 
+  if (Number(request.headers.get('Content-Length')) > MAX_BODY_BYTES) {
+    return json({ ok: false, error: 'Request too large' }, 413);
+  }
+
   const fields = await readFields(request);
+  if (fields === 'too-large') {
+    return json({ ok: false, error: 'Request too large' }, 413);
+  }
   if (!fields) {
     return json({ ok: false, error: 'Invalid request' }, 400);
   }

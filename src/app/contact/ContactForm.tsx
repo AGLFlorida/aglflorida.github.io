@@ -39,6 +39,15 @@ const TURNSTILE_SCRIPT_URL =
 // Turnstile's always-passing dummy key; the server rejects its tokens unless it uses a dummy secret
 const TURNSTILE_DUMMY_SITE_KEY = '1x00000000000000000000AA';
 
+// Without a key, only non-production builds use the dummy key; production shows a notice instead
+function getSiteKey(): string {
+  const key = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  if (key) {
+    return key;
+  }
+  return process.env.NODE_ENV === 'production' ? '' : TURNSTILE_DUMMY_SITE_KEY;
+}
+
 declare global {
   interface Window {
     turnstile?: TurnstileApi;
@@ -57,6 +66,8 @@ export default function ContactForm() {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   // The widget loads on first interaction so visitors who never use the form load nothing
   const [widgetWanted, setWidgetWanted] = useState(false);
+  const siteKey = getSiteKey();
+  const [widgetFailed, setWidgetFailed] = useState(false);
   const widgetContainer = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | undefined>(undefined);
 
@@ -71,10 +82,9 @@ export default function ContactForm() {
 
   useEffect(() => {
     const container = widgetContainer.current;
-    if (!widgetWanted || !container) {
+    if (!widgetWanted || !container || !siteKey) {
       return;
     }
-    const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || TURNSTILE_DUMMY_SITE_KEY;
     let cancelled = false;
 
     const render = () => {
@@ -89,12 +99,17 @@ export default function ContactForm() {
       });
     };
 
+    setWidgetFailed(false);
+    // A failed script element is dropped so the next mount creates a fresh one
+    const onScriptError = () => {
+      script?.remove();
+      setWidgetFailed(true);
+    };
+    let script: HTMLScriptElement | null = null;
     if (window.turnstile) {
       render();
     } else {
-      let script = document.querySelector<HTMLScriptElement>(
-        `script[src="${TURNSTILE_SCRIPT_URL}"]`,
-      );
+      script = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SCRIPT_URL}"]`);
       if (!script) {
         script = document.createElement('script');
         script.src = TURNSTILE_SCRIPT_URL;
@@ -102,16 +117,19 @@ export default function ContactForm() {
         document.head.appendChild(script);
       }
       script.addEventListener('load', render);
+      script.addEventListener('error', onScriptError);
     }
 
     return () => {
       cancelled = true;
+      script?.removeEventListener('load', render);
+      script?.removeEventListener('error', onScriptError);
       if (widgetId.current) {
         window.turnstile?.remove(widgetId.current);
         widgetId.current = undefined;
       }
     };
-  }, [handleToken, widgetWanted]);
+  }, [handleToken, widgetWanted, siteKey]);
 
   // Tokens are single use, so the widget resets after every attempt
   const resetWidget = () => {
@@ -301,7 +319,14 @@ export default function ContactForm() {
         />
         <div className="flex justify-center my-4" aria-live="polite">
           <div>
-            <div ref={widgetContainer} />
+            <div ref={widgetContainer} className="min-h-[65px]" />
+            {(!siteKey || widgetFailed) && (
+              <p className="text-red-600 text-sm mt-1 text-center" role="alert">
+                {siteKey
+                  ? 'Verification could not load. Disable content blockers and reload the page.'
+                  : 'This form is unavailable here. Please use aglflorida.com.'}
+              </p>
+            )}
             {validationErrors.captcha && (
               <p className="text-red-600 text-sm mt-1 text-center" role="alert">
                 {validationErrors.captcha}
@@ -312,7 +337,7 @@ export default function ContactForm() {
         <button
           type="submit"
           className="w-full bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 hover:shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          disabled={status === 'sending'}
+          disabled={status === 'sending' || !siteKey}
           aria-busy={status === 'sending'}
         >
           {status === 'sending' ? (

@@ -34,12 +34,17 @@ describe('ContactForm', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    jest.restoreAllMocks();
     window.turnstile = turnstile;
     fetchMock = jest.fn().mockResolvedValue(reply(true, { ok: true }));
     global.fetch = fetchMock;
   });
 
   afterEach(() => {
+    jest.restoreAllMocks();
+    for (const script of document.querySelectorAll('script[src*="turnstile"]')) {
+      script.remove();
+    }
     delete window.turnstile;
     global.fetch = realFetch;
   });
@@ -82,6 +87,32 @@ describe('ContactForm', () => {
       unmount();
 
       expect(turnstile.remove).toHaveBeenCalledWith('widget-1');
+    });
+
+    it('shows a notice instead of a widget when a production build has no site key', async () => {
+      jest.replaceProperty(process.env, 'NODE_ENV', 'production');
+      render(<ContactForm />);
+
+      await userEvent.setup().click(screen.getByLabelText(/^name/i));
+
+      expect(screen.getByRole('alert')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /send message/i })).toBeDisabled();
+      expect(turnstile.render).not.toHaveBeenCalled();
+      expect(document.querySelector('script[src*="turnstile"]')).toBeNull();
+    });
+
+    it('shows a notice when the Turnstile script fails to load', async () => {
+      delete window.turnstile;
+      render(<ContactForm />);
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+
+      await userEvent.setup().click(screen.getByLabelText(/^name/i));
+      const script = document.querySelector('script[src*="turnstile"]');
+      act(() => {
+        script?.dispatchEvent(new Event('error'));
+      });
+
+      expect(screen.getByRole('alert')).toBeInTheDocument();
     });
 
     it.each(['expired-callback', 'error-callback'] as const)(
