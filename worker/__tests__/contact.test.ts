@@ -236,6 +236,16 @@ describe('handleContact', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it('counts bytes, not characters, against the size cap', async () => {
+    const { env, send } = makeEnv();
+    const padded = { ...validBody, message: '\u20ac'.repeat(MAX_BODY_BYTES / 2) };
+
+    const response = await handleContact(post(padded), env);
+
+    expect(response.status).toBe(413);
+    expect(send).not.toHaveBeenCalled();
+  });
+
   it('accepts a body declaring exactly the size cap', async () => {
     mockSiteverify({ success: true });
     const { env } = makeEnv();

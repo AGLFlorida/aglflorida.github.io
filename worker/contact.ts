@@ -35,10 +35,32 @@ function field(raw: Record<string, string | undefined>, key: string): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-// Content-Length can be absent (chunked bodies), so the cap is enforced on the text too
+// Content-Length can be absent (chunked bodies), so the cap is enforced while reading bytes
+async function readBody(request: Request): Promise<string | 'too-large'> {
+  if (!request.body) {
+    return '';
+  }
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let received = 0;
+  let text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) {
+      return text + decoder.decode();
+    }
+    received += value.byteLength;
+    if (received > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return 'too-large';
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
 async function readFields(request: Request): Promise<ContactFields | 'too-large' | null> {
-  const text = await request.text();
-  if (text.length > MAX_BODY_BYTES) {
+  const text = await readBody(request);
+  if (text === 'too-large') {
     return 'too-large';
   }
   let raw: Record<string, string | undefined>;

@@ -99,7 +99,12 @@ export default function ContactForm() {
       });
     };
 
-    const onScriptError = () => setWidgetFailed(true);
+    setWidgetFailed(false);
+    // A failed script element is dropped so the next mount creates a fresh one
+    const onScriptError = () => {
+      script?.remove();
+      setWidgetFailed(true);
+    };
     let script: HTMLScriptElement | null = null;
     if (window.turnstile) {
       render();
@@ -332,7 +337,7 @@ export default function ContactForm() {
         <button
           type="submit"
           className="w-full bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 hover:shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          disabled={status === 'sending'}
+          disabled={status === 'sending' || !siteKey}
           aria-busy={status === 'sending'}
         >
           {status === 'sending' ? (

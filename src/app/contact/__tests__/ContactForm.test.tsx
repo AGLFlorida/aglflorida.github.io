@@ -41,6 +41,7 @@ describe('ContactForm', () => {
   });
 
   afterEach(() => {
+    jest.restoreAllMocks();
     for (const script of document.querySelectorAll('script[src*="turnstile"]')) {
       script.remove();
     }
@@ -95,6 +96,7 @@ describe('ContactForm', () => {
       await userEvent.setup().click(screen.getByLabelText(/^name/i));
 
       expect(screen.getByRole('alert')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /send message/i })).toBeDisabled();
       expect(turnstile.render).not.toHaveBeenCalled();
       expect(document.querySelector('script[src*="turnstile"]')).toBeNull();
     });
