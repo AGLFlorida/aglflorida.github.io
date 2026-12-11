@@ -55,7 +55,8 @@ Production needs:
 - The sender domain onboarded to Email Service. Do not enable Email Routing on the apex.
 
 To try it locally, create `.dev.vars` (ignored by git) with Turnstile's dummy secret, which
-accepts the dummy site key the form falls back to. `wrangler dev` simulates the email and
+accepts Turnstile's dummy site key (`1x00000000000000000000AA`). `next dev` falls back to that key;
+a production build (`npm run build`) does not, so build with `NEXT_PUBLIC_TURNSTILE_SITE_KEY` set to it. `wrangler dev` simulates the email and
 logs it instead of sending:
 
 ```

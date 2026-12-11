@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { handleContact, LIMITS, SITEVERIFY_URL } from '../contact';
+import { handleContact, LIMITS, MAX_BODY_BYTES, SITEVERIFY_URL } from '../contact';
 import type { Env } from '../env';
 
 const SECRET = 'test-secret';
@@ -208,6 +208,53 @@ describe('handleContact', () => {
 
     expect(response.status).toBe(400);
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it('rejects a request that declares an oversized body', async () => {
+    const fetchMock = mockSiteverify({ success: true });
+    const { env, send } = makeEnv();
+
+    const response = await handleContact(
+      post(validBody, { 'Content-Length': String(MAX_BODY_BYTES + 1) }),
+      env,
+    );
+
+    expect(response.status).toBe(413);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('rejects an oversized body that declares no length', async () => {
+    const fetchMock = mockSiteverify({ success: true });
+    const { env, send } = makeEnv();
+    const padded = { ...validBody, message: 'm'.repeat(MAX_BODY_BYTES) };
+
+    const response = await handleContact(post(padded), env);
+
+    expect(response.status).toBe(413);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('accepts a body declaring exactly the size cap', async () => {
+    mockSiteverify({ success: true });
+    const { env } = makeEnv();
+
+    const response = await handleContact(
+      post(validBody, { 'Content-Length': String(MAX_BODY_BYTES) }),
+      env,
+    );
+
+    expect(response.status).toBe(200);
+  });
+
+  it('gives the verification request a timeout signal', async () => {
+    const fetchMock = mockSiteverify({ success: true });
+    const { env } = makeEnv();
+
+    await handleContact(post(validBody), env);
+
+    expect(fetchMock.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal);
   });
 
   it('rejects non-POST methods', async () => {

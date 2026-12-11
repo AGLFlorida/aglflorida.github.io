@@ -1,4 +1,5 @@
 name: Deploy to Cloudflare
+run-name: "Deploy to Cloudflare@${{ inputs.ref }}"
 
 on:
   # Manual deploy to production. Enter a release version to deploy that
@@ -77,6 +78,11 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Require Turnstile site key
+        env:
+          SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+        run: test -n "$SITE_KEY" || { echo 'Set the NEXT_PUBLIC_TURNSTILE_SITE_KEY repository variable'; exit 1; }
 
       - name: Build
         env:
