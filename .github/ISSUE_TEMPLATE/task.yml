@@ -12,7 +12,7 @@ body:
     id: acceptance-criteria
     attributes:
       label: Acceptance criteria
-      value: |
+      placeholder: |
         - [ ]
     validations:
       required: true
