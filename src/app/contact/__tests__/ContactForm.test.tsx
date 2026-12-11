@@ -156,6 +156,7 @@ describe('ContactForm', () => {
 
       expect(await screen.findByRole('status')).toBeInTheDocument();
       expect(document.querySelector('form')).toBeNull();
+      expect(screen.getByRole('status')).toHaveFocus();
     });
 
     it('removes the widget after success', async () => {

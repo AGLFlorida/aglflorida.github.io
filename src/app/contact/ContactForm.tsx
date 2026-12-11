@@ -70,6 +70,7 @@ export default function ContactForm() {
   const [widgetWanted, setWidgetWanted] = useState(false);
   const siteKey = getSiteKey();
   const [widgetFailed, setWidgetFailed] = useState(false);
+  const confirmation = useRef<HTMLParagraphElement>(null);
   const widgetContainer = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | undefined>(undefined);
 
@@ -132,6 +133,13 @@ export default function ContactForm() {
       }
     };
   }, [handleToken, widgetWanted, siteKey, sent]);
+
+  // The form unmounts on success, so focus moves to the confirmation
+  useEffect(() => {
+    if (sent) {
+      confirmation.current?.focus();
+    }
+  }, [sent]);
 
   // Tokens are single use, so the widget resets after every attempt
   const resetWidget = () => {
@@ -205,6 +213,7 @@ export default function ContactForm() {
         const result: { error?: string } = await response.json().catch(() => ({}));
         setErrorMessage(result.error || DEFAULT_ERROR);
         setStatus('error');
+        resetWidget();
         return;
       }
 
@@ -217,7 +226,6 @@ export default function ContactForm() {
       }
       setErrorMessage(DEFAULT_ERROR);
       setStatus('error');
-    } finally {
       resetWidget();
     }
   };
@@ -378,7 +386,7 @@ export default function ContactForm() {
       )}
       <div aria-live="polite" aria-atomic="true">
         {status === 'success' && (
-          <p className="text-green-600" role="status">
+          <p ref={confirmation} tabIndex={-1} className="text-green-600" role="status">
             {success}
           </p>
         )}
