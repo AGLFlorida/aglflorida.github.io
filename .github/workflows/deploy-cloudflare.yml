@@ -42,6 +42,10 @@ jobs:
               echo '::error::ref must be a version like 1.2.3, without the v prefix.'
               exit 1
             fi
+            if ! gh release view "v$INPUT_REF" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              echo "::error::No release v$INPUT_REF exists."
+              exit 1
+            fi
             ref="v$INPUT_REF"
           else
             ref="$GITHUB_REF"
