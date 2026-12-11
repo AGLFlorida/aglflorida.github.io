@@ -23,7 +23,8 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## Deploying to Cloudflare
 
 `.github/workflows/deploy-cloudflare.yml` serves the static export from a
-Cloudflare Worker (`wrangler.jsonc`, response headers in `public/_headers`).
+Cloudflare Worker on the `aglflorida.com` custom domain (`wrangler.jsonc`, response
+headers in `public/_headers`). There is no `workers.dev` URL.
 
 - Manual: run the workflow from the Actions tab. Enter a release version such as
   `1.2.3` (no `v` prefix) in `ref`, or leave it empty to deploy the branch or tag

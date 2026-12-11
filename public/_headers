@@ -7,7 +7,3 @@
 # Filenames are content hashed
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
-
-# Keep workers.dev URLs out of search results
-https://:worker.:subdomain.workers.dev/*
-  X-Robots-Tag: noindex
