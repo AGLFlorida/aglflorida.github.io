@@ -88,6 +88,8 @@ jobs:
       - name: Build with Next.js
         env:
           NEXT_PUBLIC_BASE_URL: ${{ vars.NEXT_PUBLIC_BASE_URL }}
+          # Preview only; production is built by deploy-cloudflare.yml
+          NEXT_PUBLIC_NOINDEX: 'true'
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

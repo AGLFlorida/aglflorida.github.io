@@ -25,6 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       canonical: baseUrl,
     },
+    // Set only on the GitHub Pages preview build
+    ...(process.env.NEXT_PUBLIC_NOINDEX === 'true' && { robots: { index: false, follow: false } }),
     icons: {
       icon: '/favicon.png',
     },
