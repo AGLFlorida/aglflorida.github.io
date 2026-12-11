@@ -1,6 +1,6 @@
 # aglflorida.github.io
 
-[![CI](https://github.com/AGLFlorida/aglflorida.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/AGLFlorida/aglflorida.github.io/actions/workflows/ci.yml)
+[![CI](https://github.com/AGLFlorida/aglflorida.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/AGLFlorida/aglflorida.github.io/actions/workflows/ci.yml) [![Deploy to Cloudflare](https://github.com/AGLFlorida/aglflorida.github.io/actions/workflows/deploy-cloudflare.yml/badge.svg)](https://github.com/AGLFlorida/aglflorida.github.io/actions/workflows/deploy-cloudflare.yml)
 
 Public website for my (very small) business.
 
