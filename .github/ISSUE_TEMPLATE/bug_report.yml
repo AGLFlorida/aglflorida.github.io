@@ -1,0 +1,38 @@
+name: '[Bug] Bug report'
+description: Report something that is broken on the site.
+title: '[Bug] '
+labels:
+  - bug
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What is broken, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      description: For example, Safari on iPhone or Chrome on Windows.
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]

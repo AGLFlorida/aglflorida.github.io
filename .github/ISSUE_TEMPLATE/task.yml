@@ -1,0 +1,23 @@
+name: '[Task] Task / chore'
+description: Work that is not user-facing, such as infrastructure, dependencies, or tooling.
+title: '[Task] '
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs to happen
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Constraints, code pointers, dependencies, open questions.
