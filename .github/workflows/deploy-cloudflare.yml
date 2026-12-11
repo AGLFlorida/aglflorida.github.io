@@ -1,8 +1,14 @@
 name: Deploy to Cloudflare
 
 on:
-  # Manual deploy of whichever branch or tag is picked
+  # Manual deploy. Enter a release version to deploy that release; leave it
+  # empty to deploy the branch or tag picked in "Use workflow from".
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Release version to deploy, without the v prefix (for example 1.2.3)
+        required: false
+        type: string
 
   # Friday 5am EST rebuild of the latest release, so due posts go live
   # without shipping unreleased code.
@@ -22,19 +28,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Find latest release
-        id: release
-        if: github.event_name == 'schedule'
+      - name: Resolve ref to deploy
+        id: ref
         env:
           GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_REF: ${{ inputs.ref }}
         run: |
-          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT_NAME" = schedule ]; then
+            ref=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          elif [ -n "$INPUT_REF" ]; then
+            if ! [[ "$INPUT_REF" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo '::error::ref must be a version like 1.2.3, without the v prefix.'
+              exit 1
+            fi
+            ref="v$INPUT_REF"
+          else
+            ref="$GITHUB_REF"
+          fi
+          echo "Deploying $ref"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - name: Checkout code
         uses: actions/checkout@v7
         with:
-          ref: ${{ steps.release.outputs.tag || github.ref }}
+          ref: ${{ steps.ref.outputs.ref }}
 
       # Releases older than the Worker config cannot be deployed
       - name: Require Worker config
