@@ -1,0 +1,142 @@
+import type { Env } from './env';
+
+export const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+
+export const LIMITS = {
+  name: 100,
+  email: 254,
+  message: 5000,
+} as const;
+
+interface SiteverifyResponse {
+  success?: boolean;
+}
+
+interface ContactFields {
+  name: string;
+  email: string;
+  message: string;
+  website: string;
+  token: string;
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTROL_CHARS = /[\u0000-\u001f\u007f]+/g;
+
+function json(body: { ok: boolean; error?: string }, status: number): Response {
+  return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+}
+
+function field(raw: Record<string, string | undefined>, key: string): string {
+  const value = raw[key];
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+async function readFields(request: Request): Promise<ContactFields | null> {
+  let raw: Record<string, string | undefined>;
+  try {
+    raw = await request.json();
+  } catch {
+    return null;
+  }
+  if (typeof raw !== 'object' || raw === null) {
+    return null;
+  }
+  return {
+    name: field(raw, 'name'),
+    email: field(raw, 'email'),
+    message: field(raw, 'message'),
+    website: field(raw, 'website'),
+    token: field(raw, 'token'),
+  };
+}
+
+function validate(fields: ContactFields): string | null {
+  if (!fields.name || fields.name.length > LIMITS.name) {
+    return 'Name is required and must be at most 100 characters';
+  }
+  if (!EMAIL_PATTERN.test(fields.email) || fields.email.length > LIMITS.email) {
+    return 'A valid email address is required';
+  }
+  if (!fields.message || fields.message.length > LIMITS.message) {
+    return 'Message is required and must be at most 5000 characters';
+  }
+  if (!fields.token) {
+    return 'Verification is required';
+  }
+  return null;
+}
+
+// Any failure, including an unreachable verification service, counts as not verified
+async function verifyToken(
+  secret: string,
+  token: string,
+  ip: string | null,
+): Promise<'ok' | 'rejected' | 'unavailable'> {
+  const body = new URLSearchParams({ secret, response: token });
+  if (ip) {
+    body.set('remoteip', ip);
+  }
+  try {
+    const response = await fetch(SITEVERIFY_URL, { method: 'POST', body });
+    if (!response.ok) {
+      return 'unavailable';
+    }
+    const result: SiteverifyResponse = await response.json();
+    return result.success === true ? 'ok' : 'rejected';
+  } catch {
+    return 'unavailable';
+  }
+}
+
+export async function handleContact(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') {
+    return Response.json(
+      { ok: false, error: 'Method not allowed' },
+      { status: 405, headers: { Allow: 'POST' } },
+    );
+  }
+
+  const secret = env.TURNSTILE_SECRET_KEY;
+  const to = env.CONTACT_TO_EMAIL;
+  const from = env.CONTACT_FROM_EMAIL;
+  if (!secret || !to || !from) {
+    return json({ ok: false, error: 'Contact form is not configured' }, 503);
+  }
+
+  const fields = await readFields(request);
+  if (!fields) {
+    return json({ ok: false, error: 'Invalid request' }, 400);
+  }
+  if (fields.website) {
+    return json({ ok: false, error: 'Invalid request' }, 400);
+  }
+  const problem = validate(fields);
+  if (problem) {
+    return json({ ok: false, error: problem }, 400);
+  }
+
+  const verdict = await verifyToken(secret, fields.token, request.headers.get('CF-Connecting-IP'));
+  if (verdict === 'rejected') {
+    return json({ ok: false, error: 'Verification failed. Please try again.' }, 403);
+  }
+  if (verdict === 'unavailable') {
+    return json({ ok: false, error: 'Verification is unavailable. Please try again.' }, 503);
+  }
+
+  // Strip control characters so header fields cannot be split
+  const safeName = fields.name.replace(CONTROL_CHARS, ' ');
+  try {
+    await env.EMAIL.send({
+      from: { email: from, name: 'AGL Contact Form' },
+      to,
+      subject: `Contact form: ${safeName}`,
+      text: `Name: ${safeName}\nEmail: ${fields.email}\n\n${fields.message}`,
+      replyTo: { email: fields.email, name: safeName },
+    });
+  } catch {
+    return json({ ok: false, error: 'Message could not be sent. Please try again.' }, 502);
+  }
+
+  return json({ ok: true }, 200);
+}
