@@ -44,9 +44,9 @@ export default function AccessibilityPage() {
 
             <h2>Known Limitations</h2>
             <p>
-              Some third-party content or tools (for example, reCAPTCHA on our contact form) may not
-              fully meet our accessibility goals. We continue to evaluate alternatives and
-              improvements.
+              Some third-party content or tools (for example, Cloudflare Turnstile on our contact
+              form) may not fully meet our accessibility goals. We continue to evaluate alternatives
+              and improvements.
             </p>
 
             <h2>Feedback and Contact</h2>

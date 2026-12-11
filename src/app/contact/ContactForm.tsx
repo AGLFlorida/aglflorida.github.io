@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
-import ReCAPTCHA from 'react-google-recaptcha';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface FormData {
   name: string;
@@ -16,27 +15,33 @@ interface ValidationErrors {
   captcha?: string;
 }
 
+interface TurnstileOptions {
+  sitekey: string;
+  callback: (token: string) => void;
+  'expired-callback': () => void;
+  'error-callback': () => void;
+}
+
+interface TurnstileApi {
+  render: (container: HTMLElement, options: TurnstileOptions) => string;
+  reset: (widgetId?: string) => void;
+  remove: (widgetId?: string) => void;
+}
+
 type Status = 'sending' | 'success' | 'error' | null;
 
 const success = "Got it. We'll be in touch within a few business days.";
 
-// Constants moved outside component
-const GOOGLE_FORM_ACTION_URL =
-  'https://docs.google.com/forms/d/1oY3nolFTHpH34NNbIi1DZfJwZYx5-y9Mcyv9bi5KiuQ/formResponse';
-
-const FIELD_ENTRIES = {
-  name: 'entry.1059374314',
-  email: 'entry.1359071833',
-  message: 'entry.1364077543',
-} as const;
-
-const LOCALHOST_HOSTNAMES = ['localhost', '127.0.0.1', '[::1]'];
+const CONTACT_ENDPOINT = '/api/contact';
+const DEFAULT_ERROR = 'Error sending message. Please try again.';
+const TURNSTILE_SCRIPT_URL =
+  'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+// Turnstile's always-passing dummy key; the server rejects its tokens unless it uses a dummy secret
+const TURNSTILE_DUMMY_SITE_KEY = '1x00000000000000000000AA';
 
 declare global {
   interface Window {
-    grecaptcha?: {
-      reset: () => void;
-    };
+    turnstile?: TurnstileApi;
   }
 }
 
@@ -48,14 +53,73 @@ export default function ContactForm() {
   });
 
   const [status, setStatus] = useState<Status>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-  const isLocalhost = useSyncExternalStore(
-    () => () => {},
-    () => LOCALHOST_HOSTNAMES.includes(window.location.hostname),
-    () => false,
-  );
+  // The widget loads on first interaction so visitors who never use the form load nothing
+  const [widgetWanted, setWidgetWanted] = useState(false);
+  const widgetContainer = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | undefined>(undefined);
 
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
+
+  const handleToken = useCallback((token: string | null) => {
+    setCaptchaToken(token);
+    if (token) {
+      setValidationErrors((current) => ({ ...current, captcha: undefined }));
+    }
+  }, []);
+
+  useEffect(() => {
+    const container = widgetContainer.current;
+    if (!widgetWanted || !container) {
+      return;
+    }
+    const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || TURNSTILE_DUMMY_SITE_KEY;
+    let cancelled = false;
+
+    const render = () => {
+      if (cancelled || !window.turnstile || widgetId.current) {
+        return;
+      }
+      widgetId.current = window.turnstile.render(container, {
+        sitekey: siteKey,
+        callback: (token) => handleToken(token),
+        'expired-callback': () => handleToken(null),
+        'error-callback': () => handleToken(null),
+      });
+    };
+
+    if (window.turnstile) {
+      render();
+    } else {
+      let script = document.querySelector<HTMLScriptElement>(
+        `script[src="${TURNSTILE_SCRIPT_URL}"]`,
+      );
+      if (!script) {
+        script = document.createElement('script');
+        script.src = TURNSTILE_SCRIPT_URL;
+        script.async = true;
+        document.head.appendChild(script);
+      }
+      script.addEventListener('load', render);
+    }
+
+    return () => {
+      cancelled = true;
+      if (widgetId.current) {
+        window.turnstile?.remove(widgetId.current);
+        widgetId.current = undefined;
+      }
+    };
+  }, [handleToken, widgetWanted]);
+
+  // Tokens are single use, so the widget resets after every attempt
+  const resetWidget = () => {
+    setCaptchaToken(null);
+    if (widgetId.current) {
+      window.turnstile?.reset(widgetId.current);
+    }
+  };
 
   const validateForm = (): boolean => {
     const errors: ValidationErrors = {};
@@ -74,8 +138,8 @@ export default function ContactForm() {
       errors.message = 'Message is required';
     }
 
-    if (!isLocalhost && !captchaToken) {
-      errors.captcha = 'Please complete the reCAPTCHA verification';
+    if (!captchaToken) {
+      errors.captcha = 'Please complete the verification';
     }
 
     setValidationErrors(errors);
@@ -91,16 +155,10 @@ export default function ContactForm() {
     }
   };
 
-  const handleCaptchaChange = (token: string | null) => {
-    setCaptchaToken(token);
-    if (token && validationErrors.captcha) {
-      setValidationErrors({ ...validationErrors, captcha: undefined });
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('sending');
+    setErrorMessage(null);
     setValidationErrors({});
 
     // Honeypot check
@@ -116,41 +174,44 @@ export default function ContactForm() {
       return;
     }
 
-    const formDataEncoded = new URLSearchParams();
-    formDataEncoded.append(FIELD_ENTRIES.name, formData.name);
-    formDataEncoded.append(FIELD_ENTRIES.email, formData.email);
-    formDataEncoded.append(FIELD_ENTRIES.message, formData.message);
-
     try {
-      await fetch(GOOGLE_FORM_ACTION_URL, {
+      const response = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
-        mode: 'no-cors', // Required for Google Forms
-        body: formDataEncoded,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, website: '', token: captchaToken }),
       });
+
+      if (!response.ok) {
+        const result: { error?: string } = await response.json().catch(() => ({}));
+        setErrorMessage(result.error || DEFAULT_ERROR);
+        setStatus('error');
+        return;
+      }
 
       setStatus('success');
       setFormData({ name: '', email: '', message: '' });
-      setCaptchaToken(null);
-      if (typeof window !== 'undefined') {
-        window.grecaptcha?.reset();
-      }
     } catch (error) {
       // Only log in development
       if (process.env.NODE_ENV === 'development') {
         console.error('Form submission error:', error);
       }
+      setErrorMessage(DEFAULT_ERROR);
       setStatus('error');
+    } finally {
+      resetWidget();
     }
   };
-
-  const recaptchaSiteKey =
-    process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6Lc3-PoqAAAAAOBDfRKS8Es-iqAy3JQ4qWif_kJy';
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-md border border-gray-100">
       <h2 className="font-heading text-h3 font-semibold mb-4">Contact Us</h2>
       <p className="text-m mb-4">Expect to hear back from us within 3-5 business days.</p>
-      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+      <form
+        onSubmit={handleSubmit}
+        onFocus={() => setWidgetWanted(true)}
+        className="space-y-4"
+        noValidate
+      >
         <div>
           <label htmlFor="name" className="block text-sm font-medium">
             Name:{' '}
@@ -239,21 +300,19 @@ export default function ContactForm() {
           style={{ position: 'absolute', left: '-9999px' }}
         />
         <div className="flex justify-center my-4" aria-live="polite">
-          {!isLocalhost && (
-            <div>
-              <ReCAPTCHA sitekey={recaptchaSiteKey} onChange={handleCaptchaChange} />
-              {validationErrors.captcha && (
-                <p className="text-red-600 text-sm mt-1 text-center" role="alert">
-                  {validationErrors.captcha}
-                </p>
-              )}
-            </div>
-          )}
+          <div>
+            <div ref={widgetContainer} />
+            {validationErrors.captcha && (
+              <p className="text-red-600 text-sm mt-1 text-center" role="alert">
+                {validationErrors.captcha}
+              </p>
+            )}
+          </div>
         </div>
         <button
           type="submit"
           className="w-full bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 hover:shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          disabled={status === 'sending' || (!isLocalhost && !captchaToken)}
+          disabled={status === 'sending'}
           aria-busy={status === 'sending'}
         >
           {status === 'sending' ? (
@@ -293,7 +352,7 @@ export default function ContactForm() {
           )}
           {status === 'error' && !Object.keys(validationErrors).length && (
             <p className="text-red-600" role="alert">
-              Error sending message. Please try again.
+              {errorMessage || DEFAULT_ERROR}
             </p>
           )}
         </div>

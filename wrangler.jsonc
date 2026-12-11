@@ -2,13 +2,21 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "aglflorida",
   "compatibility_date": "2026-12-08",
+  "main": "./worker/index.ts",
   "workers_dev": false,
   "preview_urls": false,
   // Production hostname; Cloudflare creates the DNS record on deploy
   "routes": [{ "pattern": "aglflorida.com", "custom_domain": true }],
+  // Sender address on the onboarded domain; CONTACT_TO_EMAIL and TURNSTILE_SECRET_KEY are secrets
+  "vars": { "CONTACT_FROM_EMAIL": "contact@aglflorida.com" },
+  // Contact form mail; sender domain must be onboarded to Email Service
+  "send_email": [{ "name": "EMAIL" }],
   // Static export; matches trailingSlash in next.config.ts
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    // Only the API runs the Worker first; every other path is served from assets
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page",
     "html_handling": "drop-trailing-slash"
   }

@@ -39,6 +39,30 @@ npm run build
 npx wrangler dev
 ```
 
+## Contact form
+
+The form posts to `/api/contact`, handled by the Worker in `worker/` (every other path is
+served from static assets). The Worker checks the honeypot and field lengths, verifies the
+Cloudflare Turnstile token with `siteverify`, then emails the message through the
+Email Service `EMAIL` binding with `Reply-To` set to the sender. Any verification failure
+rejects the message, and nothing is auto-replied.
+
+Production needs:
+
+- `TURNSTILE_SECRET_KEY` and `CONTACT_TO_EMAIL` Worker secrets (`npx wrangler secret put <NAME>`).
+  `CONTACT_TO_EMAIL` must be a verified destination address in Cloudflare.
+- The `NEXT_PUBLIC_TURNSTILE_SITE_KEY` repository variable (the public widget key).
+- The sender domain onboarded to Email Service. Do not enable Email Routing on the apex.
+
+To try it locally, create `.dev.vars` (ignored by git) with Turnstile's dummy secret, which
+accepts the dummy site key the form falls back to. `wrangler dev` simulates the email and
+logs it instead of sending:
+
+```
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+CONTACT_TO_EMAIL=you@example.com
+```
+
 ## Preview on GitHub Pages
 
 `.github/workflows/nextjs.yml` deploys `main` to `https://aglflorida.github.io` as a

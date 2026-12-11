@@ -81,6 +81,7 @@ jobs:
       - name: Build
         env:
           NEXT_PUBLIC_BASE_URL: https://aglflorida.com
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
         run: npm run build
 
       - name: Deploy
