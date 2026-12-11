@@ -1,0 +1,18 @@
+// Port of eslint-plugin-no-unsanitized method: HTML-parsing calls given a non-literal.
+engine biome(1.0)
+language js(typescript,jsx)
+
+or {
+  `$_.insertAdjacentHTML($_, $html)` as $call,
+  `$_.createContextualFragment($html)` as $call,
+  `$_.setHTMLUnsafe($html)` as $call,
+  `$_.parseHTMLUnsafe($html)` as $call,
+  `document.write($html)` as $call,
+  `document.writeln($html)` as $call
+} where {
+  not $html <: JsStringLiteralExpression(),
+  register_diagnostic(
+    span=$call,
+    message="Passing a non-literal to an HTML-parsing method can inject markup; sanitize it first (no-unsanitized/method)."
+  )
+}

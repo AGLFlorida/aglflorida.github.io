@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { SiteInfoNav } from '@/lib/SiteInfoNav';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,12 +24,15 @@ export default function AccessibilityPage() {
           <div className="bg-white p-6 rounded-lg shadow border border-gray-100 prose max-w-none">
             <h2>Our Commitment</h2>
             <p>
-              AGL Consulting LLC is committed to ensuring our website (aglflorida.com) is accessible to people with disabilities. We aim to provide an inclusive experience and to conform to widely adopted accessibility standards where practicable.
+              AGL Consulting LLC is committed to ensuring our website (aglflorida.com) is accessible
+              to people with disabilities. We aim to provide an inclusive experience and to conform
+              to widely adopted accessibility standards where practicable.
             </p>
 
             <h2>Standards and Goals</h2>
             <p>
-              We strive to align our site with the Web Content Accessibility Guidelines (WCAG) at Level AA where feasible. Our efforts include:
+              We strive to align our site with the Web Content Accessibility Guidelines (WCAG) at
+              Level AA where feasible. Our efforts include:
             </p>
             <ul>
               <li>Semantic HTML and clear heading structure</li>
@@ -41,22 +44,25 @@ export default function AccessibilityPage() {
 
             <h2>Known Limitations</h2>
             <p>
-              Some third-party content or tools (for example, reCAPTCHA on our contact form) may not fully meet our accessibility goals. We continue to evaluate alternatives and improvements.
+              Some third-party content or tools (for example, reCAPTCHA on our contact form) may not
+              fully meet our accessibility goals. We continue to evaluate alternatives and
+              improvements.
             </p>
 
             <h2>Feedback and Contact</h2>
             <p>
-              If you encounter barriers on this site or have suggestions for improvement, please contact us via the contact form linked in the footer. We will do our best to respond and, where possible, address the issue.
+              If you encounter barriers on this site or have suggestions for improvement, please
+              contact us via the contact form linked in the footer. We will do our best to respond
+              and, where possible, address the issue.
             </p>
 
             <h2>Updates</h2>
             <p>
-              This accessibility statement may be updated occasionally to reflect changes in our practices or standards. You can find the current version on this page.
+              This accessibility statement may be updated occasionally to reflect changes in our
+              practices or standards. You can find the current version on this page.
             </p>
 
-            <p className="text-sm text-gray-700 mt-8">
-              Last updated: 2/18/2026
-            </p>
+            <p className="text-sm text-gray-700 mt-8">Last updated: 2/18/2026</p>
           </div>
         </div>
       </div>

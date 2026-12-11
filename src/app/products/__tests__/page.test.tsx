@@ -8,8 +8,8 @@ jest.mock('remark', () => ({
 }));
 
 import { render, screen } from '@testing-library/react';
-import ProductsPage from '../page';
 import { getSortedProducts } from '@/lib/getProducts';
+import ProductsPage from '../page';
 
 const mockGetSortedProducts = getSortedProducts as jest.MockedFunction<typeof getSortedProducts>;
 

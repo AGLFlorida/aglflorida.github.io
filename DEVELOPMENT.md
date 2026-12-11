@@ -25,7 +25,8 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 These run in CI (`.github/workflows/ci.yml`) and can also be run locally:
 
 ```bash
-npm run lint          # eslint, including eslint-plugin-security and eslint-plugin-no-unsanitized
+npm run lint          # biome lint and format check, including the security rules in tools/
+npm run lint:fix      # apply biome's safe fixes and formatting
 npm run test
 npm run validate:schemas
 npm run check:unicode
@@ -33,6 +34,9 @@ npm run check:dupes   # jscpd copy-paste detection, see .jscpd.json
 npm run compile
 npm run build
 ```
+
+Regex denial of service (ReDoS) is not checked locally. It is covered by CodeQL
+code scanning on GitHub (`js/redos`, `js/polynomial-redos`).
 
 `nodejsscan` was evaluated and intentionally not adopted: it ships as a Python/pip
 tool with no npm package, and this project is a fully static export (`output:

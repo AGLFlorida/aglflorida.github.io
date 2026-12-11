@@ -9,7 +9,7 @@ jest.mock('remark', () => ({
 
 jest.mock('remark-html', () => jest.fn());
 
-import { getSortedPosts, getPostBySlug, type BlogPost } from '../getPosts';
+import { type BlogPost, getPostBySlug, getSortedPosts } from '../getPosts';
 
 describe('getPosts', () => {
   describe('getSortedPosts', () => {
@@ -75,11 +75,11 @@ describe('getPosts', () => {
       expect(post).toHaveProperty('date');
       expect(post).toHaveProperty('excerpt');
       expect(post).toHaveProperty('contentHtml');
-      expect(typeof post.slug).toBe('string');
-      expect(typeof post.title).toBe('string');
-      expect(typeof post.date).toBe('string');
-      expect(typeof post.excerpt).toBe('string');
-      expect(typeof post.contentHtml).toBe('string');
+      expect(typeof post?.slug).toBe('string');
+      expect(typeof post?.title).toBe('string');
+      expect(typeof post?.date).toBe('string');
+      expect(typeof post?.excerpt).toBe('string');
+      expect(typeof post?.contentHtml).toBe('string');
     });
 
     it('should return the correct post for a given slug', async () => {
@@ -90,12 +90,12 @@ describe('getPosts', () => {
       const post = await getPostBySlug(testPost.slug);
 
       expect(post).toBeDefined();
-      expect(post.slug).toBe(testPost.slug);
-      expect(post.title).toBe(testPost.title);
+      expect(post?.slug).toBe(testPost.slug);
+      expect(post?.title).toBe(testPost.title);
     });
 
-    it('should throw error for non-existent slug', async () => {
-      await expect(getPostBySlug('non-existent-slug-12345')).rejects.toThrow();
+    it('should return null for a non-existent slug', async () => {
+      await expect(getPostBySlug('non-existent-slug-12345')).resolves.toBeNull();
     });
 
     it('should not disable remark-html sanitization when rendering markdown', async () => {

@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useState, useSyncExternalStore } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
+import { useState, useSyncExternalStore } from 'react';
+import ReCAPTCHA from 'react-google-recaptcha';
 
 interface FormData {
   name: string;
@@ -16,17 +16,18 @@ interface ValidationErrors {
   captcha?: string;
 }
 
-type Status = "sending" | "success" | "error" | null;
+type Status = 'sending' | 'success' | 'error' | null;
 
 const success = "Got it. We'll be in touch within a few business days.";
 
 // Constants moved outside component
-const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/1oY3nolFTHpH34NNbIi1DZfJwZYx5-y9Mcyv9bi5KiuQ/formResponse";
+const GOOGLE_FORM_ACTION_URL =
+  'https://docs.google.com/forms/d/1oY3nolFTHpH34NNbIi1DZfJwZYx5-y9Mcyv9bi5KiuQ/formResponse';
 
 const FIELD_ENTRIES = {
-  name: "entry.1059374314",
-  email: "entry.1359071833",
-  message: "entry.1364077543",
+  name: 'entry.1059374314',
+  email: 'entry.1359071833',
+  message: 'entry.1364077543',
 } as const;
 
 const LOCALHOST_HOSTNAMES = ['localhost', '127.0.0.1', '[::1]'];
@@ -41,9 +42,9 @@ declare global {
 
 export default function ContactForm() {
   const [formData, setFormData] = useState<FormData>({
-    name: "",
-    email: "",
-    message: "",
+    name: '',
+    email: '',
+    message: '',
   });
 
   const [status, setStatus] = useState<Status>(null);
@@ -51,7 +52,7 @@ export default function ContactForm() {
   const isLocalhost = useSyncExternalStore(
     () => () => {},
     () => LOCALHOST_HOSTNAMES.includes(window.location.hostname),
-    () => false
+    () => false,
   );
 
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
@@ -60,21 +61,21 @@ export default function ContactForm() {
     const errors: ValidationErrors = {};
 
     if (!formData.name.trim()) {
-      errors.name = "Name is required";
+      errors.name = 'Name is required';
     }
 
     if (!formData.email.trim()) {
-      errors.email = "Email is required";
+      errors.email = 'Email is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errors.email = "Please enter a valid email address";
+      errors.email = 'Please enter a valid email address';
     }
 
     if (!formData.message.trim()) {
-      errors.message = "Message is required";
+      errors.message = 'Message is required';
     }
 
     if (!isLocalhost && !captchaToken) {
-      errors.captcha = "Please complete the reCAPTCHA verification";
+      errors.captcha = 'Please complete the reCAPTCHA verification';
     }
 
     setValidationErrors(errors);
@@ -99,19 +100,19 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("sending");
+    setStatus('sending');
     setValidationErrors({});
 
     // Honeypot check
     const honeypot = (e.currentTarget.elements.namedItem('website') as HTMLInputElement).value;
     if (honeypot) {
-      setStatus("error");
+      setStatus('error');
       return;
     }
 
     // Validate form
     if (!validateForm()) {
-      setStatus("error");
+      setStatus('error');
       return;
     }
 
@@ -122,13 +123,13 @@ export default function ContactForm() {
 
     try {
       await fetch(GOOGLE_FORM_ACTION_URL, {
-        method: "POST",
-        mode: "no-cors", // Required for Google Forms
+        method: 'POST',
+        mode: 'no-cors', // Required for Google Forms
         body: formDataEncoded,
       });
 
-      setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
+      setStatus('success');
+      setFormData({ name: '', email: '', message: '' });
       setCaptchaToken(null);
       if (typeof window !== 'undefined') {
         window.grecaptcha?.reset();
@@ -138,12 +139,12 @@ export default function ContactForm() {
       if (process.env.NODE_ENV === 'development') {
         console.error('Form submission error:', error);
       }
-      setStatus("error");
+      setStatus('error');
     }
   };
 
-  const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || 
-    "6Lc3-PoqAAAAAOBDfRKS8Es-iqAy3JQ4qWif_kJy";
+  const recaptchaSiteKey =
+    process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6Lc3-PoqAAAAAOBDfRKS8Es-iqAy3JQ4qWif_kJy';
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-md border border-gray-100">
@@ -152,7 +153,10 @@ export default function ContactForm() {
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <div>
           <label htmlFor="name" className="block text-sm font-medium">
-            Name: <span className="text-red-600" aria-label="required">*</span>
+            Name:{' '}
+            <span className="text-red-600" aria-hidden="true">
+              *
+            </span>
           </label>
           <input
             id="name"
@@ -162,9 +166,9 @@ export default function ContactForm() {
             onChange={handleChange}
             required
             aria-invalid={!!validationErrors.name}
-            aria-describedby={validationErrors.name ? "name-error" : undefined}
+            aria-describedby={validationErrors.name ? 'name-error' : undefined}
             className={`w-full p-2 border rounded-md ${
-              validationErrors.name ? "border-red-500" : ""
+              validationErrors.name ? 'border-red-500' : ''
             }`}
           />
           {validationErrors.name && (
@@ -175,7 +179,10 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor="email" className="block text-sm font-medium">
-            Email: <span className="text-red-600" aria-label="required">*</span>
+            Email:{' '}
+            <span className="text-red-600" aria-hidden="true">
+              *
+            </span>
           </label>
           <input
             id="email"
@@ -185,9 +192,9 @@ export default function ContactForm() {
             onChange={handleChange}
             required
             aria-invalid={!!validationErrors.email}
-            aria-describedby={validationErrors.email ? "email-error" : undefined}
+            aria-describedby={validationErrors.email ? 'email-error' : undefined}
             className={`w-full p-2 border rounded-md ${
-              validationErrors.email ? "border-red-500" : ""
+              validationErrors.email ? 'border-red-500' : ''
             }`}
           />
           {validationErrors.email && (
@@ -198,7 +205,10 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor="message" className="block text-sm font-medium">
-            Message: <span className="text-red-600" aria-label="required">*</span>
+            Message:{' '}
+            <span className="text-red-600" aria-hidden="true">
+              *
+            </span>
           </label>
           <textarea
             id="message"
@@ -208,9 +218,9 @@ export default function ContactForm() {
             required
             rows={5}
             aria-invalid={!!validationErrors.message}
-            aria-describedby={validationErrors.message ? "message-error" : undefined}
+            aria-describedby={validationErrors.message ? 'message-error' : undefined}
             className={`w-full p-2 border rounded-md ${
-              validationErrors.message ? "border-red-500" : ""
+              validationErrors.message ? 'border-red-500' : ''
             }`}
           />
           {validationErrors.message && (
@@ -231,10 +241,7 @@ export default function ContactForm() {
         <div className="flex justify-center my-4" aria-live="polite">
           {!isLocalhost && (
             <div>
-              <ReCAPTCHA
-                sitekey={recaptchaSiteKey}
-                onChange={handleCaptchaChange}
-              />
+              <ReCAPTCHA sitekey={recaptchaSiteKey} onChange={handleCaptchaChange} />
               {validationErrors.captcha && (
                 <p className="text-red-600 text-sm mt-1 text-center" role="alert">
                   {validationErrors.captcha}
@@ -246,13 +253,14 @@ export default function ContactForm() {
         <button
           type="submit"
           className="w-full bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 hover:shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          disabled={status === "sending" || (!isLocalhost && !captchaToken)}
-          aria-busy={status === "sending"}
+          disabled={status === 'sending' || (!isLocalhost && !captchaToken)}
+          aria-busy={status === 'sending'}
         >
-          {status === "sending" ? (
+          {status === 'sending' ? (
             <span className="flex items-center justify-center">
               <svg
                 className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -274,16 +282,16 @@ export default function ContactForm() {
               Sending...
             </span>
           ) : (
-            "Send Message"
+            'Send Message'
           )}
         </button>
         <div aria-live="polite" aria-atomic="true">
-          {status === "success" && (
+          {status === 'success' && (
             <p className="text-green-600" role="status">
               {success}
             </p>
           )}
-          {status === "error" && !Object.keys(validationErrors).length && (
+          {status === 'error' && !Object.keys(validationErrors).length && (
             <p className="text-red-600" role="alert">
               Error sending message. Please try again.
             </p>

@@ -1,0 +1,14 @@
+// Port of eslint-plugin-security detect-possible-timing-attacks (heuristic, warning only).
+engine biome(1.0)
+language js(typescript,jsx)
+
+or { `$left === $right`, `$left == $right`, `$left !== $right`, `$left != $right` } as $cmp where {
+  or { $left <: r"(?i).*(?:password|secret|token|apikey|api_key|hmac|signature).*", $right <: r"(?i).*(?:password|secret|token|apikey|api_key|hmac|signature).*" },
+  not $left <: or { JsStringLiteralExpression(), `null`, `undefined` },
+  not $right <: or { JsStringLiteralExpression(), `null`, `undefined` },
+  register_diagnostic(
+    span=$cmp,
+    message="Comparing a secret with ===/!= leaks timing; use crypto.timingSafeEqual (security/detect-possible-timing-attacks).",
+    severity="warn"
+  )
+}

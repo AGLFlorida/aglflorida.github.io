@@ -6,26 +6,26 @@
 
 import Ajv, { type ValidateFunction } from 'ajv';
 import addFormats from 'ajv-formats';
-import {
-  generateOrganizationSchema,
-  generatePersonSchema,
-  generateArticleSchema,
-  generateProjectSchema,
-  generateWebsiteSchema,
-  generateFAQSchema,
-} from '../src/lib/schema';
 import { generateBreadcrumbSchemaForPath } from '../src/lib/BreadcrumbSchema';
 import { getSortedPosts } from '../src/lib/getPosts';
-import { getSortedProjects } from '../src/lib/getProjects';
 import { getSortedProducts, isFreeMobileApp } from '../src/lib/getProducts';
+import { getSortedProjects } from '../src/lib/getProjects';
 import {
+  generateArticleSchema,
+  generateFAQSchema,
+  generateOrganizationSchema,
+  generatePersonSchema,
+  generateProjectSchema,
+  generateWebsiteSchema,
+} from '../src/lib/schema';
+import {
+  blogPostingSchema,
+  breadcrumbListSchema,
+  faqPageSchema,
   organizationSchemaDef,
   personSchema,
-  blogPostingSchema,
   softwareApplicationSchema,
-  breadcrumbListSchema,
   webSiteSchema,
-  faqPageSchema,
 } from '../src/lib/schema-definitions';
 
 interface ValidationError {
@@ -56,7 +56,7 @@ function validateSchema(
   schema: unknown,
   validator: ValidateFunction,
   schemaType: string,
-  schemaName: string
+  schemaName: string,
 ): boolean {
   const valid = validator(schema);
   if (!valid && validator.errors) {
@@ -103,14 +103,9 @@ async function main() {
       post.excerpt,
       undefined,
       baseUrl,
-      post.image ? [post.image] : undefined
+      post.image ? [post.image] : undefined,
     );
-    validateSchema(
-      articleSchema,
-      validateBlogPosting,
-      'BlogPosting',
-      `Blog: ${post.slug}`
-    );
+    validateSchema(articleSchema, validateBlogPosting, 'BlogPosting', `Blog: ${post.slug}`);
 
     // Validate breadcrumb schema for blog post
     const breadcrumbSchema = generateBreadcrumbSchemaForPath(`/blog/${post.slug}`);
@@ -118,7 +113,7 @@ async function main() {
       breadcrumbSchema,
       validateBreadcrumbList,
       'BreadcrumbList',
-      `Blog breadcrumb: ${post.slug}`
+      `Blog breadcrumb: ${post.slug}`,
     );
   }
   console.log(`  Validated ${posts.length} blog posts`);
@@ -133,13 +128,13 @@ async function main() {
       project.description,
       url,
       project.applicationCategory || 'MobileApplication',
-      project.operatingSystem || 'iOS, Android'
+      project.operatingSystem || 'iOS, Android',
     );
     validateSchema(
       projectSchema,
       validateSoftwareApplication,
       'SoftwareApplication',
-      `Project: ${project.id}`
+      `Project: ${project.id}`,
     );
 
     // Validate breadcrumb schema for project
@@ -148,7 +143,7 @@ async function main() {
       breadcrumbSchema,
       validateBreadcrumbList,
       'BreadcrumbList',
-      `Project breadcrumb: ${project.id}`
+      `Project breadcrumb: ${project.id}`,
     );
   }
   console.log(`  Validated ${projects.length} projects`);
@@ -164,13 +159,13 @@ async function main() {
       product.description,
       url,
       product.applicationCategory,
-      product.operatingSystem
+      product.operatingSystem,
     );
     validateSchema(
       productSchema,
       validateSoftwareApplication,
       'SoftwareApplication',
-      `Product: ${product.id}`
+      `Product: ${product.id}`,
     );
 
     // Validate breadcrumb schema for product
@@ -179,7 +174,7 @@ async function main() {
       breadcrumbSchema,
       validateBreadcrumbList,
       'BreadcrumbList',
-      `Product breadcrumb: ${product.id}`
+      `Product breadcrumb: ${product.id}`,
     );
   }
   console.log(`  Validated ${freeApps.length} free mobile-app products`);
@@ -188,16 +183,11 @@ async function main() {
   console.log('Validating product FAQ schemas...');
   const productsWithFaq = products.filter(
     (product): product is typeof product & { faq: NonNullable<typeof product.faq> } =>
-      Boolean(product.faq && product.faq.length > 0)
+      Boolean(product.faq && product.faq.length > 0),
   );
   for (const product of productsWithFaq) {
     const faqSchema = generateFAQSchema(product.faq);
-    validateSchema(
-      faqSchema,
-      validateFAQPage,
-      'FAQPage',
-      `Product FAQ: ${product.id}`
-    );
+    validateSchema(faqSchema, validateFAQPage, 'FAQPage', `Product FAQ: ${product.id}`);
   }
   console.log(`  Validated ${productsWithFaq.length} product FAQ schemas`);
 
@@ -210,12 +200,12 @@ async function main() {
       breadcrumbSchema,
       validateBreadcrumbList,
       'BreadcrumbList',
-      `Breadcrumb: ${path}`
+      `Breadcrumb: ${path}`,
     );
   }
 
   // Report results
-  console.log('\n' + '='.repeat(60));
+  console.log(`\n${'='.repeat(60)}`);
   if (errors.length === 0) {
     console.log('All schemas validated successfully!');
     process.exit(0);
@@ -227,7 +217,7 @@ async function main() {
         console.error(`   • ${err.path}: ${err.message}`);
       }
     }
-    console.error('\n' + '='.repeat(60));
+    console.error(`\n${'='.repeat(60)}`);
     process.exit(1);
   }
 }
@@ -236,4 +226,3 @@ main().catch((error) => {
   console.error('Fatal error during validation:', error);
   process.exit(1);
 });
-

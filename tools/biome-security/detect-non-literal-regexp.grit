@@ -1,0 +1,11 @@
+// Port of eslint-plugin-security detect-non-literal-regexp.
+engine biome(1.0)
+language js(typescript,jsx)
+
+or { `new RegExp($pattern, $...)`, `RegExp($pattern, $...)` } as $re where {
+  not $pattern <: JsStringLiteralExpression(),
+  register_diagnostic(
+    span=$re,
+    message="RegExp built from a non-literal pattern can be abused for ReDoS (security/detect-non-literal-regexp)."
+  )
+}

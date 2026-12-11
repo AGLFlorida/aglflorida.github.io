@@ -11,8 +11,8 @@ export default function NotFound() {
     <div className="max-w-2xl mx-auto py-16 px-4 text-center">
       <h1 className="font-heading text-h1 font-bold mb-4">Page not found</h1>
       <p className="text-gray-600 mb-8">
-        The page you are looking for could not be found. It may have been moved
-        or the link might be incorrect.
+        The page you are looking for could not be found. It may have been moved or the link might be
+        incorrect.
       </p>
       <Link
         href="/"

@@ -16,11 +16,11 @@ jest.mock('@/lib/getPosts');
 jest.mock('@/lib/getProducts');
 jest.mock('@/lib/getProjects');
 
-import sitemap from '../sitemap';
 import { getPolicies } from '@/lib/getPolicies';
 import { getSortedPosts } from '@/lib/getPosts';
 import { getSortedProducts } from '@/lib/getProducts';
 import { getSortedProjects } from '@/lib/getProjects';
+import sitemap from '../sitemap';
 
 const mockGetPolicies = getPolicies as jest.MockedFunction<typeof getPolicies>;
 const mockGetSortedPosts = getSortedPosts as jest.MockedFunction<typeof getSortedPosts>;
@@ -44,14 +44,28 @@ describe('sitemap', () => {
       { slug: 'post-1', title: 'Post 1', date: '2025-01-01', excerpt: 'Excerpt 1' },
     ]);
     mockGetSortedProducts.mockResolvedValue([
-      { id: 'product-1', title: 'Product 1', date: '2025-01-01', type: 'mobile-app' as const, description: 'Desc', contentHtml: '' },
+      {
+        id: 'product-1',
+        title: 'Product 1',
+        date: '2025-01-01',
+        type: 'mobile-app' as const,
+        description: 'Desc',
+        contentHtml: '',
+      },
     ]);
     mockGetSortedProjects.mockResolvedValue([
-      { id: 'project-1', title: 'Project 1', date: '2025-01-01', description: 'Desc', contentHtml: '', features: [], technologies: [], links: [] },
+      {
+        id: 'project-1',
+        title: 'Project 1',
+        date: '2025-01-01',
+        description: 'Desc',
+        contentHtml: '',
+        features: [],
+        technologies: [],
+        links: [],
+      },
     ]);
-    mockGetPolicies.mockResolvedValue([
-      { id: 'policy-1', title: 'Policy 1', content: 'Content' },
-    ]);
+    mockGetPolicies.mockResolvedValue([{ id: 'policy-1', title: 'Policy 1', content: 'Content' }]);
 
     const result = await sitemap();
 
@@ -72,7 +86,7 @@ describe('sitemap', () => {
 
     const result = await sitemap();
 
-    const blogPost = result.find(item => item.url === 'https://example.com/blog/my-post');
+    const blogPost = result.find((item) => item.url === 'https://example.com/blog/my-post');
     expect(blogPost).toBeDefined();
     expect(blogPost?.lastModified).toBe('2025-01-01');
     expect(blogPost?.changeFrequency).toBe('monthly');
@@ -83,13 +97,22 @@ describe('sitemap', () => {
     mockGetSortedPosts.mockReturnValue([]);
     mockGetSortedProducts.mockResolvedValue([]);
     mockGetSortedProjects.mockResolvedValue([
-      { id: 'recall-kit', title: 'RecallKit', date: '2025-01-01', description: 'Desc', contentHtml: '', features: [], technologies: [], links: [] },
+      {
+        id: 'recall-kit',
+        title: 'RecallKit',
+        date: '2025-01-01',
+        description: 'Desc',
+        contentHtml: '',
+        features: [],
+        technologies: [],
+        links: [],
+      },
     ]);
     mockGetPolicies.mockResolvedValue([]);
 
     const result = await sitemap();
 
-    const project = result.find(item => item.url === 'https://example.com/projects/recall-kit');
+    const project = result.find((item) => item.url === 'https://example.com/projects/recall-kit');
     expect(project).toBeDefined();
     expect(project?.changeFrequency).toBe('monthly');
     expect(project?.priority).toBe(0.5);
@@ -105,7 +128,9 @@ describe('sitemap', () => {
 
     const result = await sitemap();
 
-    const policy = result.find(item => item.url === 'https://example.com/policies/privacy-policy');
+    const policy = result.find(
+      (item) => item.url === 'https://example.com/policies/privacy-policy',
+    );
     expect(policy).toBeDefined();
     expect(policy?.changeFrequency).toBe('monthly');
     expect(policy?.priority).toBe(0.5);
@@ -119,11 +144,11 @@ describe('sitemap', () => {
 
     const result = await sitemap();
 
-    const about = result.find(item => item.url === 'https://example.com/about');
-    const contact = result.find(item => item.url === 'https://example.com/contact');
-    const privacy = result.find(item => item.url === 'https://example.com/privacy');
-    const security = result.find(item => item.url === 'https://example.com/security');
-    const people = result.find(item => item.url === 'https://example.com/people');
+    const about = result.find((item) => item.url === 'https://example.com/about');
+    const contact = result.find((item) => item.url === 'https://example.com/contact');
+    const privacy = result.find((item) => item.url === 'https://example.com/privacy');
+    const security = result.find((item) => item.url === 'https://example.com/security');
+    const people = result.find((item) => item.url === 'https://example.com/people');
 
     expect(about).toBeDefined();
     expect(about?.changeFrequency).toBe('monthly');
@@ -132,7 +157,7 @@ describe('sitemap', () => {
     expect(privacy).toBeDefined();
     expect(security).toBeDefined();
     expect(people).toBeDefined();
-    
+
     expect(contact?.priority).toBe(0.125);
     expect(privacy?.priority).toBe(0.125);
     expect(security?.priority).toBe(0.125);
@@ -149,24 +174,60 @@ describe('sitemap', () => {
 
     // Should still have static pages
     expect(result.length).toBeGreaterThan(0);
-    expect(result.some(item => item.url === 'https://example.com')).toBe(true);
+    expect(result.some((item) => item.url === 'https://example.com')).toBe(true);
+  });
+
+  it('should emit absolute URLs when the base URL env var is unset', async () => {
+    delete process.env.NEXT_PUBLIC_BASE_URL;
+    mockGetSortedPosts.mockReturnValue([
+      { slug: 'my-post', title: 'My Post', date: '2025-01-01', excerpt: 'Excerpt' },
+    ]);
+    mockGetSortedProducts.mockResolvedValue([]);
+    mockGetSortedProjects.mockResolvedValue([]);
+    mockGetPolicies.mockResolvedValue([]);
+
+    const result = await sitemap();
+
+    expect(result.length).toBeGreaterThan(0);
+    for (const { url } of result) {
+      expect(url).toMatch(/^https:\/\//);
+      expect(url).not.toContain('undefined');
+    }
   });
 
   it('should include products in sitemap', async () => {
     mockGetSortedPosts.mockReturnValue([]);
     mockGetSortedProducts.mockResolvedValue([
-      { id: 'taskflow-app', title: 'TaskFlow Pro', date: '2025-01-15', type: 'mobile-app' as const, description: 'Desc', contentHtml: '' },
-      { id: 'mvp-development', title: 'MVP Development', date: '2025-01-19', type: 'consulting' as const, description: 'Desc', contentHtml: '' },
+      {
+        id: 'taskflow-app',
+        title: 'TaskFlow Pro',
+        date: '2025-01-15',
+        type: 'mobile-app' as const,
+        description: 'Desc',
+        contentHtml: '',
+      },
+      {
+        id: 'mvp-development',
+        title: 'MVP Development',
+        date: '2025-01-19',
+        type: 'consulting' as const,
+        description: 'Desc',
+        contentHtml: '',
+      },
     ]);
     mockGetSortedProjects.mockResolvedValue([]);
     mockGetPolicies.mockResolvedValue([]);
 
     const result = await sitemap();
 
-    const mobileApp = result.find(item => item.url === 'https://example.com/products/taskflow-app');
-    const consulting = result.find(item => item.url === 'https://example.com/products/mvp-development');
-    const productsPage = result.find(item => item.url === 'https://example.com/products');
-    
+    const mobileApp = result.find(
+      (item) => item.url === 'https://example.com/products/taskflow-app',
+    );
+    const consulting = result.find(
+      (item) => item.url === 'https://example.com/products/mvp-development',
+    );
+    const productsPage = result.find((item) => item.url === 'https://example.com/products');
+
     expect(mobileApp).toBeDefined();
     expect(consulting).toBeDefined();
     expect(productsPage).toBeDefined();
@@ -175,4 +236,3 @@ describe('sitemap', () => {
     expect(productsPage?.priority).toBe(0.9);
   });
 });
-

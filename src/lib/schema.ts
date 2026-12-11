@@ -137,11 +137,9 @@ export function generatePersonSchema(baseUrl?: string): PersonSchema {
       name: 'AGL Consulting LLC',
       url: 'https://aglflorida.com',
     },
-    sameAs: [
-      'https://www.linkedin.com/in/brandonshoop/',
-      'https://github.com/aglflorida/',
-    ],
-    description: 'Computer scientist and software generalist working at the intersection of technical product management and hands-on development.',
+    sameAs: ['https://www.linkedin.com/in/brandonshoop/', 'https://github.com/aglflorida/'],
+    description:
+      'Computer scientist and software generalist working at the intersection of technical product management and hands-on development.',
   };
 }
 
@@ -155,12 +153,12 @@ export function generateArticleSchema(
   excerpt?: string,
   dateModified?: string,
   baseUrl?: string,
-  image?: string[]
+  image?: string[],
 ): ArticleSchema {
   const siteUrl = baseUrl || process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
   const logoUrl = `${siteUrl}/siteicon.png`;
   const resolvedImages = (image || [`${siteUrl}/header.jpg`]).map((img) =>
-    img.startsWith('/') ? `${siteUrl}${img}` : img
+    img.startsWith('/') ? `${siteUrl}${img}` : img,
   );
 
   return {
@@ -197,9 +195,9 @@ export function generateArticleSchema(
 export function generateProjectSchema(
   title: string,
   description: string,
-  url: string,
+  _url: string,
   applicationCategory?: string,
-  operatingSystem?: string
+  operatingSystem?: string,
 ): ProjectSchema {
   const schema: ProjectSchema = {
     '@context': 'https://schema.org',

@@ -8,9 +8,9 @@ jest.mock('remark', () => ({
 
 jest.mock('remark-html', () => jest.fn());
 
+import fs from 'node:fs';
+import path from 'node:path';
 import { getPolicies, getPolicyById, type Policy } from '../getPolicies';
-import fs from 'fs';
-import path from 'path';
 
 const policiesDirectory = path.join(process.cwd(), 'src/content/policies');
 const policiesDirectoryExists = fs.existsSync(policiesDirectory);

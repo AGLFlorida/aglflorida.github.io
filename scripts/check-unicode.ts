@@ -8,18 +8,18 @@
  * excluded from this check.
  */
 
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const SRC_DIR = path.join(process.cwd(), 'src');
 
 const SUSPECT_CHARS: Record<string, string> = {
-  '‘': 'left single quote (‘) - use a straight apostrophe (\')',
-  '’': 'right single quote (’) - use a straight apostrophe (\')',
-  '“': 'left double quote (“) - use a straight quote (")',
-  '”': 'right double quote (”) - use a straight quote (")',
-  '–': 'en dash (–) - use a hyphen (-)',
-  '…': 'ellipsis (…) - use "..."',
+  '\u2018': "left single quote (U+2018) - use a straight apostrophe (')",
+  '\u2019': "right single quote (U+2019) - use a straight apostrophe (')",
+  '\u201C': 'left double quote (U+201C) - use a straight quote (")',
+  '\u201D': 'right double quote (U+201D) - use a straight quote (")',
+  '\u2013': 'en dash (U+2013) - use a hyphen (-)',
+  '\u2026': 'ellipsis (U+2026) - use "..."',
 };
 
 const IGNORED_DIRS = new Set(['node_modules', '.next', 'out']);

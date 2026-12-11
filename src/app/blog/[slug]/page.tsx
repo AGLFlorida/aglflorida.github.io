@@ -1,10 +1,11 @@
-import { getPostBySlug, getSortedPosts } from "@/lib/getPosts";
-import { metadataFactory } from "@/lib/metadata";
-import { generateArticleSchema } from "@/lib/schema";
-import { generateBreadcrumbSchemaForPath } from "@/lib/BreadcrumbSchema";
-import { jsonLdScript } from '@/lib/jsonLd';
 import type { ResolvingMetadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { generateBreadcrumbSchemaForPath } from '@/lib/BreadcrumbSchema';
+import { getPostBySlug, getSortedPosts } from '@/lib/getPosts';
+import { jsonLdScript } from '@/lib/jsonLd';
+import { metadataFactory } from '@/lib/metadata';
+import { generateArticleSchema } from '@/lib/schema';
 
 export async function generateStaticParams() {
   const posts = getSortedPosts();
@@ -18,10 +19,10 @@ export async function generateMetadata({ params }: { params: Params }, parent: R
   const post = await getPostBySlug(slug);
 
   if (!post) {
-    return metadataFactory("Blog", "Post Not Found")({ params: Promise.resolve({ slug }) }, parent);
+    return metadataFactory('Blog', 'Post Not Found')({ params: Promise.resolve({ slug }) }, parent);
   }
 
-  return metadataFactory("Blog", post.title, {
+  return metadataFactory('Blog', post.title, {
     description: post.excerpt,
     type: 'article',
   })({ params: Promise.resolve({ slug }) }, parent);
@@ -33,12 +34,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   const post = await getPostBySlug(slug);
 
   if (!post) {
-    return (
-      <div className="max-w-4xl mx-auto py-8">
-        <h1 className="font-heading text-h1 font-bold mb-8">Post Not Found</h1>
-        <p>The requested post could not be found.</p>
-      </div>
-    );
+    notFound();
   }
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
@@ -50,7 +46,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
     post.excerpt,
     undefined,
     baseUrl,
-    post.image ? [post.image] : undefined
+    post.image ? [post.image] : undefined,
   );
   const breadcrumbSchema = generateBreadcrumbSchemaForPath(`/blog/${slug}`);
 
@@ -74,7 +70,10 @@ export default async function BlogPostPage({ params }: { params: Params }) {
               <span className="text-gray-300">•</span>
               <p>By Brandon Shoop</p>
             </div>
-            <article className="prose max-w-none" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+            <article
+              className="prose max-w-none"
+              dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+            />
           </div>
         </div>
 
@@ -83,7 +82,8 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           <div className="bg-white p-6 rounded-lg shadow border border-gray-100 sticky top-8">
             <h2 className="font-heading text-h3 font-semibold mb-4">All Blog Posts</h2>
             <p className="text-gray-600 mb-4">
-              Explore all of our blog posts on technology, development, and technical product management.
+              Explore all of our blog posts on technology, development, and technical product
+              management.
             </p>
             <Link
               href="/blog/page/1"

@@ -1,10 +1,7 @@
-import { getPolicyById, getPolicies } from "@/lib/getPolicies";
-import { metadataFactory } from "@/lib/metadata";
+import { getPolicies, getPolicyById } from '@/lib/getPolicies';
+import { metadataFactory } from '@/lib/metadata';
 
-export const generateMetadata = metadataFactory(
-  "Policies",
-  ""
-);
+export const generateMetadata = metadataFactory('Policies', '');
 
 type Params = Promise<{ id: string }>;
 
@@ -29,4 +26,4 @@ export default async function PolicyPage({ params }: { params: Params }) {
       />
     </div>
   );
-} 
+}

@@ -1,16 +1,17 @@
-import Link from "next/link";
-import { getSortedProjects } from "@/lib/getProjects";
-import { Metadata } from 'next';
-import { generateOpenGraphMetadata, generateTwitterMetadata } from "@/lib/metadata";
-import { generateBreadcrumbSchemaForPath } from "@/lib/BreadcrumbSchema";
-import { jsonLdScript } from '@/lib/jsonLd';
-import { IconLink } from "@/lib/icons";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { generateBreadcrumbSchemaForPath } from '@/lib/BreadcrumbSchema';
 import { ExternalLinkItem } from '@/lib/ExternalLinkItem';
+import { getSortedProjects } from '@/lib/getProjects';
+import { IconLink } from '@/lib/icons';
+import { jsonLdScript } from '@/lib/jsonLd';
+import { generateOpenGraphMetadata, generateTwitterMetadata } from '@/lib/metadata';
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
   const title = 'Projects | Practical Tech with Real-World Impact';
-  const description = 'Things we\'re building. Some shipping, some experimental — all worth the effort.';
+  const description =
+    "Things we're building. Some shipping, some experimental — all worth the effort.";
 
   return {
     title,
@@ -41,10 +42,13 @@ export default async function ProjectsPage() {
         <div className="w-full lg:w-2/3">
           <div className="space-y-6">
             {projects.map((project) => (
-              <div key={project.id} className="bg-white p-6 rounded-lg shadow border border-gray-100">
+              <div
+                key={project.id}
+                className="bg-white p-6 rounded-lg shadow border border-gray-100"
+              >
                 <h2 className="font-heading text-h2 font-semibold mb-2">
                   <Link href={`/projects/${project.id}`}>
-                    {project.title} <IconLink className="h-5 w-5 inline" aria-hidden />
+                    {project.title} <IconLink className="h-5 w-5 inline" />
                   </Link>
                 </h2>
                 <p className="text-gray-600 mb-4">{project.description}</p>
@@ -66,9 +70,7 @@ export default async function ProjectsPage() {
         <aside className="w-full lg:w-1/3">
           <div className="bg-white p-6 rounded-lg shadow border border-gray-100 sticky top-8">
             <h2 className="font-heading text-h3 font-semibold mb-4">Company Blog</h2>
-            <p className="text-gray-600 mb-4">
-              Ideas, updates, and practical tech from the team.
-            </p>
+            <p className="text-gray-600 mb-4">Ideas, updates, and practical tech from the team.</p>
             <Link
               href="/blog/page/1"
               className="inline-block bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-700 hover:shadow-md transition-all text-center font-semibold w-full"
@@ -80,4 +82,4 @@ export default async function ProjectsPage() {
       </div>
     </div>
   );
-} 
+}

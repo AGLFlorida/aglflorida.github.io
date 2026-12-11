@@ -1,5 +1,5 @@
-import { metadataFactory, generateOpenGraphMetadata, generateTwitterMetadata } from '../metadata';
 import type { ResolvingMetadata } from 'next';
+import { generateOpenGraphMetadata, generateTwitterMetadata, metadataFactory } from '../metadata';
 
 // Helper types for testing metadata structures
 type OpenGraphTestType = {
@@ -35,7 +35,7 @@ describe('metadata', () => {
       const og = generateOpenGraphMetadata(
         'Test Title',
         'Test description',
-        'https://example.com/test'
+        'https://example.com/test',
       ) as OpenGraphTestType;
 
       expect(og?.title).toBe('Test Title');
@@ -57,7 +57,7 @@ describe('metadata', () => {
         'Test description',
         'https://example.com/test',
         undefined,
-        'article'
+        'article',
       ) as OpenGraphTestType;
 
       expect(og?.type).toBe('article');
@@ -68,7 +68,7 @@ describe('metadata', () => {
         'Test Title',
         'Test description',
         'https://example.com/test',
-        'https://example.com/custom-image.png'
+        'https://example.com/custom-image.png',
       ) as OpenGraphTestType;
       const images = Array.isArray(og?.images) ? og.images : [og?.images];
       const firstImage = images[0];
@@ -81,7 +81,7 @@ describe('metadata', () => {
       const og = generateOpenGraphMetadata(
         'Test Title',
         'Test description',
-        'https://aglflorida.com/test'
+        'https://aglflorida.com/test',
       ) as OpenGraphTestType;
       const images = Array.isArray(og?.images) ? og.images : [og?.images];
       const firstImage = images[0];
@@ -92,10 +92,7 @@ describe('metadata', () => {
 
   describe('generateTwitterMetadata', () => {
     it('should generate Twitter Card metadata with required fields', () => {
-      const twitter = generateTwitterMetadata(
-        'Test Title',
-        'Test description'
-      ) as TwitterTestType;
+      const twitter = generateTwitterMetadata('Test Title', 'Test description') as TwitterTestType;
 
       expect(twitter?.card).toBe('summary_large_image');
       expect(twitter?.title).toBe('Test Title');
@@ -109,7 +106,7 @@ describe('metadata', () => {
       const twitter = generateTwitterMetadata(
         'Test Title',
         'Test description',
-        'https://example.com/custom-image.png'
+        'https://example.com/custom-image.png',
       ) as TwitterTestType;
       const images = Array.isArray(twitter?.images) ? twitter.images : [twitter?.images];
       expect(images[0]).toBe('https://example.com/custom-image.png');
@@ -117,10 +114,7 @@ describe('metadata', () => {
 
     it('should fallback to default URL when env var is not set', () => {
       delete process.env.NEXT_PUBLIC_BASE_URL;
-      const twitter = generateTwitterMetadata(
-        'Test Title',
-        'Test description'
-      ) as TwitterTestType;
+      const twitter = generateTwitterMetadata('Test Title', 'Test description') as TwitterTestType;
       const images = Array.isArray(twitter?.images) ? twitter.images : [twitter?.images];
       expect(images[0]).toBe('https://aglflorida.com/siteicon.png');
     });
@@ -192,7 +186,9 @@ describe('metadata', () => {
 
       expect(metadata.title).toBe('Blog: Release Notes 2025 Jun 25');
       expect(metadata.description).toBe('Content from Blog on AGL Consulting LLC');
-      expect(metadata.alternates?.canonical).toBe('https://example.com/blog/release-notes-2025-jun-25');
+      expect(metadata.alternates?.canonical).toBe(
+        'https://example.com/blog/release-notes-2025-jun-25',
+      );
       expect(metadata.openGraph).toBeDefined();
       expect(metadata.twitter).toBeDefined();
     });
@@ -326,10 +322,10 @@ describe('metadata', () => {
 
       const metadata = await generateMetadata({ params }, parent);
 
-      const ogImages = Array.isArray(metadata.openGraph?.images) 
-        ? metadata.openGraph.images 
-        : metadata.openGraph?.images 
-          ? [metadata.openGraph.images] 
+      const ogImages = Array.isArray(metadata.openGraph?.images)
+        ? metadata.openGraph.images
+        : metadata.openGraph?.images
+          ? [metadata.openGraph.images]
           : [];
       const twitterImages = Array.isArray(metadata.twitter?.images)
         ? metadata.twitter.images
@@ -337,12 +333,10 @@ describe('metadata', () => {
           ? [metadata.twitter.images]
           : [];
       const firstOgImage = ogImages[0];
-      const ogImageUrl = typeof firstOgImage === 'string' 
-        ? firstOgImage 
-        : (firstOgImage as { url?: string })?.url;
+      const ogImageUrl =
+        typeof firstOgImage === 'string' ? firstOgImage : (firstOgImage as { url?: string })?.url;
       expect(ogImageUrl).toBe('https://example.com/custom-image.png');
       expect(twitterImages[0]).toBe('https://example.com/custom-image.png');
     });
   });
 });
-

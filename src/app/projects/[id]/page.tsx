@@ -1,11 +1,11 @@
-import { getProjectById, getSortedProjects } from "@/lib/getProjects";
-import { metadataFactory } from "@/lib/metadata";
-import { generateProjectSchema } from "@/lib/schema";
-import { generateBreadcrumbSchemaForPath } from "@/lib/BreadcrumbSchema";
-import { jsonLdScript } from '@/lib/jsonLd';
 import type { ResolvingMetadata } from 'next';
 import Link from 'next/link';
+import { generateBreadcrumbSchemaForPath } from '@/lib/BreadcrumbSchema';
 import { ExternalLinkItem } from '@/lib/ExternalLinkItem';
+import { getProjectById, getSortedProjects } from '@/lib/getProjects';
+import { jsonLdScript } from '@/lib/jsonLd';
+import { metadataFactory } from '@/lib/metadata';
+import { generateProjectSchema } from '@/lib/schema';
 
 type Params = Promise<{ id: string }>;
 
@@ -19,10 +19,13 @@ export async function generateMetadata({ params }: { params: Params }, parent: R
   const project = await getProjectById(id);
 
   if (!project) {
-    return metadataFactory("Projects", "Project Not Found")({ params: Promise.resolve({ id }) }, parent);
+    return metadataFactory('Projects', 'Project Not Found')(
+      { params: Promise.resolve({ id }) },
+      parent,
+    );
   }
 
-  return metadataFactory("Projects", project.title, {
+  return metadataFactory('Projects', project.title, {
     description: project.description,
   })({ params: Promise.resolve({ id }) }, parent);
 }
@@ -42,7 +45,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
     project.description,
     url,
     project.applicationCategory || 'MobileApplication',
-    project.operatingSystem || 'iOS, Android'
+    project.operatingSystem || 'iOS, Android',
   );
   const breadcrumbSchema = generateBreadcrumbSchemaForPath(`/projects/${id}`);
 
@@ -61,43 +64,48 @@ export default async function ProjectPage({ params }: { params: Params }) {
         {/* Main Content Column */}
         <div className="w-full lg:w-2/3">
           <div className="bg-white p-6 rounded-lg shadow border border-gray-100 mb-8">
-        <h2 className="font-heading text-h3 font-semibold mb-4">Overview</h2>
-        <div className="prose max-w-none mb-6" dangerouslySetInnerHTML={{ __html: project.contentHtml }} />
+            <h2 className="font-heading text-h3 font-semibold mb-4">Overview</h2>
+            <div
+              className="prose max-w-none mb-6"
+              dangerouslySetInnerHTML={{ __html: project.contentHtml }}
+            />
 
-        {project.features && (
-          <>
-            <h2 className="font-heading text-h3 font-semibold mb-4">Key Features</h2>
-            <ul className="list-disc list-inside mb-6">
-              {project.features.map((feature, index) => (
-                <li key={index} className="text-gray-600 mb-2">{feature}</li>
-              ))}
-            </ul>
-          </>
-        )}
+            {project.features && (
+              <>
+                <h2 className="font-heading text-h3 font-semibold mb-4">Key Features</h2>
+                <ul className="list-disc list-inside mb-6">
+                  {project.features.map((feature) => (
+                    <li key={feature} className="text-gray-600 mb-2">
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
 
-        {project.technologies && (
-          <>
-            <h2 className="font-heading text-h3 font-semibold mb-4">Technologies Used</h2>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {project.technologies.map((tech, index) => (
-                <span
-                  key={index}
-                  className="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </>
-        )}
+            {project.technologies && (
+              <>
+                <h2 className="font-heading text-h3 font-semibold mb-4">Technologies Used</h2>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
 
-        {project.links && (
-          <div className="flex flex-wrap items-center gap-4">
-            {project.links.map((link) => (
-              <ExternalLinkItem key={link.url} link={link} />
-            ))}
-          </div>
-        )}
+            {project.links && (
+              <div className="flex flex-wrap items-center gap-4">
+                {project.links.map((link) => (
+                  <ExternalLinkItem key={link.url} link={link} />
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -119,4 +127,4 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </div>
     </div>
   );
-} 
+}

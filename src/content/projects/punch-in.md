@@ -12,7 +12,7 @@ applicationCategory: "Desktop Application"
 operatingSystem: "MacOS"
 ---
 
-# Overview
+## Overview
 A focused, minimal Mac menu-bar Electron app for tracking time by project. It combines a small Next.js renderer (Timer & Reports UI) with a TypeScript Electron main process and a local SQLite database for durable storage. Now with 40% more vibe coding.
 
 ## Key ideas

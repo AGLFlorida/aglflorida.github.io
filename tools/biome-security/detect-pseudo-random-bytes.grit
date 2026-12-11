@@ -1,0 +1,10 @@
+// Port of eslint-plugin-security detect-pseudoRandomBytes.
+engine biome(1.0)
+language js(typescript,jsx)
+
+or { `$_.pseudoRandomBytes($...)`, `pseudoRandomBytes($...)` } as $call where {
+  register_diagnostic(
+    span=$call,
+    message="pseudoRandomBytes is not cryptographically secure; use crypto.randomBytes (security/detect-pseudoRandomBytes)."
+  )
+}

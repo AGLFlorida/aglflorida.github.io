@@ -1,25 +1,23 @@
 import './globals.css';
-import Link from 'next/link';
-import localFont from 'next/font/local';
-
-import { Breadcrumbs } from '@/lib/Breadcrumbs';
-import { jsonLdScript } from '@/lib/jsonLd';
-import {
-  IconLinkedIn,
-  IconX,
-  IconGithub,
-  IconGooglePlay,
-  IconAppStore,
-} from '@/lib/icons';
-import { generateOrganizationSchema, generatePersonSchema, generateWebsiteSchema } from '@/lib/schema';
-import { generateOpenGraphMetadata, generateTwitterMetadata } from '@/lib/metadata';
 
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import Link from 'next/link';
+import { Breadcrumbs } from '@/lib/Breadcrumbs';
+import { IconAppStore, IconGithub, IconGooglePlay, IconLinkedIn, IconX } from '@/lib/icons';
+import { jsonLdScript } from '@/lib/jsonLd';
+import { generateOpenGraphMetadata, generateTwitterMetadata } from '@/lib/metadata';
+import {
+  generateOrganizationSchema,
+  generatePersonSchema,
+  generateWebsiteSchema,
+} from '@/lib/schema';
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
   const title = 'AGL Consulting LLC | Fractional CTO in Miami';
-  const description = 'Fractional CTO based in Miami, serving South Florida and remote clients nationwide. We build. We ship. We don\'t disappear after the deck.';
+  const description =
+    "Fractional CTO based in Miami, serving South Florida and remote clients nationwide. We build. We ship. We don't disappear after the deck.";
 
   return {
     title,
@@ -86,7 +84,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-gray-100 text-gray-900">
         <header className="sticky top-0 z-50 bg-gray-800 shadow-sm">
           <div className="w-full px-4 grid grid-cols-3 items-center h-14">
-            <Link href="/" className="col-start-1 flex items-center space-x-3 hover:text-gray-300 transition justify-self-start">
+            <Link
+              href="/"
+              className="col-start-1 flex items-center space-x-3 hover:text-gray-300 transition justify-self-start"
+            >
               <picture className="h-10 w-10 shrink-0">
                 <source srcSet="/siteicon.avif" type="image/avif" />
                 <source srcSet="/siteicon.webp" type="image/webp" />
@@ -180,7 +181,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     </Link>
                   </li>
                   <li>
-                    <Link href="/blog/page/1" prefetch={false} className="hover:text-white transition">
+                    <Link
+                      href="/blog/page/1"
+                      prefetch={false}
+                      className="hover:text-white transition"
+                    >
                       Company Blog
                     </Link>
                   </li>
@@ -202,7 +207,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     </Link>
                   </li>
                   <li>
-                    <Link href="/accessibility" prefetch={false} className="hover:text-white transition">
+                    <Link
+                      href="/accessibility"
+                      prefetch={false}
+                      className="hover:text-white transition"
+                    >
                       Accessibility Statement
                     </Link>
                   </li>
@@ -220,7 +229,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     className="text-xl text-gray-300 hover:text-white transition inline-flex"
                     aria-label="LinkedIn"
                   >
-                    <IconLinkedIn className="h-5 w-5" aria-hidden />
+                    <IconLinkedIn className="h-5 w-5" />
                   </a>
                   <a
                     href="https://x.com/AGLFlorida"
@@ -229,7 +238,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     className="text-xl text-gray-300 hover:text-white transition inline-flex"
                     aria-label="X"
                   >
-                    <IconX className="h-5 w-5" aria-hidden />
+                    <IconX className="h-5 w-5" />
                   </a>
                   <a
                     href="https://github.com/aglflorida/"
@@ -238,7 +247,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     className="text-xl text-gray-300 hover:text-white transition inline-flex"
                     aria-label="GitHub"
                   >
-                    <IconGithub className="h-5 w-5" aria-hidden />
+                    <IconGithub className="h-5 w-5" />
                   </a>
                   <a
                     href="https://play.google.com/store/apps/dev?id=5851403031328766349"
@@ -247,7 +256,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     className="text-xl text-gray-300 hover:text-white transition inline-flex"
                     aria-label="Google Play"
                   >
-                    <IconGooglePlay className="h-5 w-5" aria-hidden />
+                    <IconGooglePlay className="h-5 w-5" />
                   </a>
                   <a
                     href="https://apps.apple.com/us/developer/agl-consulting-llc/id1801519023"
@@ -256,7 +265,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     className="text-xl text-gray-300 hover:text-white transition inline-flex"
                     aria-label="App Store"
                   >
-                    <IconAppStore className="h-5 w-5" aria-hidden />
+                    <IconAppStore className="h-5 w-5" />
                   </a>
                 </div>
                 <ul className="space-y-2">

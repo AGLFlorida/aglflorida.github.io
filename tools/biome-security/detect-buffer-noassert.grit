@@ -1,0 +1,12 @@
+// Port of eslint-plugin-security detect-buffer-noassert.
+engine biome(1.0)
+language js(typescript,jsx)
+
+`$_.$method($...)` as $call where {
+  $method <: r"^(?:read|write)(?:U?Int|Float|Double|BigU?Int).*",
+  $call <: or { `$_.$_($_, true)`, `$_.$_($_, $_, true)` },
+  register_diagnostic(
+    span=$call,
+    message="noAssert=true skips Buffer bounds checks (security/detect-buffer-noassert)."
+  )
+}

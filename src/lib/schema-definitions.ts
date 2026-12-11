@@ -61,7 +61,16 @@ export const personSchema = {
 
 export const blogPostingSchema = {
   type: 'object',
-  required: ['@context', '@type', 'headline', 'image', 'datePublished', 'author', 'publisher', 'mainEntityOfPage'],
+  required: [
+    '@context',
+    '@type',
+    'headline',
+    'image',
+    'datePublished',
+    'author',
+    'publisher',
+    'mainEntityOfPage',
+  ],
   properties: {
     '@context': {
       type: 'string',
@@ -426,4 +435,3 @@ export const faqPageSchema = {
   },
   additionalProperties: false,
 };
-
