@@ -9,7 +9,10 @@ describe('ExternalLinkItem', () => {
     expect(link).toHaveAttribute('href', 'https://apps.apple.com/app');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(screen.getByRole('img')).toHaveAttribute('src', expect.stringContaining('app-store.svg'));
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      expect.stringContaining('app-store.svg'),
+    );
     expect(screen.queryByText('App Store')).toBeNull();
   });
 
@@ -34,7 +37,9 @@ describe('ExternalLinkItem', () => {
   });
 
   it('draws badges at two thirds of the size when compact', () => {
-    render(<ExternalLinkItem link={{ text: 'App Store', url: 'https://apps.apple.com/app' }} compact />);
+    render(
+      <ExternalLinkItem link={{ text: 'App Store', url: 'https://apps.apple.com/app' }} compact />,
+    );
 
     const img = screen.getByRole('img');
     expect(img).toHaveAttribute('width', '96');
@@ -44,13 +49,18 @@ describe('ExternalLinkItem', () => {
   it.each(['Github', 'GitHub'])('keeps the icon and text for %s links', (text) => {
     const { container } = render(<ExternalLinkItem link={{ text, url: 'https://github.com/x' }} />);
 
-    expect(screen.getByRole('link', { name: text })).toHaveAttribute('href', 'https://github.com/x');
+    expect(screen.getByRole('link', { name: text })).toHaveAttribute(
+      'href',
+      'https://github.com/x',
+    );
     expect(container.querySelector('svg')).not.toBeNull();
     expect(screen.queryByRole('img')).toBeNull();
   });
 
   it('keeps the globe icon and text for Website links', () => {
-    const { container } = render(<ExternalLinkItem link={{ text: 'Website', url: 'https://example.com' }} />);
+    const { container } = render(
+      <ExternalLinkItem link={{ text: 'Website', url: 'https://example.com' }} />,
+    );
 
     expect(screen.getByRole('link', { name: 'Website' })).toBeInTheDocument();
     expect(container.querySelector('svg')).not.toBeNull();

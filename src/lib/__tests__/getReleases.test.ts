@@ -1,8 +1,8 @@
-import fs from 'fs';
-import path from 'path';
-import { getSortedReleases, getReleaseById } from '../getReleases';
-import matter from 'gray-matter';
+import fs from 'node:fs';
+import path from 'node:path';
 import type { GrayMatterFile } from 'gray-matter';
+import matter from 'gray-matter';
+import { getReleaseById, getSortedReleases } from '../getReleases';
 
 // Mock dependencies
 jest.mock('fs');
@@ -33,7 +33,6 @@ function createMatterFile(data: Record<string, unknown>, content: string): GrayM
 }
 
 describe('getReleases', () => {
-
   beforeEach(() => {
     jest.clearAllMocks();
     process.cwd = jest.fn(() => '/mock/workspace');
@@ -41,9 +40,15 @@ describe('getReleases', () => {
 
   describe('getSortedReleases', () => {
     it('should return sorted releases by date (newest first)', async () => {
-      const mockFileNames = ['release-2025-06-25.md', 'release-2025-07-13.md', 'release-2025-06-27.md'];
-      
-      mockedFs.readdirSync.mockReturnValue(mockFileNames as unknown as ReturnType<typeof fs.readdirSync>);
+      const mockFileNames = [
+        'release-2025-06-25.md',
+        'release-2025-07-13.md',
+        'release-2025-06-27.md',
+      ];
+
+      mockedFs.readdirSync.mockReturnValue(
+        mockFileNames as unknown as ReturnType<typeof fs.readdirSync>,
+      );
       mockedFs.readFileSync.mockImplementation((filePath: fs.PathOrFileDescriptor) => {
         const fileName = path.basename(filePath as string);
         if (fileName === 'release-2025-06-25.md') {
@@ -59,7 +64,12 @@ describe('getReleases', () => {
       });
 
       mockedMatter.mockImplementation((input: string | Buffer | { content: string | Buffer }) => {
-        const content = typeof input === 'string' ? input : Buffer.isBuffer(input) ? input.toString() : input.content.toString();
+        const content =
+          typeof input === 'string'
+            ? input
+            : Buffer.isBuffer(input)
+              ? input.toString()
+              : input.content.toString();
         const dateMatch = content.match(/date: (.+)/);
         const titleMatch = content.match(/title: (.+)/);
         const descMatch = content.match(/description: (.+)/);
@@ -69,7 +79,7 @@ describe('getReleases', () => {
             date: dateMatch?.[1] || '',
             description: descMatch?.[1] || '',
           },
-          content.split('---\n')[2] || ''
+          content.split('---\n')[2] || '',
         );
       });
 
@@ -83,18 +93,24 @@ describe('getReleases', () => {
 
     it('should process markdown content to HTML', async () => {
       const mockFileNames = ['release-2025-06-25.md'];
-      
-      mockedFs.readdirSync.mockReturnValue(mockFileNames as unknown as ReturnType<typeof fs.readdirSync>);
-      mockedFs.readFileSync.mockReturnValue('---\ntitle: Test Release\ndate: 2025-06-25\ndescription: Test\n---\n# Content');
 
-      mockedMatter.mockReturnValue(createMatterFile(
-        {
-          title: 'Test Release',
-          date: '2025-06-25',
-          description: 'Test',
-        },
-        '# Content'
-      ));
+      mockedFs.readdirSync.mockReturnValue(
+        mockFileNames as unknown as ReturnType<typeof fs.readdirSync>,
+      );
+      mockedFs.readFileSync.mockReturnValue(
+        '---\ntitle: Test Release\ndate: 2025-06-25\ndescription: Test\n---\n# Content',
+      );
+
+      mockedMatter.mockReturnValue(
+        createMatterFile(
+          {
+            title: 'Test Release',
+            date: '2025-06-25',
+            description: 'Test',
+          },
+          '# Content',
+        ),
+      );
 
       const releases = await getSortedReleases();
 
@@ -103,17 +119,24 @@ describe('getReleases', () => {
 
     it('should extract id from filename', async () => {
       const mockFileNames = ['releasenotes-2025-jun-25.md'];
-      
-      mockedFs.readdirSync.mockReturnValue(mockFileNames as unknown as ReturnType<typeof fs.readdirSync>);
-      mockedFs.readFileSync.mockReturnValue('---\ntitle: Test\ndate: 2025-06-25\ndescription: Test\n---\nContent');
 
-      mockedMatter.mockReturnValue(createMatterFile({
-          title: 'Test',
-          date: '2025-06-25',
-          description: 'Test',
-        },
-        'Content'
-      ));
+      mockedFs.readdirSync.mockReturnValue(
+        mockFileNames as unknown as ReturnType<typeof fs.readdirSync>,
+      );
+      mockedFs.readFileSync.mockReturnValue(
+        '---\ntitle: Test\ndate: 2025-06-25\ndescription: Test\n---\nContent',
+      );
+
+      mockedMatter.mockReturnValue(
+        createMatterFile(
+          {
+            title: 'Test',
+            date: '2025-06-25',
+            description: 'Test',
+          },
+          'Content',
+        ),
+      );
 
       const releases = await getSortedReleases();
 
@@ -132,17 +155,21 @@ describe('getReleases', () => {
   describe('getReleaseById', () => {
     it('should return release by id', async () => {
       const mockId = 'releasenotes-2025-jun-25';
-      const mockContent = '---\ntitle: Test Release\ndate: 2025-06-25\ndescription: Test description\n---\n# Release content';
+      const mockContent =
+        '---\ntitle: Test Release\ndate: 2025-06-25\ndescription: Test description\n---\n# Release content';
 
       mockedFs.readFileSync.mockReturnValue(mockContent);
 
-      mockedMatter.mockReturnValue(createMatterFile({
-          title: 'Test Release',
-          date: '2025-06-25',
-          description: 'Test description',
-        },
-        '# Release content'
-      ));
+      mockedMatter.mockReturnValue(
+        createMatterFile(
+          {
+            title: 'Test Release',
+            date: '2025-06-25',
+            description: 'Test description',
+          },
+          '# Release content',
+        ),
+      );
 
       const release = await getReleaseById(mockId);
 
@@ -175,4 +202,3 @@ describe('getReleases', () => {
     });
   });
 });
-

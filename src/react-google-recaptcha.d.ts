@@ -14,4 +14,4 @@ declare module 'react-google-recaptcha' {
   }
 
   export default class ReCAPTCHA extends React.Component<ReCAPTCHAProps> {}
-} 
+}

@@ -1,9 +1,12 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
 function firstSlug(contentDir: string): string {
   const dir = path.join(process.cwd(), 'src/content', contentDir);
-  const [file] = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
+  const [file] = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .sort();
   if (!file) {
     throw new Error(`No content files found in src/content/${contentDir}`);
   }

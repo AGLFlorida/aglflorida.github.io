@@ -1,10 +1,7 @@
-import { getReleaseById, getSortedReleases } from "@/lib/getReleases";
-import { metadataFactory } from "@/lib/metadata";
+import { getReleaseById, getSortedReleases } from '@/lib/getReleases';
+import { metadataFactory } from '@/lib/metadata';
 
-export const generateMetadata = metadataFactory(
-  "Releases",
-  ""
-);
+export const generateMetadata = metadataFactory('Releases', '');
 
 type Params = Promise<{ id: string }>;
 
@@ -27,9 +24,11 @@ export default async function ReleasePage({ params }: { params: Params }) {
 
       <div className="bg-white p-6 rounded-lg shadow border border-gray-100 mb-8">
         <h2 className="font-heading text-h3 font-semibold mb-4">Overview</h2>
-        <div className="prose max-w-none mb-6" dangerouslySetInnerHTML={{ __html: release.contentHtml }} />
-
+        <div
+          className="prose max-w-none mb-6"
+          dangerouslySetInnerHTML={{ __html: release.contentHtml }}
+        />
       </div>
     </div>
   );
-} 
+}

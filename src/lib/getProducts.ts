@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';
@@ -38,23 +38,23 @@ export type Product = {
 
 export async function getSortedProducts(): Promise<Product[]> {
   const fileNames = fs.readdirSync(productsDirectory);
-  const allProductsData = await Promise.all(fileNames.map(async (fileName) => {
-    const id = fileName.replace(/\.md$/, '');
-    const fullPath = path.join(productsDirectory, fileName);
-    const fileContents = fs.readFileSync(fullPath, 'utf8');
-    const matterResult = matter(fileContents);
-    
-    const processedContent = await remark()
-      .use(html)
-      .process(matterResult.content);
-    const contentHtml = processedContent.toString();
+  const allProductsData = await Promise.all(
+    fileNames.map(async (fileName) => {
+      const id = fileName.replace(/\.md$/, '');
+      const fullPath = path.join(productsDirectory, fileName);
+      const fileContents = fs.readFileSync(fullPath, 'utf8');
+      const matterResult = matter(fileContents);
 
-    return {
-      id,
-      contentHtml,
-      ...(matterResult.data as Omit<Product, 'id' | 'contentHtml'>),
-    };
-  }));
+      const processedContent = await remark().use(html).process(matterResult.content);
+      const contentHtml = processedContent.toString();
+
+      return {
+        id,
+        contentHtml,
+        ...(matterResult.data as Omit<Product, 'id' | 'contentHtml'>),
+      };
+    }),
+  );
 
   // Sort by date, but always put "everything-else" last
   return allProductsData.sort((a, b) => {
@@ -71,10 +71,8 @@ export async function getProductById(id: string): Promise<Product | null> {
     const fullPath = path.join(productsDirectory, `${id}.md`);
     const fileContents = fs.readFileSync(fullPath, 'utf8');
     const matterResult = matter(fileContents);
-    
-    const processedContent = await remark()
-      .use(html)
-      .process(matterResult.content);
+
+    const processedContent = await remark().use(html).process(matterResult.content);
     const contentHtml = processedContent.toString();
 
     return {

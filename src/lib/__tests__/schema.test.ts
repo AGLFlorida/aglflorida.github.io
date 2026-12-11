@@ -1,8 +1,8 @@
 import {
-  generatePersonSchema,
   generateArticleSchema,
-  generateProjectSchema,
   generateBreadcrumbSchema,
+  generatePersonSchema,
+  generateProjectSchema,
   generateWebsiteSchema,
 } from '../schema';
 
@@ -55,7 +55,7 @@ describe('schema', () => {
         'Test Post',
         '2025-01-01',
         'https://aglflorida.com/blog/test-post',
-        'Test excerpt'
+        'Test excerpt',
       );
 
       expect(schema['@context']).toBe('https://schema.org');
@@ -92,7 +92,7 @@ describe('schema', () => {
         'Test excerpt',
         undefined,
         undefined,
-        ['https://aglflorida.com/custom-image.jpg']
+        ['https://aglflorida.com/custom-image.jpg'],
       );
 
       expect(schema.image).toEqual(['https://aglflorida.com/custom-image.jpg']);
@@ -106,7 +106,7 @@ describe('schema', () => {
         'Test excerpt',
         undefined,
         undefined,
-        ['/assets/custom-image.jpg']
+        ['/assets/custom-image.jpg'],
       );
 
       expect(schema.image).toEqual(['https://aglflorida.com/assets/custom-image.jpg']);
@@ -118,7 +118,7 @@ describe('schema', () => {
         '2025-01-01',
         'https://aglflorida.com/blog/test-post',
         'Test excerpt',
-        '2025-01-02'
+        '2025-01-02',
       );
 
       expect(schema.dateModified).toBe('2025-01-02');
@@ -131,7 +131,7 @@ describe('schema', () => {
         'https://example.com/blog/test-post',
         'Test excerpt',
         undefined,
-        'https://example.com'
+        'https://example.com',
       );
 
       expect(schema.author.url).toBe('https://example.com');
@@ -144,13 +144,14 @@ describe('schema', () => {
       const schema = generateProjectSchema(
         'Test Project',
         'Test description',
-        'https://aglflorida.com/projects/test-project'
+        'https://aglflorida.com/projects/test-project',
       );
 
       expect(schema['@context']).toBe('https://schema.org');
       expect(schema['@type']).toBe('SoftwareApplication');
       expect(schema.name).toBe('Test Project');
       expect(schema.description).toBe('Test description');
+      expect(schema.url).toBe('https://aglflorida.com/projects/test-project');
       expect(schema.author).toEqual({
         '@type': 'Person',
         name: 'Brandon Shoop',
@@ -167,7 +168,7 @@ describe('schema', () => {
         'Test Project',
         'Test description',
         'https://aglflorida.com/projects/test-project',
-        'MobileApplication'
+        'MobileApplication',
       );
 
       expect(schema.applicationCategory).toBe('MobileApplication');
@@ -179,7 +180,7 @@ describe('schema', () => {
         'Test description',
         'https://aglflorida.com/projects/test-project',
         undefined,
-        'iOS, Android'
+        'iOS, Android',
       );
 
       expect(schema.operatingSystem).toBe('iOS, Android');
@@ -191,7 +192,7 @@ describe('schema', () => {
         'Test description',
         'https://aglflorida.com/projects/test-project',
         'MobileApplication',
-        'iOS, Android'
+        'iOS, Android',
       );
 
       expect(schema.applicationCategory).toBe('MobileApplication');
@@ -267,4 +268,3 @@ describe('schema', () => {
     });
   });
 });
-

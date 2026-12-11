@@ -1,0 +1,10 @@
+// Port of eslint-plugin-security detect-new-buffer.
+engine biome(1.0)
+language js(typescript,jsx)
+
+`new Buffer($...)` as $buffer where {
+  register_diagnostic(
+    span=$buffer,
+    message="new Buffer() is deprecated and can expose uninitialized memory; use Buffer.from or Buffer.alloc (security/detect-new-buffer)."
+  )
+}

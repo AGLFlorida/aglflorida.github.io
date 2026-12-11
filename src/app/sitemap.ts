@@ -1,13 +1,13 @@
+import type { MetadataRoute } from 'next';
 import { getPolicies } from '@/lib/getPolicies';
 import { getSortedPosts } from '@/lib/getPosts';
 import { getSortedProducts } from '@/lib/getProducts';
 import { getSortedProjects } from '@/lib/getProjects';
-import { MetadataRoute } from 'next';
 
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
   const posts = getSortedPosts();
   const products = await getSortedProducts();
   const projects = await getSortedProjects();
@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     {
-      url: baseUrl!,
+      url: baseUrl,
       changeFrequency: 'weekly',
       priority: 1,
     },
@@ -103,6 +103,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/accessibility`,
       changeFrequency: 'monthly',
       priority: 0.125,
-    }
+    },
   ];
 }

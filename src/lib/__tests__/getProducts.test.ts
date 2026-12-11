@@ -8,7 +8,7 @@ jest.mock('remark', () => ({
 
 jest.mock('remark-html', () => jest.fn());
 
-import { getSortedProducts, getProductById, isFreeMobileApp, type Product } from '../getProducts';
+import { getProductById, getSortedProducts, isFreeMobileApp, type Product } from '../getProducts';
 
 describe('getProducts', () => {
   describe('getSortedProducts', () => {
@@ -64,24 +64,24 @@ describe('getProducts', () => {
       for (let i = 0; i < products.length - 1; i++) {
         const current = products[i];
         const next = products[i + 1];
-        
+
         // Skip comparison if next is "everything-else" (it's always last)
         if (next.id === 'everything-else') {
           continue;
         }
-        
+
         // Skip comparison if current is "everything-else" (shouldn't happen, but be safe)
         if (current.id === 'everything-else') {
           continue;
         }
-        
+
         const currentDate = new Date(current.date);
         const nextDate = new Date(next.date);
         expect(currentDate.getTime()).toBeGreaterThanOrEqual(nextDate.getTime());
       }
-      
+
       // Verify "everything-else" is always last if it exists
-      const everythingElseIndex = products.findIndex(p => p.id === 'everything-else');
+      const everythingElseIndex = products.findIndex((p) => p.id === 'everything-else');
       if (everythingElseIndex !== -1) {
         expect(everythingElseIndex).toBe(products.length - 1);
       }
@@ -97,9 +97,9 @@ describe('getProducts', () => {
 
     it('should contain both mobile-app and consulting type products', async () => {
       const products = await getSortedProducts();
-      const mobileApps = products.filter(p => p.type === 'mobile-app');
-      const consulting = products.filter(p => p.type === 'consulting');
-      
+      const mobileApps = products.filter((p) => p.type === 'mobile-app');
+      const consulting = products.filter((p) => p.type === 'consulting');
+
       expect(mobileApps.length).toBeGreaterThan(0);
       expect(consulting.length).toBeGreaterThan(0);
     });
@@ -151,12 +151,12 @@ describe('getProducts', () => {
 
     it('should return consulting products with deliverables and duration', async () => {
       const products = await getSortedProducts();
-      const consultingProducts = products.filter(p => p.type === 'consulting');
-      
+      const consultingProducts = products.filter((p) => p.type === 'consulting');
+
       if (consultingProducts.length === 0) return;
-      
+
       const product = await getProductById(consultingProducts[0].id);
-      
+
       expect(product).not.toBeNull();
       if (product) {
         expect(product.type).toBe('consulting');
@@ -174,12 +174,12 @@ describe('getProducts', () => {
 
     it('should return mobile-app products with technologies and features', async () => {
       const products = await getSortedProducts();
-      const mobileApps = products.filter(p => p.type === 'mobile-app');
-      
+      const mobileApps = products.filter((p) => p.type === 'mobile-app');
+
       if (mobileApps.length === 0) return;
-      
+
       const product = await getProductById(mobileApps[0].id);
-      
+
       expect(product).not.toBeNull();
       if (product) {
         expect(product.type).toBe('mobile-app');
@@ -209,7 +209,9 @@ describe('getProducts', () => {
     });
 
     it('returns true for a free-with-IAP mobile app', () => {
-      expect(isFreeMobileApp({ ...base, price: 'Free with in-app purchases, ad supported' })).toBe(true);
+      expect(isFreeMobileApp({ ...base, price: 'Free with in-app purchases, ad supported' })).toBe(
+        true,
+      );
     });
 
     it('returns false for a priced mobile app', () => {

@@ -1,10 +1,10 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
-import { remark } from "remark";
-import html from "remark-html";
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
+import { remark } from 'remark';
+import html from 'remark-html';
 
-const postsDirectory = path.join(process.cwd(), "src/content/blog");
+const postsDirectory = path.join(process.cwd(), 'src/content/blog');
 
 // Define a TypeScript type for a blog post
 export type BlogPost = {
@@ -23,11 +23,11 @@ export function getSortedPosts(): BlogPost[] {
 
   const allPosts = fileNames.map((fileName) => {
     const filePath = path.join(postsDirectory, fileName);
-    const fileContents = fs.readFileSync(filePath, "utf8");
+    const fileContents = fs.readFileSync(filePath, 'utf8');
     const { data } = matter(fileContents);
 
     return {
-      slug: fileName.replace(/\.md$/, ""),
+      slug: fileName.replace(/\.md$/, ''),
       title: data.title as string,
       date: data.date as string,
       excerpt: data.excerpt as string,
@@ -36,15 +36,17 @@ export function getSortedPosts(): BlogPost[] {
     };
   });
 
-  return allPosts
-    .filter((post) => post.date <= today)
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+  return allPosts.filter((post) => post.date <= today).sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
 // Fetch a single blog post by slug
-export async function getPostBySlug(slug: string): Promise<BlogPost & { contentHtml: string }> {
+export async function getPostBySlug(
+  slug: string,
+): Promise<(BlogPost & { contentHtml: string }) | null> {
   const filePath = path.join(postsDirectory, `${slug}.md`);
-  const fileContents = fs.readFileSync(filePath, "utf8");
+  if (!fs.existsSync(filePath)) return null;
+
+  const fileContents = fs.readFileSync(filePath, 'utf8');
 
   const { data, content } = matter(fileContents);
   // Use remark-html's default sanitize: true (hast-util-sanitize) to strip

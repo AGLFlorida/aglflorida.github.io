@@ -1,8 +1,8 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
-import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useSyncExternalStore } from 'react';
 
 let clientMounted = false;
 
@@ -33,11 +33,7 @@ function getClientSnapshot() {
  */
 export const Breadcrumbs = () => {
   const pathname = usePathname();
-  const mounted = useSyncExternalStore(
-    subscribeToMounted,
-    getClientSnapshot,
-    getServerSnapshot
-  );
+  const mounted = useSyncExternalStore(subscribeToMounted, getClientSnapshot, getServerSnapshot);
 
   if (!mounted) {
     return (
@@ -53,7 +49,7 @@ export const Breadcrumbs = () => {
 
   const segments = pathname.split('/').filter(Boolean);
   const crumbs = segments.map((segment, index) => {
-    const href = '/' + segments.slice(0, index + 1).join('/');
+    const href = `/${segments.slice(0, index + 1).join('/')}`;
     const label = decodeURIComponent(segment);
     return (
       <span key={href} className="text-sm">

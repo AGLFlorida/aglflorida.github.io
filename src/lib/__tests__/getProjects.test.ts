@@ -8,7 +8,7 @@ jest.mock('remark', () => ({
 
 jest.mock('remark-html', () => jest.fn());
 
-import { getSortedProjects, getProjectById, type Project } from '../getProjects';
+import { getProjectById, getSortedProjects, type Project } from '../getProjects';
 
 describe('getProjects', () => {
   describe('getSortedProjects', () => {

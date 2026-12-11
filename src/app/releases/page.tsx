@@ -1,13 +1,13 @@
-import Link from "next/link";
-import { getSortedReleases } from "@/lib/getReleases";
-import { Metadata } from 'next';
-import { IconLink } from "@/lib/icons";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { getSortedReleases } from '@/lib/getReleases';
+import { IconLink } from '@/lib/icons';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
 
   return {
-    title: 'Release Notes | Behind the Scenes of AGL\'s Latest Work',
+    title: "Release Notes | Behind the Scenes of AGL's Latest Work",
     alternates: {
       canonical: `${baseUrl}/releases`,
     },
@@ -28,7 +28,7 @@ export default async function ReleasesPage() {
           <div key={release.id} className="bg-white p-6 rounded-lg shadow border border-gray-100">
             <h2 className="font-heading text-h2 font-semibold mb-2">
               <Link href={`/releases/${release.id}`}>
-                {release.title} <IconLink className="h-5 w-5 inline" aria-hidden />
+                {release.title} <IconLink className="h-5 w-5 inline" />
               </Link>
             </h2>
             <p className="text-gray-600 mb-4">{release.description}</p>
@@ -37,4 +37,4 @@ export default async function ReleasesPage() {
       </div>
     </div>
   );
-} 
+}

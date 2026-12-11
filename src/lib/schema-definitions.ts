@@ -61,7 +61,16 @@ export const personSchema = {
 
 export const blogPostingSchema = {
   type: 'object',
-  required: ['@context', '@type', 'headline', 'image', 'datePublished', 'author', 'publisher', 'mainEntityOfPage'],
+  required: [
+    '@context',
+    '@type',
+    'headline',
+    'image',
+    'datePublished',
+    'author',
+    'publisher',
+    'mainEntityOfPage',
+  ],
   properties: {
     '@context': {
       type: 'string',
@@ -181,6 +190,10 @@ export const softwareApplicationSchema = {
     description: {
       type: 'string',
       minLength: 1,
+    },
+    url: {
+      type: 'string',
+      format: 'uri',
     },
     applicationCategory: {
       type: 'string',
@@ -426,4 +439,3 @@ export const faqPageSchema = {
   },
   additionalProperties: false,
 };
-

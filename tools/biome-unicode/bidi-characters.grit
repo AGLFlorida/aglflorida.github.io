@@ -1,0 +1,12 @@
+// Port of eslint-plugin-security detect-bidi-characters for string literals,
+// template text, and JSX text. scripts/check-unicode.ts covers comments.
+engine biome(1.0)
+language js(typescript,jsx)
+
+or { JsStringLiteralExpression(), JsTemplateChunkElement(), JsxText(), JsxString() } as $text where {
+  $text <: r"(?s).*[\x{061C}\x{200E}\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}].*",
+  register_diagnostic(
+    span=$text,
+    message="Unicode bidirectional control character can make code render differently than it runs (security/detect-bidi-characters)."
+  )
+}

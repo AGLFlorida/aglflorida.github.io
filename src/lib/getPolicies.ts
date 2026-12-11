@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import { remark } from 'remark';
 import html from 'remark-html';
 
@@ -13,23 +13,24 @@ export type Policy = {
 
 export async function getPolicies(): Promise<Policy[]> {
   const fileNames = fs.readdirSync(policiesDirectory);
-  return Promise.all(fileNames.map(async (fileName) => {
-    const id = fileName.replace(/\.md$/, '');
-    const fullPath = path.join(policiesDirectory, fileName);
-    const fileContents = fs.readFileSync(fullPath, 'utf8');
-    
-    const processedContent = await remark()
-      .use(html)
-      .process(fileContents);
+  return Promise.all(
+    fileNames.map(async (fileName) => {
+      const id = fileName.replace(/\.md$/, '');
+      const fullPath = path.join(policiesDirectory, fileName);
+      const fileContents = fs.readFileSync(fullPath, 'utf8');
 
-    return {
-      id,
-      title: id.split('-').map(word =>
-        word.charAt(0).toUpperCase() + word.slice(1)
-      ).join(' '),
-      content: processedContent.toString(),
-    };
-  }));
+      const processedContent = await remark().use(html).process(fileContents);
+
+      return {
+        id,
+        title: id
+          .split('-')
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(' '),
+        content: processedContent.toString(),
+      };
+    }),
+  );
 }
 
 export async function getPolicyById(id: string): Promise<Policy | null> {
@@ -37,15 +38,14 @@ export async function getPolicyById(id: string): Promise<Policy | null> {
     const fullPath = path.join(policiesDirectory, `${id}.md`);
     const fileContents = fs.readFileSync(fullPath, 'utf8');
 
-    const processedContent = await remark()
-      .use(html)
-      .process(fileContents);
+    const processedContent = await remark().use(html).process(fileContents);
 
     return {
       id,
-      title: id.split('-').map(word =>
-        word.charAt(0).toUpperCase() + word.slice(1)
-      ).join(' '),
+      title: id
+        .split('-')
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' '),
       content: processedContent.toString(),
     };
   } catch {

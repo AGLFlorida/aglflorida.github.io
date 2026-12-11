@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { Breadcrumbs } from '../Breadcrumbs';
 import { usePathname } from 'next/navigation';
+import { Breadcrumbs } from '../Breadcrumbs';
 
 // Mock next/navigation
 jest.mock('next/navigation', () => ({
@@ -14,7 +14,11 @@ jest.mock('react', () => {
   return {
     ...actual,
     useSyncExternalStore: jest.fn(
-      (_subscribe: () => () => void, _getClientSnapshot: () => boolean, _getServerSnapshot: () => boolean) => true
+      (
+        _subscribe: () => () => void,
+        _getClientSnapshot: () => boolean,
+        _getServerSnapshot: () => boolean,
+      ) => true,
     ),
   };
 });
@@ -80,4 +84,3 @@ describe('Breadcrumbs', () => {
     expect(oneLink).toHaveAttribute('href', '/blog/page/1');
   });
 });
-

@@ -1,0 +1,12 @@
+// Port of eslint-plugin-no-unsanitized property: HTML sinks assigned a non-literal.
+engine biome(1.0)
+language js(typescript,jsx)
+
+or { `$_.$prop = $value`, `$_.$prop += $value` } as $assign where {
+  $prop <: or { `innerHTML`, `outerHTML` },
+  not $value <: JsStringLiteralExpression(),
+  register_diagnostic(
+    span=$assign,
+    message="Assigning a non-literal to innerHTML/outerHTML can inject markup; sanitize it or use textContent (no-unsanitized/property)."
+  )
+}

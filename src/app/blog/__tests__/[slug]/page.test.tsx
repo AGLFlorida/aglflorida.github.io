@@ -13,8 +13,8 @@ jest.mock('remark', () => ({
 }));
 
 import { render, screen } from '@testing-library/react';
-import BlogPostPage, { generateStaticParams } from '../../[slug]/page';
 import { getPostBySlug, getSortedPosts } from '@/lib/getPosts';
+import BlogPostPage, { generateStaticParams } from '../../[slug]/page';
 
 const mockGetPostBySlug = getPostBySlug as jest.MockedFunction<typeof getPostBySlug>;
 const mockGetSortedPosts = getSortedPosts as jest.MockedFunction<typeof getSortedPosts>;
@@ -42,16 +42,12 @@ describe('BlogPostPage', () => {
     expect(container.querySelector('.prose')).toBeInTheDocument();
   });
 
-  it('should render not found message when post does not exist', async () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    mockGetPostBySlug.mockResolvedValue(null as any);
+  it('should return a 404 when post does not exist', async () => {
+    mockGetPostBySlug.mockResolvedValue(null);
 
     const params = Promise.resolve({ slug: 'non-existent' });
-    const page = await BlogPostPage({ params });
-    render(page);
 
-    expect(screen.getByText('Post Not Found')).toBeInTheDocument();
-    expect(screen.getByText(/requested post could not be found/i)).toBeInTheDocument();
+    await expect(BlogPostPage({ params })).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
   });
 
   it('should call getPostBySlug with correct slug', async () => {
@@ -79,10 +75,6 @@ describe('generateStaticParams', () => {
 
     const params = await generateStaticParams();
 
-    expect(params).toEqual([
-      { slug: 'post-1' },
-      { slug: 'post-2' },
-    ]);
+    expect(params).toEqual([{ slug: 'post-1' }, { slug: 'post-2' }]);
   });
 });
-

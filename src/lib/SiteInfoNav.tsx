@@ -32,10 +32,7 @@ export function SiteInfoNav({ currentPath }: SiteInfoNavProps) {
           return (
             <li key={href}>
               {isCurrent ? (
-                <span
-                  className="font-medium text-gray-700"
-                  aria-current="page"
-                >
+                <span className="font-medium text-gray-700" aria-current="page">
                   {label}
                 </span>
               ) : (

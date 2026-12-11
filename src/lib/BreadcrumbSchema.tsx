@@ -11,10 +11,10 @@ export function generateBreadcrumbSchemaForPath(pathname: string) {
   const items = [
     { name: 'Home', url: baseUrl },
     ...segments.map((segment, index) => {
-      const href = '/' + segments.slice(0, index + 1).join('/');
+      const href = `/${segments.slice(0, index + 1).join('/')}`;
       const name = decodeURIComponent(segment)
         .replace(/[-_]+/g, ' ')
-        .replace(/\b\w/g, char => char.toUpperCase());
+        .replace(/\b\w/g, (char) => char.toUpperCase());
       return {
         name,
         url: `${baseUrl}${href}`,
@@ -24,4 +24,3 @@ export function generateBreadcrumbSchemaForPath(pathname: string) {
 
   return generateBreadcrumbSchema(items);
 }
-

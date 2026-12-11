@@ -16,7 +16,12 @@ type StoreBadge = {
 };
 
 const STORE_BADGES: Record<string, StoreBadge> = {
-  'App Store': { src: '/badges/app-store.svg', alt: 'Download on the App Store', width: 144, height: 48 },
+  'App Store': {
+    src: '/badges/app-store.svg',
+    alt: 'Download on the App Store',
+    width: 144,
+    height: 48,
+  },
   'Play Store': {
     src: '/badges/google-play.png',
     alt: 'Get it on Google Play',
@@ -83,8 +88,8 @@ export function ExternalLinkItem({ link, compact = false }: ExternalLinkItemProp
         <StoreBadgeImage badge={badge} scale={scale} />
       ) : (
         <>
-          {(link.text === 'Github' || link.text === 'GitHub') && <IconGithub className="h-5 w-5" aria-hidden />}
-          {link.text === 'Website' && <IconGlobe className="h-5 w-5" aria-hidden />}
+          {(link.text === 'Github' || link.text === 'GitHub') && <IconGithub className="h-5 w-5" />}
+          {link.text === 'Website' && <IconGlobe className="h-5 w-5" />}
           <span>{link.text}</span>
         </>
       )}

@@ -1,0 +1,14 @@
+// Smart-typography characters (curly quotes, en dash, ellipsis) in string
+// literals, template text, and JSX text. Mirrors scripts/check-unicode.ts, which
+// also covers comments and non-JS files that Biome plugins cannot see.
+engine biome(1.0)
+language js(typescript,jsx)
+
+or { JsStringLiteralExpression(), JsTemplateChunkElement(), JsxText(), JsxString() } as $text where {
+  $text <: r"(?s).*[\x{2018}\x{2019}\x{201C}\x{201D}\x{2013}\x{2026}].*",
+  register_diagnostic(
+    span=$text,
+    message="Smart quote, en dash, or ellipsis in text; use straight quotes, a hyphen, or three dots (check-unicode).",
+    severity="warn"
+  )
+}

@@ -1,13 +1,12 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Metadata } from 'next';
 import { getPartners } from '@/lib/getPartners';
 import { generateOpenGraphMetadata, generateTwitterMetadata } from '@/lib/metadata';
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
   const title = 'Partners | AGL Consulting LLC';
-  const description =
-    'We\'re selective about who we send clients to. These are the ones we trust.';
+  const description = "We're selective about who we send clients to. These are the ones we trust.";
 
   return {
     title,

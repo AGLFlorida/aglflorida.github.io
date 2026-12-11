@@ -1,0 +1,11 @@
+// Port of eslint-plugin-security detect-non-literal-require.
+engine biome(1.0)
+language js(typescript,jsx)
+
+`require($module)` as $call where {
+  not $module <: JsStringLiteralExpression(),
+  register_diagnostic(
+    span=$call,
+    message="require() with a non-literal module path can load attacker-chosen code (security/detect-non-literal-require)."
+  )
+}

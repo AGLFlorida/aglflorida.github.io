@@ -1,0 +1,76 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "src/**",
+      "scripts/**",
+      "tests/**",
+      "*.ts",
+      "*.js",
+      "*.mjs",
+      "*.json",
+      ".*.js",
+      ".*.json",
+      "!**/*.md"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "plugins": [
+    "./tools/biome-security/detect-buffer-noassert.grit",
+    "./tools/biome-security/detect-child-process.grit",
+    "./tools/biome-security/detect-disable-mustache-escape.grit",
+    "./tools/biome-security/detect-new-buffer.grit",
+    "./tools/biome-security/detect-non-literal-regexp.grit",
+    "./tools/biome-security/detect-non-literal-require.grit",
+    "./tools/biome-security/detect-possible-timing-attacks.grit",
+    "./tools/biome-security/detect-pseudo-random-bytes.grit",
+    "./tools/biome-security/no-unsanitized-method.grit",
+    "./tools/biome-security/no-unsanitized-property.grit",
+    "./tools/biome-unicode/bidi-characters.grit",
+    "./tools/biome-unicode/smart-typography.grit"
+  ],
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "next": "recommended",
+      "react": "recommended"
+    },
+    "rules": {
+      "preset": "recommended",
+      "security": {
+        "noDangerouslySetInnerHtml": "off"
+      },
+      "suspicious": {
+        "noExplicitAny": "error"
+      }
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  }
+}

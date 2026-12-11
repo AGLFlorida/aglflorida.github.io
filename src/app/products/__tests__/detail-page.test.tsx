@@ -12,9 +12,9 @@ jest.mock('remark', () => ({
 }));
 
 import { render, screen } from '@testing-library/react';
-import ProductPage from '../[id]/page';
-import { getProductById } from '@/lib/getProducts';
 import { getSortedPosts } from '@/lib/getPosts';
+import { getProductById } from '@/lib/getProducts';
+import ProductPage from '../[id]/page';
 
 const mockGetProductById = getProductById as jest.MockedFunction<typeof getProductById>;
 const mockGetSortedPosts = getSortedPosts as jest.MockedFunction<typeof getSortedPosts>;
@@ -84,7 +84,9 @@ describe('ProductPage', () => {
       price: 'Contact for Pricing',
     });
 
-    const { container } = render(await ProductPage({ params: Promise.resolve({ id: 'vesselog' }) }));
+    const { container } = render(
+      await ProductPage({ params: Promise.resolve({ id: 'vesselog' }) }),
+    );
 
     const scripts = container.querySelectorAll('script[type="application/ld+json"]');
     const softwareSchema = Array.from(scripts)
@@ -105,7 +107,9 @@ describe('ProductPage', () => {
       price: 'Contact for Pricing',
     });
 
-    const { container } = render(await ProductPage({ params: Promise.resolve({ id: 'fractional-cto' }) }));
+    const { container } = render(
+      await ProductPage({ params: Promise.resolve({ id: 'fractional-cto' }) }),
+    );
 
     const scripts = container.querySelectorAll('script[type="application/ld+json"]');
     const softwareSchema = Array.from(scripts)
@@ -126,14 +130,29 @@ describe('ProductPage', () => {
       price: 'Free',
     });
     mockGetSortedPosts.mockReturnValue([
-      { slug: 'n-back-1-7-0', title: 'Dual N-Back 1.7.0: Guess Feedback', date: '2026-10-01', excerpt: '', products: ['n-back'] },
-      { slug: 'unrelated-post', title: 'Unrelated Post', date: '2026-01-01', excerpt: '', products: ['vesselog'] },
+      {
+        slug: 'n-back-1-7-0',
+        title: 'Dual N-Back 1.7.0: Guess Feedback',
+        date: '2026-10-01',
+        excerpt: '',
+        products: ['n-back'],
+      },
+      {
+        slug: 'unrelated-post',
+        title: 'Unrelated Post',
+        date: '2026-01-01',
+        excerpt: '',
+        products: ['vesselog'],
+      },
     ]);
 
     render(await ProductPage({ params: Promise.resolve({ id: 'n-back' }) }));
 
     expect(screen.getByRole('heading', { name: 'Related Posts' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Dual N-Back 1.7.0: Guess Feedback' })).toHaveAttribute('href', '/blog/n-back-1-7-0');
+    expect(screen.getByRole('link', { name: 'Dual N-Back 1.7.0: Guess Feedback' })).toHaveAttribute(
+      'href',
+      '/blog/n-back-1-7-0',
+    );
     expect(screen.queryByRole('link', { name: 'Unrelated Post' })).not.toBeInTheDocument();
   });
 

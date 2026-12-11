@@ -1,0 +1,10 @@
+// Port of eslint-plugin-security detect-disable-mustache-escape.
+engine biome(1.0)
+language js(typescript,jsx)
+
+`$_.escapeMarkup = false` as $assign where {
+  register_diagnostic(
+    span=$assign,
+    message="Disabling template escaping enables XSS (security/detect-disable-mustache-escape)."
+  )
+}
