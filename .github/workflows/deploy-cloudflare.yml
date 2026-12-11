@@ -1,5 +1,5 @@
 name: Deploy to Cloudflare
-run-name: "Deploy to Cloudflare@${{ inputs.ref }}"
+run-name: ${{ inputs.ref && format('Deploy to Cloudflare@{0}', inputs.ref) || 'Deploy to Cloudflare' }}
 
 on:
   # Manual deploy to production. Enter a release version to deploy that
