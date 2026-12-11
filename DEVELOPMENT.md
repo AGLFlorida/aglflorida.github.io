@@ -35,6 +35,10 @@ npm run compile
 npm run build
 ```
 
+Biome does not replace every `eslint-config-next` rule. Known gaps include
+`react-hooks/set-state-in-effect`, other React Compiler rules, and
+`@next/next/no-html-link-for-pages`.
+
 Regex denial of service (ReDoS) is not checked locally. It is covered by CodeQL
 code scanning on GitHub (`js/redos`, `js/polynomial-redos`).
 

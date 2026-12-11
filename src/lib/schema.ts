@@ -50,6 +50,7 @@ export interface ProjectSchema {
   '@type': 'SoftwareApplication';
   name: string;
   description: string;
+  url: string;
   applicationCategory?: string;
   operatingSystem?: string;
   offers?: {
@@ -195,7 +196,7 @@ export function generateArticleSchema(
 export function generateProjectSchema(
   title: string,
   description: string,
-  _url: string,
+  url: string,
   applicationCategory?: string,
   operatingSystem?: string,
 ): ProjectSchema {
@@ -204,6 +205,7 @@ export function generateProjectSchema(
     '@type': 'SoftwareApplication',
     name: title,
     description,
+    url,
     author: {
       '@type': 'Person',
       name: 'Brandon Shoop',

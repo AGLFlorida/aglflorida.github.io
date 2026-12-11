@@ -49,7 +49,7 @@ export default async function ProductsPage() {
 
           {/* Mobile Apps Section */}
           <section className="mb-12">
-            <h2 className="font-heading text-h2 font-semibold mb-6" id="#products">
+            <h2 className="font-heading text-h2 font-semibold mb-6" id="products">
               Software Products
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -191,6 +191,10 @@ export const softwareApplicationSchema = {
       type: 'string',
       minLength: 1,
     },
+    url: {
+      type: 'string',
+      format: 'uri',
+    },
     applicationCategory: {
       type: 'string',
     },

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SiteInfoNav } from '@/lib/SiteInfoNav';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
 
   return {
     title: 'Accessibility Statement | Our Commitment to Inclusive Access',

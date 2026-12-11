@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { IconLinkedIn } from '@/lib/icons';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
 
   return {
     title: 'Meet the Team | AGL Consulting',

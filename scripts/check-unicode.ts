@@ -2,7 +2,10 @@
 /**
  * Scans src/ for smart-typography characters that commonly slip in via
  * autocorrect (curly quotes, en dash, ellipsis) and reports them as
- * GitHub Actions warning annotations. Non-blocking: always exits 0.
+ * GitHub Actions warning annotations. These are non-blocking.
+ *
+ * Bidirectional control characters are errors and fail the run, since they can
+ * make code render differently than it runs.
  *
  * Em dash (—) and the copyright symbol (©) are intentionally allowed and
  * excluded from this check.
@@ -12,6 +15,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SRC_DIR = path.join(process.cwd(), 'src');
+const BIDI_DIRS = ['src', 'scripts', 'tests', 'tools'];
+const BIDI_CHARS = /[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/;
 
 const SUSPECT_CHARS: Record<string, string> = {
   '\u2018': "left single quote (U+2018) - use a straight apostrophe (')",
@@ -23,7 +28,7 @@ const SUSPECT_CHARS: Record<string, string> = {
 };
 
 const IGNORED_DIRS = new Set(['node_modules', '.next', 'out']);
-const TEXT_EXTENSIONS = new Set(['.ts', '.tsx', '.md', '.mdx', '.json', '.css']);
+const TEXT_EXTENSIONS = new Set(['.ts', '.tsx', '.md', '.mdx', '.json', '.css', '.js', '.grit']);
 
 function walk(dir: string, files: string[] = []): string[] {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -61,4 +66,22 @@ if (warningCount === 0) {
   console.log(`\nFound ${warningCount} suspect character(s) in src/. See warnings above.`);
 }
 
-process.exit(0);
+let bidiCount = 0;
+
+for (const dir of BIDI_DIRS) {
+  for (const file of walk(path.join(process.cwd(), dir))) {
+    const relativePath = path.relative(process.cwd(), file);
+    fs.readFileSync(file, 'utf8')
+      .split('\n')
+      .forEach((line, index) => {
+        if (BIDI_CHARS.test(line)) {
+          bidiCount += 1;
+          console.log(
+            `::error file=${relativePath},line=${index + 1}::Found bidirectional control character`,
+          );
+        }
+      });
+  }
+}
+
+process.exit(bidiCount === 0 ? 0 : 1);

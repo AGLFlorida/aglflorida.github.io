@@ -151,6 +151,7 @@ describe('schema', () => {
       expect(schema['@type']).toBe('SoftwareApplication');
       expect(schema.name).toBe('Test Project');
       expect(schema.description).toBe('Test description');
+      expect(schema.url).toBe('https://aglflorida.com/projects/test-project');
       expect(schema.author).toEqual({
         '@type': 'Person',
         name: 'Brandon Shoop',

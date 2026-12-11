@@ -8,7 +8,10 @@ or {
   `$_.setHTMLUnsafe($html)` as $call,
   `$_.parseHTMLUnsafe($html)` as $call,
   `document.write($html)` as $call,
-  `document.writeln($html)` as $call
+  `document.writeln($html)` as $call,
+  `$_.document.write($html)` as $call,
+  `$_.document.writeln($html)` as $call,
+  `import($html)` as $call
 } where {
   not $html <: JsStringLiteralExpression(),
   register_diagnostic(

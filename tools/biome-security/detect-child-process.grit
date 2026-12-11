@@ -19,6 +19,25 @@ or {
       message="exec/execSync runs its command through a shell; use execFile with an argument array (security/detect-child-process)."
     )
   },
+  or { `require($source).exec($command, $...)`, `require($source).execSync($command, $...)` } as $call where {
+    $source <: r"^.(?:node:)?child_process.$",
+    not $command <: JsStringLiteralExpression(),
+    register_diagnostic(
+      span=$call,
+      message="exec/execSync runs its command through a shell; use execFile with an argument array (security/detect-child-process)."
+    )
+  },
+  or {
+    `import * as $name from $source` as $import where { not $name <: r"(?i)^(?:child_?process|cp)$" },
+    `import { exec as $_ } from $source` as $import,
+    `import { execSync as $_ } from $source` as $import
+  } where {
+    $source <: r"^.(?:node:)?child_process.$",
+    register_diagnostic(
+      span=$import,
+      message="Import child_process as childProcess and do not rename exec/execSync, so shell calls stay detectable (security/detect-child-process)."
+    )
+  },
   JsPropertyObjectMember() as $member where {
     $member <: `shell: true`,
     register_diagnostic(
