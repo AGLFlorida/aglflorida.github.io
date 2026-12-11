@@ -46,6 +46,10 @@ preview. It builds with `NEXT_PUBLIC_NOINDEX=true`, which adds a `noindex, nofol
 robots meta tag so search engines do not index a duplicate of production. The
 Cloudflare build does not set it.
 
+Two things would silently defeat it: a page that exports its own `robots` metadata
+(it replaces the root value), and a `Disallow` in `public/robots.txt` (crawlers could
+no longer read the tag).
+
 ## Quality and security gates
 
 These run in CI (`.github/workflows/ci.yml`) and can also be run locally:
