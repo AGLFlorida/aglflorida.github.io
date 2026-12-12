@@ -23,9 +23,9 @@ export function SiteInfoNav({ currentPath }: SiteInfoNavProps) {
       className="bg-white border border-gray-200 rounded-lg shadow p-2 w-full"
       aria-label="Site information"
     >
-      <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-3">
+      <p className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-3">
         Site information
-      </h2>
+      </p>
       <ul className="space-y-2">
         {SITE_INFO_LINKS.map(({ href, label }) => {
           const isCurrent = href === currentPath;

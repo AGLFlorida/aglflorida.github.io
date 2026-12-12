@@ -19,4 +19,4 @@ links:
     url: "https://play.google.com/store/apps/details?id=com.agl.nback"
 ---
 
-Link: [Founder's Notes: N-Back](https://brandonshoop.com/projects/nback-app)
+Link: [Founder's Notes: N-Back](https://brandonshoop.com/blog/nback-app)
