@@ -35,19 +35,7 @@ function trimmed(value: string | undefined): string {
 
 // Each run of control characters becomes one space so header fields cannot be split
 function stripControlChars(value: string): string {
-  let out = '';
-  let inRun = false;
-  for (const char of value) {
-    const code = char.charCodeAt(0);
-    const control = code < 0x20 || code === 0x7f;
-    if (!control) {
-      out += char;
-    } else if (!inRun) {
-      out += ' ';
-    }
-    inRun = control;
-  }
-  return out;
+  return value.replace(/\p{Cc}+/gu, ' ');
 }
 
 // Content-Length can be absent (chunked bodies), so the cap is enforced while reading bytes

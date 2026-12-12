@@ -2,7 +2,7 @@
 engine biome(1.0)
 language js(typescript,jsx)
 
-or { `$obj[$key]`, `$obj[$key] = $value`, `$obj[$key] += $value`, `delete $obj[$key]` } as $access where {
+or { `$obj[$key]`, `$obj[$key] = $value`, `$obj[$key] += $value` } as $access where {
   not $key <: or { JsStringLiteralExpression(), JsNumberLiteralExpression() },
   register_diagnostic(
     span=$access,

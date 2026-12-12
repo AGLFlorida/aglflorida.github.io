@@ -101,7 +101,8 @@ Biome does not replace every `eslint-config-next` rule. Known gaps include
 `tools/biome-security/detect-object-injection.grit` flags bracket access, assignment and
 `delete` with a non-literal key. It is scoped to `worker/` (tests excluded), where user input is
 handled, because it would be noisy in the rest of the code. Use a fixed property name or a
-`Map` instead of a dynamic key.
+`Map` instead of a dynamic key. A variable array index (`items[i]`) is flagged too; use
+`items.at(i)`.
 
 Regex denial of service (ReDoS) is not checked locally. It is covered by CodeQL
 code scanning on GitHub (`js/redos`, `js/polynomial-redos`).
