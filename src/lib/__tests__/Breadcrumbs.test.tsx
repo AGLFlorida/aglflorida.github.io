@@ -69,18 +69,25 @@ describe('Breadcrumbs', () => {
   });
 
   it('should create correct hrefs for each breadcrumb', () => {
-    mockUsePathname.mockReturnValue('/blog/page/1');
+    mockUsePathname.mockReturnValue('/projects/recall-kit');
 
     render(<Breadcrumbs />);
 
-    const homeLink = screen.getByText('Home').closest('a');
-    const blogLink = screen.getByText('blog').closest('a');
-    const pageLink = screen.getByText('page').closest('a');
-    const oneLink = screen.getByText('1').closest('a');
+    expect(screen.getByText('Home').closest('a')).toHaveAttribute('href', '/');
+    expect(screen.getByText('projects').closest('a')).toHaveAttribute('href', '/projects');
+    expect(screen.getByText('recall-kit').closest('a')).toHaveAttribute(
+      'href',
+      '/projects/recall-kit',
+    );
+  });
 
-    expect(homeLink).toHaveAttribute('href', '/');
-    expect(blogLink).toHaveAttribute('href', '/blog');
-    expect(pageLink).toHaveAttribute('href', '/blog/page');
-    expect(oneLink).toHaveAttribute('href', '/blog/page/1');
+  it('should link the blog crumb to the first page and hide pagination', () => {
+    mockUsePathname.mockReturnValue('/blog/page/2');
+
+    render(<Breadcrumbs />);
+
+    expect(screen.getByText('blog').closest('a')).toHaveAttribute('href', '/blog/page/1');
+    expect(screen.queryByText('page')).not.toBeInTheDocument();
+    expect(screen.queryByText('2')).not.toBeInTheDocument();
   });
 });

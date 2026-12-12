@@ -59,4 +59,18 @@ describe('ProductsPage', () => {
     expect(titleLink).toHaveAttribute('href', '/products/recall-kit');
     expect(titleLink.querySelector('svg')).not.toBeNull();
   });
+
+  it('lists consulting services before software products', async () => {
+    const base = { date: '2026-01-01', description: 'Summary', contentHtml: '' };
+    mockGetSortedProducts.mockResolvedValue([
+      { ...base, id: 'app', title: 'Sample App', type: 'mobile-app' },
+      { ...base, id: 'service', title: 'Sample Service', type: 'consulting' },
+    ]);
+
+    render(await ProductsPage());
+
+    const service = screen.getByRole('link', { name: 'Sample Service' });
+    const app = screen.getByRole('link', { name: 'Sample App' });
+    expect(service.compareDocumentPosition(app)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
 });

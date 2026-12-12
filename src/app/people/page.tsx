@@ -2,15 +2,22 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IconLinkedIn } from '@/lib/icons';
+import { generateOpenGraphMetadata, generateTwitterMetadata } from '@/lib/metadata';
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
+  const title = 'Meet the Team | AGL Consulting';
+  const description =
+    'Meet Aliza Shoop and Brandon Shoop of AGL Consulting, professionals who got tired of watching good teams get bad advice.';
 
   return {
-    title: 'Meet the Team | AGL Consulting',
+    title,
+    description,
     alternates: {
       canonical: `${baseUrl}/people`,
     },
+    openGraph: generateOpenGraphMetadata(title, description, `${baseUrl}/people`),
+    twitter: generateTwitterMetadata(title, description),
   };
 }
 

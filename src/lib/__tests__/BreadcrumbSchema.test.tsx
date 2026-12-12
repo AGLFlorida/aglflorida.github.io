@@ -35,7 +35,7 @@ describe('BreadcrumbSchema', () => {
         '@type': 'ListItem',
         position: 2,
         name: 'Blog',
-        item: 'https://aglflorida.com/blog',
+        item: 'https://aglflorida.com/blog/page/1',
       });
     });
 
@@ -48,7 +48,7 @@ describe('BreadcrumbSchema', () => {
         '@type': 'ListItem',
         position: 2,
         name: 'Blog',
-        item: 'https://aglflorida.com/blog',
+        item: 'https://aglflorida.com/blog/page/1',
       });
       expect(schema.itemListElement[2]).toEqual({
         '@type': 'ListItem',
@@ -89,12 +89,19 @@ describe('BreadcrumbSchema', () => {
     });
 
     it('should handle deep nested paths', () => {
-      const schema = generateBreadcrumbSchemaForPath('/blog/page/1');
+      const schema = generateBreadcrumbSchemaForPath('/docs/guides/setup');
 
       expect(schema.itemListElement).toHaveLength(4);
+      expect(schema.itemListElement[1].name).toBe('Docs');
+      expect(schema.itemListElement[2].name).toBe('Guides');
+      expect(schema.itemListElement[3].name).toBe('Setup');
+    });
+
+    it('should collapse blog pagination into the Blog crumb', () => {
+      const schema = generateBreadcrumbSchemaForPath('/blog/page/2');
+
+      expect(schema.itemListElement).toHaveLength(2);
       expect(schema.itemListElement[1].name).toBe('Blog');
-      expect(schema.itemListElement[2].name).toBe('Page');
-      expect(schema.itemListElement[3].name).toBe('1');
     });
 
     it('should use correct base URL from environment', () => {
@@ -102,7 +109,7 @@ describe('BreadcrumbSchema', () => {
       const schema = generateBreadcrumbSchemaForPath('/blog');
 
       expect(schema.itemListElement[0].item).toBe('https://example.com');
-      expect(schema.itemListElement[1].item).toBe('https://example.com/blog');
+      expect(schema.itemListElement[1].item).toBe('https://example.com/blog/page/1');
     });
 
     it('should fallback to default URL when env var is not set', () => {
@@ -113,7 +120,7 @@ describe('BreadcrumbSchema', () => {
     });
 
     it('should maintain correct position ordering', () => {
-      const schema = generateBreadcrumbSchemaForPath('/blog/page/1');
+      const schema = generateBreadcrumbSchemaForPath('/projects/recall-kit');
 
       schema.itemListElement.forEach((item, index) => {
         expect(item.position).toBe(index + 1);
