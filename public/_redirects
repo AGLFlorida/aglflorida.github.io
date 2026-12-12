@@ -1,0 +1,4 @@
+/blog /blog/page/1 301
+/blog/ /blog/page/1 301
+/blog/page /blog/page/1 301
+/blog/page/ /blog/page/1 301

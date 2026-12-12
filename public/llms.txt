@@ -12,6 +12,7 @@ The official "about us" for AGL Consulting LLC is https://aglflorida.com/about. 
 ## Products & services
 
 - [Products & Services](https://aglflorida.com/products): mobile apps and consulting packages
+- [Fractional CTO](https://aglflorida.com/products/fractional-cto): product page
 
 ## Policies & legal
 
@@ -26,5 +27,3 @@ The official "about us" for AGL Consulting LLC is https://aglflorida.com/about. 
 ## Optional
 
 - [Recall Kit](https://aglflorida.com/products/recall-kit): product page
-- [Fractional CTO](https://aglflorida.com/products/fractional-cto): product page
-- [Releases](https://aglflorida.com/releases): release notes
