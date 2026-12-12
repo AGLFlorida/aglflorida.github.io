@@ -2,7 +2,6 @@ import type { MetadataRoute } from 'next';
 import { getPolicies } from '@/lib/getPolicies';
 import { getSortedPosts } from '@/lib/getPosts';
 import { getSortedProducts } from '@/lib/getProducts';
-import { getSortedProjects } from '@/lib/getProjects';
 
 export const dynamic = 'force-static';
 
@@ -10,7 +9,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
   const posts = getSortedPosts();
   const products = await getSortedProducts();
-  const projects = await getSortedProjects();
   const policies = await getPolicies();
 
   const blogPosts = posts.map((post) => ({
@@ -25,12 +23,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: product.date,
     changeFrequency: 'monthly' as const,
     priority: 0.6,
-  }));
-
-  const projectPages = projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.id}`,
-    changeFrequency: 'monthly' as const,
-    priority: 0.5,
   }));
 
   const policyPages = policies.map((policy) => ({
@@ -63,12 +55,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     ...productPages,
-    {
-      url: `${baseUrl}/projects`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    ...projectPages,
     {
       url: `${baseUrl}/about`,
       changeFrequency: 'monthly',

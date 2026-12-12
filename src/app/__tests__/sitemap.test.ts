@@ -14,18 +14,15 @@ jest.mock('remark', () => ({
 jest.mock('@/lib/getPolicies');
 jest.mock('@/lib/getPosts');
 jest.mock('@/lib/getProducts');
-jest.mock('@/lib/getProjects');
 
 import { getPolicies } from '@/lib/getPolicies';
 import { getSortedPosts } from '@/lib/getPosts';
 import { getSortedProducts } from '@/lib/getProducts';
-import { getSortedProjects } from '@/lib/getProjects';
 import sitemap from '../sitemap';
 
 const mockGetPolicies = getPolicies as jest.MockedFunction<typeof getPolicies>;
 const mockGetSortedPosts = getSortedPosts as jest.MockedFunction<typeof getSortedPosts>;
 const mockGetSortedProducts = getSortedProducts as jest.MockedFunction<typeof getSortedProducts>;
-const mockGetSortedProjects = getSortedProjects as jest.MockedFunction<typeof getSortedProjects>;
 
 describe('sitemap', () => {
   const originalEnv = process.env.NEXT_PUBLIC_BASE_URL;
@@ -53,18 +50,6 @@ describe('sitemap', () => {
         contentHtml: '',
       },
     ]);
-    mockGetSortedProjects.mockResolvedValue([
-      {
-        id: 'project-1',
-        title: 'Project 1',
-        date: '2025-01-01',
-        description: 'Desc',
-        contentHtml: '',
-        features: [],
-        technologies: [],
-        links: [],
-      },
-    ]);
     mockGetPolicies.mockResolvedValue([{ id: 'policy-1', title: 'Policy 1', content: 'Content' }]);
 
     const result = await sitemap();
@@ -81,7 +66,6 @@ describe('sitemap', () => {
       { slug: 'my-post', title: 'My Post', date: '2025-01-01', excerpt: 'Excerpt' },
     ]);
     mockGetSortedProducts.mockResolvedValue([]);
-    mockGetSortedProjects.mockResolvedValue([]);
     mockGetPolicies.mockResolvedValue([]);
 
     const result = await sitemap();
@@ -93,35 +77,19 @@ describe('sitemap', () => {
     expect(blogPost?.priority).toBe(0.5);
   });
 
-  it('should include projects in sitemap', async () => {
+  it('should exclude projects from sitemap', async () => {
     mockGetSortedPosts.mockReturnValue([]);
     mockGetSortedProducts.mockResolvedValue([]);
-    mockGetSortedProjects.mockResolvedValue([
-      {
-        id: 'recall-kit',
-        title: 'RecallKit',
-        date: '2025-01-01',
-        description: 'Desc',
-        contentHtml: '',
-        features: [],
-        technologies: [],
-        links: [],
-      },
-    ]);
     mockGetPolicies.mockResolvedValue([]);
 
     const result = await sitemap();
 
-    const project = result.find((item) => item.url === 'https://example.com/projects/recall-kit');
-    expect(project).toBeDefined();
-    expect(project?.changeFrequency).toBe('monthly');
-    expect(project?.priority).toBe(0.5);
+    expect(result.some((item) => item.url.includes('/projects'))).toBe(false);
   });
 
   it('should include policies in sitemap', async () => {
     mockGetSortedPosts.mockReturnValue([]);
     mockGetSortedProducts.mockResolvedValue([]);
-    mockGetSortedProjects.mockResolvedValue([]);
     mockGetPolicies.mockResolvedValue([
       { id: 'privacy-policy', title: 'Privacy Policy', content: 'Content' },
     ]);
@@ -139,7 +107,6 @@ describe('sitemap', () => {
   it('should include static pages with correct priorities', async () => {
     mockGetSortedPosts.mockReturnValue([]);
     mockGetSortedProducts.mockResolvedValue([]);
-    mockGetSortedProjects.mockResolvedValue([]);
     mockGetPolicies.mockResolvedValue([]);
 
     const result = await sitemap();
@@ -167,7 +134,6 @@ describe('sitemap', () => {
   it('should handle empty data gracefully', async () => {
     mockGetSortedPosts.mockReturnValue([]);
     mockGetSortedProducts.mockResolvedValue([]);
-    mockGetSortedProjects.mockResolvedValue([]);
     mockGetPolicies.mockResolvedValue([]);
 
     const result = await sitemap();
@@ -183,7 +149,6 @@ describe('sitemap', () => {
       { slug: 'my-post', title: 'My Post', date: '2025-01-01', excerpt: 'Excerpt' },
     ]);
     mockGetSortedProducts.mockResolvedValue([]);
-    mockGetSortedProjects.mockResolvedValue([]);
     mockGetPolicies.mockResolvedValue([]);
 
     const result = await sitemap();
@@ -215,7 +180,6 @@ describe('sitemap', () => {
         contentHtml: '',
       },
     ]);
-    mockGetSortedProjects.mockResolvedValue([]);
     mockGetPolicies.mockResolvedValue([]);
 
     const result = await sitemap();
