@@ -10,6 +10,7 @@
       "src/**",
       "scripts/**",
       "tests/**",
+      "worker/**",
       "*.ts",
       "*.js",
       "*.mjs",
@@ -42,6 +43,10 @@
     "./tools/biome-security/detect-new-buffer.grit",
     "./tools/biome-security/detect-non-literal-regexp.grit",
     "./tools/biome-security/detect-non-literal-require.grit",
+    {
+      "path": "./tools/biome-security/detect-object-injection.grit",
+      "includes": ["worker/**", "!worker/**/__tests__/**"]
+    },
     "./tools/biome-security/detect-possible-timing-attacks.grit",
     "./tools/biome-security/detect-pseudo-random-bytes.grit",
     "./tools/biome-security/no-unsanitized-method.grit",

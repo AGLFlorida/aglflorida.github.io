@@ -24,15 +24,30 @@ interface ContactFields {
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const CONTROL_CHARS = /[\u0000-\u001f\u007f]+/g;
 
 function json(body: { ok: boolean; error?: string }, status: number): Response {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
-function field(raw: Record<string, string | undefined>, key: string): string {
-  const value = raw[key];
+function trimmed(value: string | undefined): string {
   return typeof value === 'string' ? value.trim() : '';
+}
+
+// Each run of control characters becomes one space so header fields cannot be split
+function stripControlChars(value: string): string {
+  let out = '';
+  let inRun = false;
+  for (const char of value) {
+    const code = char.charCodeAt(0);
+    const control = code < 0x20 || code === 0x7f;
+    if (!control) {
+      out += char;
+    } else if (!inRun) {
+      out += ' ';
+    }
+    inRun = control;
+  }
+  return out;
 }
 
 // Content-Length can be absent (chunked bodies), so the cap is enforced while reading bytes
@@ -73,11 +88,11 @@ async function readFields(request: Request): Promise<ContactFields | 'too-large'
     return null;
   }
   return {
-    name: field(raw, 'name'),
-    email: field(raw, 'email'),
-    message: field(raw, 'message'),
-    website: field(raw, 'website'),
-    token: field(raw, 'token'),
+    name: trimmed(raw.name),
+    email: trimmed(raw.email),
+    message: trimmed(raw.message),
+    website: trimmed(raw.website),
+    token: trimmed(raw.token),
   };
 }
 
@@ -165,8 +180,7 @@ export async function handleContact(request: Request, env: Env): Promise<Respons
     return json({ ok: false, error: 'Verification is unavailable. Please try again.' }, 503);
   }
 
-  // Strip control characters so header fields cannot be split
-  const safeName = fields.name.replace(CONTROL_CHARS, ' ');
+  const safeName = stripControlChars(fields.name);
   try {
     await env.EMAIL.send({
       from: { email: from, name: 'AGL Contact Form' },
