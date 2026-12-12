@@ -1,13 +1,13 @@
 # Overview
-This living and evolving doc outlines the goal, mission, objecives and pillars that out site aligns on.
+This living and evolving doc outlines the goal, mission, objectives and pillars that our site aligns on.
 
 ## Goal (vision)
 Generate better organic leads through search result and generative engine discovery.
 
 ## Mission 
-Be the go to fractional CTO and builder when businesses need to boostrap a department, team, or product. 
+Be the go to fractional CTO and builder when businesses need to bootstrap a department, team, or product. 
 
-## Seach Phrases and Targets
+## Search Phrases and Targets
 - Fractional CTO in Miami and South Florida
 - AI Fractional CTO in Miami and South Florida
 - Technology Consulting in Miami and South Florida
