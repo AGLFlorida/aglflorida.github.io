@@ -19,13 +19,16 @@ export default async function Home() {
       <div className="w-full lg:w-2/3 space-y-8">
         <div className="bg-white p-6 rounded-lg shadow border border-gray-100">
           <h1 className="font-heading text-h1 font-bold mb-4">
-            We don&apos;t just advise. We build.
+            Fractional CTO and Technology Consulting in Miami
           </h1>
+          <p className="font-heading text-h2 font-semibold mb-4">
+            We don&apos;t just advise. We build.
+          </p>
           <p className="text-body mb-4">
-            AGL Consulting delivers technical expertise to organizations facing hard problems. Not
-            from a whiteboard, but from the trenches of building real products. Our consultants are
-            practitioners. The same rigor we apply to our own software is what you get when you hire
-            us.
+            AGL Consulting provides fractional technical leadership to organizations facing hard
+            problems, across South Florida and remotely nationwide. Not from a whiteboard, but from
+            the trenches of building real products. Our consultants are practitioners. The same
+            rigor we apply to our own software is what you get when you hire us.
           </p>
         </div>
 

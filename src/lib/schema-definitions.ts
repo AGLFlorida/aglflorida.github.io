@@ -289,12 +289,8 @@ export const organizationSchemaDef = {
       const: 'https://schema.org',
     },
     '@type': {
-      type: 'array',
-      items: {
-        type: 'string',
-        enum: ['Organization', 'ProfessionalService'],
-      },
-      minItems: 1,
+      type: 'string',
+      const: 'Organization',
     },
     name: {
       type: 'string',

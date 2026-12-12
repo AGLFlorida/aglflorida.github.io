@@ -10,9 +10,9 @@ import { generateOpenGraphMetadata, generateTwitterMetadata } from '@/lib/metada
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
-  const title = 'Products & Services | Mobile Apps & Consulting Packages';
+  const title = 'Technology Consulting and Software Products | AGL Consulting';
   const description =
-    'Explore our mobile applications and consulting engagement packages designed to solve real-world problems.';
+    'Technology consulting from Miami and remote: fractional CTO, workflow automation, AI enablement, and custom work, plus our own software products.';
 
   return {
     title,
@@ -38,17 +38,53 @@ export default async function ProductsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbSchema) }}
       />
-      <h1 className="font-heading text-h1 font-bold mb-8">Products &amp; Services</h1>
+      <h1 className="font-heading text-h1 font-bold mb-8">
+        Technology Consulting and Software Products
+      </h1>
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Main Content Column */}
         <div className="w-full lg:w-2/3">
           <p className="mb-8">
-            Discover our mobile applications and consulting packages designed to deliver practical
-            solutions with real-world impact.
+            We provide technology consulting through fractional CTO leadership, workflow automation,
+            AI enablement, and custom engagements. We also build and ship our own software.
           </p>
 
-          {/* Mobile Apps Section */}
+          {/* Consulting Packages Section */}
           <section className="mb-12">
+            <h2 className="font-heading text-h2 font-semibold mb-6" id="services">
+              Consulting Engagement Packages
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {consultingPackages.map((product) => (
+                <div
+                  key={product.id}
+                  className="bg-white p-6 rounded-lg shadow border border-gray-100"
+                >
+                  <h3 className="font-heading text-h3 font-semibold mb-2">
+                    <Link href={`/products/${product.id}`}>
+                      {product.title} <IconLink className="h-5 w-5 inline" />
+                    </Link>
+                  </h3>
+                  <p className="text-gray-600 mb-4">{product.description}</p>
+                  {product.price && (
+                    <p className="text-lg font-semibold text-gray-800 mb-2">{product.price}</p>
+                  )}
+                  {product.duration && (
+                    <p className="text-sm text-gray-700 mb-4">Duration: {product.duration}</p>
+                  )}
+                  <Link
+                    href={`/products/${product.id}`}
+                    className="text-blue-700 hover:text-blue-800"
+                  >
+                    View Details {'\u2192'}
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Mobile Apps Section */}
+          <section>
             <h2 className="font-heading text-h2 font-semibold mb-6" id="products">
               Software Products
             </h2>
@@ -84,40 +120,6 @@ export default async function ProductsPage() {
                       <ExternalLinkItem key={link.url} link={link} compact />
                     ))}
                   </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Consulting Packages Section */}
-          <section>
-            <h2 className="font-heading text-h2 font-semibold mb-6" id="services">
-              Consulting Engagement Packages
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {consultingPackages.map((product) => (
-                <div
-                  key={product.id}
-                  className="bg-white p-6 rounded-lg shadow border border-gray-100"
-                >
-                  <h3 className="font-heading text-h3 font-semibold mb-2">
-                    <Link href={`/products/${product.id}`}>
-                      {product.title} <IconLink className="h-5 w-5 inline" />
-                    </Link>
-                  </h3>
-                  <p className="text-gray-600 mb-4">{product.description}</p>
-                  {product.price && (
-                    <p className="text-lg font-semibold text-gray-800 mb-2">{product.price}</p>
-                  )}
-                  {product.duration && (
-                    <p className="text-sm text-gray-700 mb-4">Duration: {product.duration}</p>
-                  )}
-                  <Link
-                    href={`/products/${product.id}`}
-                    className="text-blue-700 hover:text-blue-800"
-                  >
-                    View Details {'\u2192'}
-                  </Link>
                 </div>
               ))}
             </div>

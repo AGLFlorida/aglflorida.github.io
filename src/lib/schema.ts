@@ -93,7 +93,7 @@ export interface WebsiteSchema {
 
 export interface OrganizationSchema {
   '@context': string;
-  '@type': ['Organization', 'ProfessionalService'];
+  '@type': 'Organization';
   name: string;
   url: string;
   logo?: {
@@ -263,7 +263,7 @@ export function generateWebsiteSchema(baseUrl?: string): WebsiteSchema {
 }
 
 /**
- * Generate Organization + ProfessionalService schema for the company
+ * Generate Organization schema for the company
  */
 export function generateOrganizationSchema(baseUrl?: string): OrganizationSchema {
   const url = baseUrl || process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
@@ -271,7 +271,7 @@ export function generateOrganizationSchema(baseUrl?: string): OrganizationSchema
 
   return {
     '@context': 'https://schema.org',
-    '@type': ['Organization', 'ProfessionalService'],
+    '@type': 'Organization',
     name: 'AGL Consulting LLC',
     url,
     logo: {

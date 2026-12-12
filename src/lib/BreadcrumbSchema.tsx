@@ -1,3 +1,4 @@
+import { getCrumbs } from './crumbs';
 import { generateBreadcrumbSchema } from './schema';
 
 /**
@@ -6,12 +7,10 @@ import { generateBreadcrumbSchema } from './schema';
  */
 export function generateBreadcrumbSchemaForPath(pathname: string) {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
-  const segments = pathname.split('/').filter(Boolean);
 
   const items = [
     { name: 'Home', url: baseUrl },
-    ...segments.map((segment, index) => {
-      const href = `/${segments.slice(0, index + 1).join('/')}`;
+    ...getCrumbs(pathname).map(({ segment, href }) => {
       const name = decodeURIComponent(segment)
         .replace(/[-_]+/g, ' ')
         .replace(/\b\w/g, (char) => char.toUpperCase());
