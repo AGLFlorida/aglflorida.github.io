@@ -279,13 +279,13 @@ describe('handleContact', () => {
   it.each(['TURNSTILE_SECRET_KEY', 'CONTACT_TO_EMAIL', 'CONTACT_FROM_EMAIL'] as const)(
     'fails closed when %s is not configured',
     async (key) => {
-    const { env, send } = makeEnv({ [key]: undefined });
+      const { env, send } = makeEnv({ [key]: undefined });
 
-    const response = await handleContact(post(validBody), env);
+      const response = await handleContact(post(validBody), env);
 
-    expect(response.status).toBe(503);
-    expect(send).not.toHaveBeenCalled();
-  },
+      expect(response.status).toBe(503);
+      expect(send).not.toHaveBeenCalled();
+    },
   );
 
   it('reports a real failure when the email cannot be sent', async () => {

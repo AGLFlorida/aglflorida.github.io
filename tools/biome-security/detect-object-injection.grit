@@ -1,0 +1,11 @@
+// Port of eslint-plugin-security detect-object-injection, for Worker code that handles user input.
+engine biome(1.0)
+language js(typescript,jsx)
+
+or { `$obj[$key]`, `$obj[$key] = $value`, `$obj[$key] += $value` } as $access where {
+  not $key <: or { JsStringLiteralExpression(), JsNumberLiteralExpression() },
+  register_diagnostic(
+    span=$access,
+    message="Bracket access with a non-literal key can read or write attacker-chosen properties (security/detect-object-injection)."
+  )
+}
