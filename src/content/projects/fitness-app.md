@@ -19,4 +19,4 @@ links:
   #   url: "https://play.google.com/store/your-app"
 ---
 
-Link: [Founder's Notes: Fitness](https://brandonshoop.com/projects/swole-app)
+Link: [Founder's Notes: Fitness](https://brandonshoop.com/blog/swole-app)

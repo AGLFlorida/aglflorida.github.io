@@ -30,6 +30,6 @@ Built for people who want a clean, distraction-free training tool—especially u
 
 Difficulty adapts as you improve, keeping sessions challenging without being discouraging.
 
-Check out the [blog post](https://brandonshoop.com/projects/nback-app) for the backstory.
+Check out the [blog post](https://brandonshoop.com/blog/nback-app) for the backstory.
 
 
