@@ -10,7 +10,7 @@ import { generateOpenGraphMetadata, generateTwitterMetadata } from '@/lib/metada
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
-  const title = 'Technology Consulting & Fractional CTO Services | AGL Consulting';
+  const title = 'Technology Consulting and Software Products | AGL Consulting';
   const description =
     'Technology consulting from Miami and remote: fractional CTO, workflow automation, AI enablement, and custom work, plus our own software products.';
 

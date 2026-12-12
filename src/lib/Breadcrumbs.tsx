@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSyncExternalStore } from 'react';
+import { getCrumbs } from './crumbs';
 
 let clientMounted = false;
 
@@ -47,9 +48,7 @@ export const Breadcrumbs = () => {
     );
   }
 
-  const segments = pathname.split('/').filter(Boolean);
-  const crumbs = segments.map((segment, index) => {
-    const href = `/${segments.slice(0, index + 1).join('/')}`;
+  const crumbs = getCrumbs(pathname).map(({ segment, href }) => {
     const label = decodeURIComponent(segment);
     return (
       <span key={href} className="text-sm">
