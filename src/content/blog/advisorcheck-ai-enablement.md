@@ -8,7 +8,7 @@ products:
 
 ## Wrapping Up with AdvisorCheck
 
-We recently closed out a three session AI enablement seminar with the engineering team at [AdvisorCheck](https://www.advisorcheck.com/), run over about six weeks. AdvisorCheck is a small team, so the sessions worked more like hands on pairing and knowledge sharing than a lecture.
+We recently closed out a three session AI enablement seminar with the engineering team at AdvisorCheck, run over about six weeks. AdvisorCheck is a small team, so the sessions worked more like hands on pairing and knowledge sharing than a lecture.
 
 The backend engineer moved fastest. He came in already experimenting on his own, and the sessions mostly focused on tightening up his workflow: structuring prompt chains, building his own code review loop, and thinking in terms of "development rails" rather than one off prompts. What looked like a six month runway to get comfortable collapsed down to a few weeks once he had a framework and permission to just start.
 
