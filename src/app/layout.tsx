@@ -146,11 +146,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     </Link>
                   </li>
                   <li>
-                    <Link href="/projects" prefetch={false} className="hover:text-white transition">
-                      Projects
-                    </Link>
-                  </li>
-                  <li>
                     <Link href="/products" prefetch={false} className="hover:text-white transition">
                       Products
                     </Link>
