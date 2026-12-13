@@ -15,9 +15,9 @@ import {
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
-  const title = 'AGL Consulting LLC | Fractional CTO in Miami';
+  const title = 'Restructuring Software Development for AI | AGL Consulting';
   const description =
-    "Fractional CTO based in Miami, serving South Florida and remote clients nationwide. We build. We ship. We don't disappear after the deck.";
+    'AI changed who does the work. We help teams restructure development for AI, with 1:1 coaching and AI training from Miami and remotely.';
 
   return {
     title,
@@ -108,7 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
             <nav className="col-start-2 hidden md:flex items-center justify-center space-x-8 justify-self-center">
               <Link href="/products" className="text-gray-100 hover:text-gray-300 transition">
-                Products
+                Services
               </Link>
               <Link href="/about" className="text-gray-100 hover:text-gray-300 transition">
                 About
@@ -147,7 +147,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   </li>
                   <li>
                     <Link href="/products" prefetch={false} className="hover:text-white transition">
-                      Products
+                      Services
                     </Link>
                   </li>
                   <li>

@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
   const title = 'About Us | AGL Consulting LLC';
   const description =
-    'AGL provides fractional technical leadership to small and mid-sized businesses. We help organizations modernize technology—infrastructure, developer workflows, and platform migrations—without the overhead of a full-time executive.';
+    'AGL provides hands-on technical executive leadership, 1:1 coaching for developers and new managers, and AI velocity training for software teams.';
 
   return {
     title,
@@ -29,27 +29,22 @@ export default function AboutPage() {
           <h1 className="font-heading text-h1 font-bold mb-8">About AGL Consulting</h1>
           <div className="bg-white p-6 rounded-lg shadow border border-gray-100 prose max-w-none">
             <p>
-              AGL provides fractional technical leadership to small and mid-sized businesses that
-              lack the internal bandwidth or resources for it. We help organizations modernize their
-              technology in ways that are clear, purposeful, and aligned with how they
-              work—infrastructure, developer workflows, and platform or stack migrations—without the
-              overhead of a full-time executive.
+              AGL provides hands-on technical executive leadership. We coach software developers and
+              entry-level managers 1:1, and we teach teams to use AI to increase velocity through
+              code structure and context that AI can work from.
             </p>
 
             <p>
               AGL was founded in early 2025 and is led by engineering leaders with experience
               building and scaling platforms at companies including TeamSnap and Boats Group. We
-              bring that background to bear on the problems small and mid-sized companies face:
-              strategic direction, architecture and tooling decisions, and execution of complex
-              migrations, all in a hands-on, client-led format. Decisions and priorities stay with
-              the client; we provide the technical leadership and practical guidance to get there.
+              bring that background to the people and teams we work with: career growth,
+              architecture and tooling decisions, and the practical use of AI in daily development.
             </p>
 
             <p>
-              We work with organizations that need serious technical outcomes but don&apos;t have
-              the in-house capacity to drive them. Our engagements focus on lasting results rather
-              than short-term hype—technology in service of what the business does, not the other
-              way around.
+              We work with individuals who want to grow and with teams that want to move faster.
+              Decisions stay with you; we provide the guidance and do the hands-on work to get
+              there.
             </p>
 
             <p className="mt-6">

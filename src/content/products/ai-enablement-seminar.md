@@ -1,7 +1,9 @@
 ---
 title: "AI Enablement Seminar"
 date: "2026-04-21"
-description: "A five-day in-person workshop that equips developer and product teams with practical AI skills, bespoke tooling, and a partial roadmap for integrating AI into their work."
+seoTitle: "AI Training for Software Development Teams | AGL Consulting"
+metaDescription: "Five-day AI enablement seminar for software teams: code structure, infrastructure context, and prompting that increase velocity. On-site or virtual."
+description: "A five-day workshop that teaches teams to increase velocity with AI by structuring code and infrastructure so AI has the context it needs."
 type: "consulting"
 duration: "5 days on-site or virtual"
 deliverables:
@@ -16,7 +18,7 @@ faq:
   - question: "Do we need existing AI tooling or a mature AI strategy before attending?"
     answer: "No. Many of the best workshop outcomes come from teams starting from scratch. What you need is a willingness to engage seriously and people who will actually be doing the work."
   - question: "What does the week actually cover?"
-    answer: "Four areas: AI-enabled development across the software lifecycle, effective prompting techniques for technical work, an overview of the Model Context Protocol (MCP), and a clear-eyed look at current AI limitations like hallucinations and context limits."
+    answer: "Five areas: AI-enabled development across the software lifecycle, code structure and AI context, effective prompting techniques for technical work, an overview of the Model Context Protocol (MCP), and a clear-eyed look at current AI limitations like hallucinations and context limits."
   - question: "What do we walk away with?"
     answer: "A trained team, bespoke tools and prompt libraries built around your own stack and workflows (which you own), and a partial roadmap of the highest-value AI integration opportunities in your organization, prioritized and scoped enough to act on."
   - question: "Is there follow-up support after the workshop?"
@@ -25,6 +27,8 @@ faq:
 
 Most teams aren't behind on AI because they lack access to tools. They're behind because no one has shown them how to use those tools well—or honestly, where they fall short.
 
+The other half of the problem is context. AI works from what it can read, so code structure and infrastructure definitions have a direct effect on how fast your team can move with it.
+
 This seminar changes that. Five days with your developers and product team, working through practical AI techniques, building tools you'll actually use, and leaving with a clear picture of where AI fits in your workflow and where it doesn't.
 
 ## What We Cover
@@ -32,6 +36,10 @@ This seminar changes that. Five days with your developers and product team, work
 ### AI-Enabled Development
 
 How AI fits into the software development lifecycle—from writing and reviewing code to exploring unfamiliar codebases, generating tests, and accelerating the parts of the job that don't require a human. We work through real examples in your codebase, not hypothetical toy problems.
+
+### Code Structure and AI Context
+
+How to organize a codebase so AI can work in it: clear module boundaries, consistent patterns, tests it can run, and short instructions covering what it cannot infer. This extends to infrastructure. Terraform is not just for repeatable provisioning; it tells AI what your application is deployed on.
 
 ### Prompting Techniques
 

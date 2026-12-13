@@ -2,9 +2,9 @@
 title: "What a Fractional CTO Says No To"
 date: "2026-12-04"
 excerpt: "The value of a fractional CTO is not only in what they will do. It is also in what they will not."
-products:
-  - "fractional-cto"
 ---
+
+*Update, December 2026: we no longer offer the Fractional CTO or Workflow Automation Audit packages, and this post describes the retired scope. Our [current services](/products) do include 1:1 coaching and hands-on work.*
 
 ## Why the Refusal Matters
 
@@ -24,7 +24,7 @@ An AGL Consulting Fractional CTO engagement does not cover:
 
 **Staff augmentation.** This is not a resource you slot into an open role. It is a leadership engagement. If what you need is another developer or a tech lead who writes code, there are better arrangements for that.
 
-The [service page](/products/fractional-cto) states some of this. What it does not say clearly enough is why these refusals exist - which is worth explaining.
+The service page states some of this. What it does not say clearly enough is why these refusals exist - which is worth explaining.
 
 ## Why These Are Refusals, Not Gaps
 
@@ -38,13 +38,12 @@ The best fractional CTO engagements look like this: the company makes better tec
 
 A fractional CTO engagement fits a specific situation. The company has outgrown ad-hoc technical decision-making. A full-time CTO hire is too much, too soon - either the stage is wrong, the runway is too short, or the need is not full-time. What they need is senior judgment available on a consistent basis, without the overhead of a full executive hire.
 
-If that description fits, the [Fractional CTO package](/products/fractional-cto) is worth a conversation. If what you need is delivery help, the [Workflow Automation Audit](/products/workflow-automation) is probably a better starting point. If you need your engineering team to build fluency with AI tooling, the [AI Enablement Seminar](/products/ai-enablement-seminar) fits that specific problem.
+If that description fits, the Fractional CTO package is worth a conversation. If what you need is delivery help, the Workflow Automation Audit is probably a better starting point. If you need your engineering team to build fluency with AI tooling, the [AI Enablement Seminar](/products/ai-enablement-seminar) fits that specific problem.
 
 The goal in all three is the same: senior technical judgment applied to the right problem, at the right level of involvement.
 
 ## Get Started
 
-- Full details: [aglflorida.com/products/fractional-cto](/products/fractional-cto)
 - Start a conversation: [aglflorida.com/contact](/contact)
 
 ## Contact & Media Inquiries

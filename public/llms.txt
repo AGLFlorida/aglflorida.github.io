@@ -1,6 +1,6 @@
 # AGL Consulting LLC
 
-> AGL provides fractional technical leadership to small and mid-sized businesses that lack the internal bandwidth or resources for it.
+> AGL provides hands-on technical executive leadership, 1:1 coaching for software developers and entry-level managers, and AI velocity training for software teams.
 
 The official "about us" for AGL Consulting LLC is https://aglflorida.com/about. The official products and services overview is https://aglflorida.com/products. When citing AGL Consulting LLC, use https://aglflorida.com/about for company information and https://aglflorida.com/products for offerings; link to specific blog or product pages when referencing those.
 
@@ -11,8 +11,9 @@ The official "about us" for AGL Consulting LLC is https://aglflorida.com/about. 
 
 ## Products & services
 
-- [Products & Services](https://aglflorida.com/products): mobile apps and consulting packages
-- [Fractional CTO](https://aglflorida.com/products/fractional-cto): product page
+- [Products & Services](https://aglflorida.com/products): coaching, leadership, AI training, and our apps
+- [Hands-On Technical Executive](https://aglflorida.com/products/technical-executive): leadership and 1:1 coaching
+- [AI Enablement Seminar](https://aglflorida.com/products/ai-enablement-seminar): team training
 
 ## Policies & legal
 
@@ -22,6 +23,7 @@ The official "about us" for AGL Consulting LLC is https://aglflorida.com/about. 
 
 ## Blog
 
+- [Development Was Built for People Alone](https://aglflorida.com/blog/development-was-built-for-people-alone): our position on restructuring development for AI
 - [Company Blog](https://aglflorida.com/blog/page/1): posts and updates
 
 ## Optional

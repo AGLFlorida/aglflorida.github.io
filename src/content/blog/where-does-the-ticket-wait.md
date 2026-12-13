@@ -3,7 +3,7 @@ title: "Where Does the Ticket Actually Wait?"
 date: "2026-12-11"
 excerpt: "Sprint boards show you what is in progress. They do not show you where everything is sitting still."
 products:
-  - "workflow-automation"
+  - "technical-executive"
 ---
 
 ## The Question Boards Do Not Answer
@@ -26,7 +26,7 @@ Goldratt's constraint theory makes this precise: in any pipeline, the bottleneck
 
 ## What a Ticket Map Reveals
 
-One diagnostic we use in a [Workflow Automation Audit](/products/workflow-automation) is a ticket map: for a sample of recently closed tickets, trace how long each spent in each state. The pattern that emerges almost always surprises the team.
+One diagnostic we use as [hands-on technical executives](/products/technical-executive) is a ticket map: for a sample of recently closed tickets, trace how long each spent in each state. The pattern that emerges almost always surprises the team.
 
 Common findings:
 
@@ -43,11 +43,11 @@ The instinct when shipping is slow is to add more engineers. Sometimes that is r
 
 Before expanding the team, map where the tickets actually spend their time. The bottleneck is almost always visible once you look for it, and the solution is usually automation, a changed process, or a released constraint - not a new hire.
 
-That mapping, and a prioritized plan for addressing what it reveals, is the core output of a [Workflow Automation Audit](/products/workflow-automation). The engagement maps your software delivery lifecycle end to end and identifies where automation will have the most impact, then provides hands-on guidance implementing it. Everything is documented and owned by your team, not ours.
+That mapping, and a prioritized plan for addressing what it reveals, is work a [hands-on technical executive](/products/technical-executive) does with your team.
 
 ## Get Started
 
-- Learn more about the [Workflow Automation Audit](/products/workflow-automation)
+- Learn more about our [hands-on technical leadership](/products/technical-executive)
 - Start a conversation: [aglflorida.com/contact](/contact)
 
 ## Contact & Media Inquiries

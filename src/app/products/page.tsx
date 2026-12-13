@@ -10,9 +10,9 @@ import { generateOpenGraphMetadata, generateTwitterMetadata } from '@/lib/metada
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
-  const title = 'Technology Consulting and Software Products | AGL Consulting';
+  const title = 'Technical Coaching and AI Training Services | AGL Consulting';
   const description =
-    'Technology consulting from Miami and remote: fractional CTO, workflow automation, AI enablement, and custom work, plus our own software products.';
+    '1:1 coaching and hands-on technical executive leadership, plus AI velocity training for software teams. Based in Miami, working remotely nationwide.';
 
   return {
     title,
@@ -38,21 +38,20 @@ export default async function ProductsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbSchema) }}
       />
-      <h1 className="font-heading text-h1 font-bold mb-8">
-        Technology Consulting and Software Products
-      </h1>
+      <h1 className="font-heading text-h1 font-bold mb-8">Coaching, Leadership, and AI Training</h1>
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Main Content Column */}
         <div className="w-full lg:w-2/3">
           <p className="mb-8">
-            We provide technology consulting through fractional CTO leadership, workflow automation,
-            AI enablement, and custom engagements. We also build and ship our own software.
+            We work as hands-on technical executives, including 1:1 coaching for developers and new
+            managers, and we teach teams to move faster with AI. AI consulting and technology
+            consulting from Miami, South Florida, and remotely.
           </p>
 
           {/* Consulting Packages Section */}
           <section className="mb-12">
             <h2 className="font-heading text-h2 font-semibold mb-6" id="services">
-              Consulting Engagement Packages
+              Services
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {consultingPackages.map((product) => (
@@ -86,8 +85,15 @@ export default async function ProductsPage() {
           {/* Mobile Apps Section */}
           <section>
             <h2 className="font-heading text-h2 font-semibold mb-6" id="products">
-              Software Products
+              Proof of Work
             </h2>
+            <p className="mb-6">
+              We build and ship our own software. See our{' '}
+              <Link href="/projects/" className="text-blue-700 hover:text-blue-800 underline">
+                projects
+              </Link>
+              .
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {mobileApps.map((product) => (
                 <div
