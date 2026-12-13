@@ -223,7 +223,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               href="/products/"
               className="inline-block border-2 border-gray-800 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-50 hover:shadow-md transition-all text-center font-semibold w-full"
             >
-              See All Products
+              See All Services
             </Link>
           </div>
         </div>

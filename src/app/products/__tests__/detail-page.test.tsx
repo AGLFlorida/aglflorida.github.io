@@ -98,17 +98,17 @@ describe('ProductPage', () => {
 
   it('does not render SoftwareApplication schema for a consulting product', async () => {
     mockGetProductById.mockResolvedValue({
-      id: 'fractional-cto',
-      title: 'Fractional CTO',
+      id: 'technical-executive',
+      title: 'Hands-On Technical Executive',
       date: '2026-04-09',
       description: 'Executive technology leadership.',
       contentHtml: '<p>content</p>',
       type: 'consulting',
-      price: 'Contact for Pricing',
+      price: 'Free',
     });
 
     const { container } = render(
-      await ProductPage({ params: Promise.resolve({ id: 'fractional-cto' }) }),
+      await ProductPage({ params: Promise.resolve({ id: 'technical-executive' }) }),
     );
 
     const scripts = container.querySelectorAll('script[type="application/ld+json"]');

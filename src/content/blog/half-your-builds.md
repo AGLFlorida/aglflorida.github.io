@@ -3,7 +3,7 @@ title: "Your Tests Are Catching Half Your Builds. That's Not a QA Problem."
 date: "2026-11-27"
 excerpt: "When half of what ships to QA fails there, the fix is not slower developers. It is better test automation."
 products:
-  - "workflow-automation"
+  - "technical-executive"
 ---
 
 ## The Number That Should Concern You
@@ -42,15 +42,13 @@ A deliberate backfill plan: the team allocates a fixed share of capacity - typic
 
 Together, these stop the gap from growing and gradually reduce it. Neither works alone. The gate without the backfill leaves the existing debt in place. The backfill without the gate means you are closing gaps while opening new ones.
 
-## Where This Fits in a Workflow Audit
+## Where This Fits
 
-Identifying this pattern and mapping a path out of it is a core part of a [Workflow Automation Audit](/products/workflow-automation). The audit looks at where code actually spends its time in your delivery pipeline - waiting to be reviewed, waiting to be tested, sitting in QA - and identifies where automation will have the most impact. Test coverage gaps consistently show up as one of the highest-leverage places to intervene.
-
-The output is a prioritized roadmap plus hands-on guidance implementing it, with everything documented and owned by your team, not ours.
+Identifying this pattern and mapping a path out of it is part of what a [hands-on technical executive](/products/technical-executive) does: look at where code actually spends its time in your delivery pipeline, then help your team fix the highest-leverage gap. Test coverage is often one of them.
 
 ## Get Started
 
-- Learn more about the [Workflow Automation Audit](/products/workflow-automation)
+- Learn more about our [hands-on technical leadership](/products/technical-executive)
 - Start a conversation: [aglflorida.com/contact](/contact)
 
 ## Contact & Media Inquiries

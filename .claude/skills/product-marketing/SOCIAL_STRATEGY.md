@@ -68,7 +68,7 @@ Picked where what buyers look for, what we can credibly teach, and what isn't ov
 
 1. Releases and launches: new versions of VesseLog, Dual N-Back, RecallKit, Punch-In. (This skill's main job.)
 2. How we build: release automation, React Native, accessibility, privacy, honest takes on AI tooling. Source: our blog (e.g. release-automation, ai-not-quite-there).
-3. Services in practice: fractional CTO, AI enablement seminars, workflow automation, shown through outcomes, not sales copy.
+3. Services in practice: 1:1 coaching, hands-on technical leadership, AI enablement seminars, shown through outcomes, not sales copy.
 4. User stories: how real users use the apps (boat owners, coaching staffs).
 
 Podcast test: if the founder were a podcast guest, these are the topics they'd talk about. Give a pillar a few posts before judging it; one flop doesn't retire it.

@@ -17,4 +17,13 @@ describe('public/_redirects', () => {
       expect(rules).toContain(`${from} /blog/page/1 301`);
     },
   );
+
+  it.each([
+    ['/products/fractional-cto', '/products/technical-executive'],
+    ['/products/fractional-cto/', '/products/technical-executive'],
+    ['/products/workflow-automation', '/products'],
+    ['/products/workflow-automation/', '/products'],
+  ])('permanently redirects the retired service %s to %s', (from, to) => {
+    expect(rules).toContain(`${from} ${to} 301`);
+  });
 });

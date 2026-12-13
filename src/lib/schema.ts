@@ -279,7 +279,7 @@ export function generateOrganizationSchema(baseUrl?: string): OrganizationSchema
       url: logoUrl,
     },
     description:
-      'Fractional technical leadership and software development for small and mid-sized businesses. We help organizations modernize technology—infrastructure, developer workflows, and platform migrations—without the overhead of a full-time executive.',
+      'Hands-on technical executive leadership, 1:1 coaching for software developers and entry-level managers, and AI velocity training for software teams.',
     sameAs: [
       'https://www.linkedin.com/company/agl-consulting-llc/',
       'https://x.com/AGLFlorida',

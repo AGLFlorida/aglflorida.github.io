@@ -3,7 +3,7 @@ title: "Three Technical Decisions Your Team Makes by Default"
 date: "2026-12-18"
 excerpt: "The decisions that compound fastest are the ones no one actually made."
 products:
-  - "fractional-cto"
+  - "technical-executive"
 ---
 
 ## Decisions by Inaction
@@ -46,13 +46,13 @@ The standard still exists - but only in one person's head. Making it explicit is
 
 All three of these patterns have the same underlying cause: the team is executing, not steering. That is correct - executing is the job. The steering layer is a separate capacity, and it is the first thing that gets dropped when the team is busy.
 
-A [Fractional CTO engagement](/products/fractional-cto) is specifically that steering capacity: someone who can hold the architecture question, ask build-versus-buy at the right time, and make the unwritten standards visible - without pulling the engineering team out of execution mode.
+A [hands-on technical executive](/products/technical-executive) provides that steering capacity: someone who can hold the architecture question, ask build-versus-buy at the right time, and make the unwritten standards visible - without pulling the engineering team out of execution mode.
 
-If your team is good at shipping but the technical decisions are piling up, that is the problem a fractional CTO is built for.
+If your team is good at shipping but the technical decisions are piling up, that is the problem this role is built for.
 
 ## Get Started
 
-- Full details: [aglflorida.com/products/fractional-cto](/products/fractional-cto)
+- Full details: [aglflorida.com/products/technical-executive](/products/technical-executive)
 - Start a conversation: [aglflorida.com/contact](/contact)
 
 ## Contact & Media Inquiries

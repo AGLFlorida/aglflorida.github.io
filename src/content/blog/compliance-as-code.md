@@ -3,7 +3,7 @@ title: "Compliance as Code, Not a Quarterly Panic"
 date: "2026-12-25"
 excerpt: "When compliance is a separate audit at the end, it is already too late. Building it into the pipeline changes what gets shipped."
 products:
-  - "workflow-automation"
+  - "technical-executive"
 ---
 
 ## The Audit at the End
@@ -44,11 +44,11 @@ The side effect of compliance-in-the-pipeline that teams underestimate is speed.
 
 This is the same dynamic as test automation: the initial investment in building the gates pays back in reduced friction on every subsequent change.
 
-Identifying the right gates for a specific pipeline and integrating them without slowing the team down is part of what a [Workflow Automation Audit](/products/workflow-automation) addresses. The audit maps the full software delivery lifecycle and finds where automation - including compliance automation - will have the most impact.
+Identifying the right gates for a specific pipeline and integrating them without slowing the team down is part of what a [hands-on technical executive](/products/technical-executive) does with your team.
 
 ## Get Started
 
-- Learn more about the [Workflow Automation Audit](/products/workflow-automation)
+- Learn more about our [hands-on technical leadership](/products/technical-executive)
 - Start a conversation: [aglflorida.com/contact](/contact)
 
 ## Contact & Media Inquiries

@@ -5,14 +5,16 @@ This living and evolving doc outlines the goal, mission, objectives and pillars 
 Generate better organic leads through search result and generative engine discovery.
 
 ## Mission 
-Be the go to fractional CTO and builder when businesses need to bootstrap a department, team, or product. 
+Be the hands-on technical executive who coaches developers and new managers 1:1, and teaches teams to increase velocity with AI.
 
 ## Search Phrases and Targets
-- Fractional CTO in Miami and South Florida
-- AI Fractional CTO in Miami and South Florida
-- Technology Consulting in Miami and South Florida
+- Software developer career coaching and mentorship
+- New engineering manager coaching
+- AI training for software development teams
 - AI Consulting in Miami and South Florida
+- Technology Consulting in Miami and South Florida
 
 ## Pillars
 1. AI enabled development knowledge depth.
+1. 1:1 coaching and mentorship for developers and new managers.
 1. Architecture across Infra, mobile, web.
