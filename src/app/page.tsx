@@ -25,7 +25,8 @@ export default async function Home() {
             AGL Consulting provides hands-on technical executive leadership from Miami, remotely
             nationwide. We coach software developers and entry-level managers 1:1, and we teach
             teams to increase velocity with AI by structuring code and infrastructure so AI has the
-            context it needs.
+            context it needs. We also take on AI consulting and technology consulting in Miami and
+            South Florida.
           </p>
         </div>
 

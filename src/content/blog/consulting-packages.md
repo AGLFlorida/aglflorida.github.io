@@ -1,7 +1,7 @@
 ---
 title: "Consulting Packages"
 date: "2026-11-05"
-excerpt: "AGL Consulting now offers three focused packages: an AI enablement seminar, fractional CTO leadership, and a workflow automation audit."
+excerpt: "Our 2026 consulting packages. The Fractional CTO and Workflow Automation Audit packages are now retired; the AI enablement seminar continues."
 products:
   - "ai-enablement-seminar"
   - "technical-executive"
