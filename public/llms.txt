@@ -23,6 +23,7 @@ The official "about us" for AGL Consulting LLC is https://aglflorida.com/about. 
 
 ## Blog
 
+- [Development Was Built for People Alone](https://aglflorida.com/blog/development-was-built-for-people-alone): our position on restructuring development for AI
 - [Company Blog](https://aglflorida.com/blog/page/1): posts and updates
 
 ## Optional

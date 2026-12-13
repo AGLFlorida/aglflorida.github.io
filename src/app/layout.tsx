@@ -15,9 +15,9 @@ import {
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
-  const title = 'AGL Consulting LLC | Technical Coaching and AI Training in Miami';
+  const title = 'Restructuring Software Development for AI | AGL Consulting';
   const description =
-    'Hands-on technical executive in Miami. 1:1 coaching for developers and new managers, and AI velocity training for software teams, on-site or remote.';
+    'AI changed who does the work. We help teams restructure development for AI, with 1:1 coaching and AI training from Miami and remotely.';
 
   return {
     title,

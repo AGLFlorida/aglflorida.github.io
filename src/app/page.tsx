@@ -16,10 +16,21 @@ export default async function Home() {
       <div className="w-full lg:w-2/3 space-y-8">
         <div className="bg-white p-6 rounded-lg shadow border border-gray-100">
           <h1 className="font-heading text-h1 font-bold mb-4">
-            Technical Coaching and AI Training for Software Teams
+            AI changed who does the work. Your development practice has to change with it.
           </h1>
           <p className="font-heading text-h2 font-semibold mb-4">
             We don&apos;t just advise. We build.
+          </p>
+          <p className="text-body mb-4">
+            Codebases, infrastructure, and teams were structured for people alone. We help you
+            restructure them for developers working with AI.{' '}
+            <Link
+              href={blogPostHref('development-was-built-for-people-alone')}
+              className="text-blue-800 hover:text-blue-900 underline"
+            >
+              Read the argument
+            </Link>
+            .
           </p>
           <p className="text-body mb-4">
             AGL Consulting provides hands-on technical executive leadership from Miami, remotely

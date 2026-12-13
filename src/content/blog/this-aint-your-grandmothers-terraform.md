@@ -51,4 +51,6 @@ And keep secrets out of reach. State files and plan output can contain sensitive
 
 Run a plan against production. If it comes back clean, make your infrastructure code part of the context your assistant reads. If it does not, you have found the gap between what your team believes is running and what is.
 
+Infrastructure is one piece of a larger shift: [development was built for people alone](/blog/development-was-built-for-people-alone).
+
 Teaching teams to build this kind of context is part of our [AI Enablement Seminar](/products/ai-enablement-seminar). If you want to talk it through, [contact us](/contact).
