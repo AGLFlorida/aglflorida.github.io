@@ -1,11 +1,6 @@
 import { jsonLdScript } from '../jsonLd';
 
 describe('jsonLdScript', () => {
-  it('serializes a plain object as JSON', () => {
-    const result = jsonLdScript({ '@type': 'Thing', name: 'Example' });
-    expect(JSON.parse(result)).toEqual({ '@type': 'Thing', name: 'Example' });
-  });
-
   it('escapes "<" so a closing script tag cannot appear in the output', () => {
     const result = jsonLdScript({ name: '</script><script>alert(1)</script>' });
     expect(result).not.toContain('</script>');

@@ -132,7 +132,7 @@ export function generatePersonSchema(baseUrl?: string): PersonSchema {
     '@type': 'Person',
     name: 'Brandon Shoop',
     url,
-    jobTitle: 'Managing Partner',
+    jobTitle: 'Co-founder',
     worksFor: {
       '@type': 'Organization',
       name: 'AGL Consulting LLC',

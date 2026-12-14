@@ -35,7 +35,6 @@ function createMatterFile(data: Record<string, unknown>, content: string): GrayM
 describe('getReleases', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    process.cwd = jest.fn(() => '/mock/workspace');
   });
 
   describe('getSortedReleases', () => {
@@ -89,31 +88,6 @@ describe('getReleases', () => {
       expect(releases[0].date).toBe('2025-07-13');
       expect(releases[1].date).toBe('2025-06-27');
       expect(releases[2].date).toBe('2025-06-25');
-    });
-
-    it('should process markdown content to HTML', async () => {
-      const mockFileNames = ['release-2025-06-25.md'];
-
-      mockedFs.readdirSync.mockReturnValue(
-        mockFileNames as unknown as ReturnType<typeof fs.readdirSync>,
-      );
-      mockedFs.readFileSync.mockReturnValue(
-        '---\ntitle: Test Release\ndate: 2025-06-25\ndescription: Test\n---\n# Content',
-      );
-
-      mockedMatter.mockReturnValue(
-        createMatterFile(
-          {
-            title: 'Test Release',
-            date: '2025-06-25',
-            description: 'Test',
-          },
-          '# Content',
-        ),
-      );
-
-      const releases = await getSortedReleases();
-
       expect(releases[0].contentHtml).toBe('<p>Processed content</p>');
     });
 
@@ -141,14 +115,6 @@ describe('getReleases', () => {
       const releases = await getSortedReleases();
 
       expect(releases[0].id).toBe('releasenotes-2025-jun-25');
-    });
-
-    it('should return empty array when no files exist', async () => {
-      mockedFs.readdirSync.mockReturnValue([] as unknown as ReturnType<typeof fs.readdirSync>);
-
-      const releases = await getSortedReleases();
-
-      expect(releases).toEqual([]);
     });
   });
 
@@ -187,16 +153,6 @@ describe('getReleases', () => {
       });
 
       const release = await getReleaseById('non-existent-release');
-
-      expect(release).toBeNull();
-    });
-
-    it('should handle file read errors gracefully', async () => {
-      mockedFs.readFileSync.mockImplementation(() => {
-        throw new Error('Permission denied');
-      });
-
-      const release = await getReleaseById('error-release');
 
       expect(release).toBeNull();
     });

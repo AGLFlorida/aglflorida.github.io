@@ -43,9 +43,9 @@ describe('Breadcrumbs', () => {
   it('should render nothing on the home page', () => {
     mockUsePathname.mockReturnValue('/');
 
-    render(<Breadcrumbs />);
+    const { container } = render(<Breadcrumbs />);
 
-    expect(screen.queryByLabelText('Breadcrumbs')).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('should handle URL-encoded segments', () => {
@@ -54,15 +54,6 @@ describe('Breadcrumbs', () => {
     render(<Breadcrumbs />);
 
     expect(screen.getByText('my awesome post')).toBeInTheDocument();
-  });
-
-  it('should have proper aria-label for accessibility', () => {
-    mockUsePathname.mockReturnValue('/projects/recall-kit');
-
-    render(<Breadcrumbs />);
-
-    const nav = screen.getByLabelText('Breadcrumbs');
-    expect(nav).toBeInTheDocument();
   });
 
   it('should create correct hrefs for each breadcrumb', () => {

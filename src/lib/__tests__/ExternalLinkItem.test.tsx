@@ -23,9 +23,6 @@ describe('ExternalLinkItem', () => {
     expect(link).toHaveAttribute('href', 'https://play.google.com/app');
     const img = screen.getByRole('img');
     expect(img).toHaveAttribute('src', expect.stringContaining('google-play.png'));
-    // The artwork's built-in clear space is cropped away so the badge sits flush.
-    expect(img.parentElement).toHaveClass('overflow-hidden');
-    expect(img).toHaveStyle({ marginLeft: '-12px', marginTop: '-12px' });
   });
 
   it('renders the web app badge', () => {

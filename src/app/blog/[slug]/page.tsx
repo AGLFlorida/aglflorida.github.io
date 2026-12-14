@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                 />
                 <div>
                   <h2 className="font-heading text-h3 font-semibold">Brandon Shoop</h2>
-                  <p className="text-sm text-gray-700">Managing Partner</p>
+                  <p className="text-sm text-gray-700">Co-founder</p>
                 </div>
               </div>
               <p className="text-gray-600 mb-4">

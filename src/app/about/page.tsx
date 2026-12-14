@@ -36,7 +36,7 @@ export default function AboutPage() {
           />
           <figcaption className="mt-2 text-sm">
             <span className="block font-semibold">Brandon Shoop</span>
-            Managing Partner
+            Co-founder
           </figcaption>
         </figure>
         <div className="panel prose max-w-none">

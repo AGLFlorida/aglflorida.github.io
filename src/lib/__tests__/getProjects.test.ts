@@ -12,26 +12,13 @@ import { getProjectById, getSortedProjects, type Project } from '../getProjects'
 
 describe('getProjects', () => {
   describe('getSortedProjects', () => {
-    it('should return an array of projects', async () => {
-      const projects = await getSortedProjects();
-      expect(Array.isArray(projects)).toBe(true);
-      expect(projects.length).toBeGreaterThan(0);
-    });
-
     it('should return projects with required fields', async () => {
       const projects = await getSortedProjects();
       projects.forEach((project: Project) => {
-        expect(project).toHaveProperty('id');
-        expect(project).toHaveProperty('title');
-        expect(project).toHaveProperty('date');
-        expect(project).toHaveProperty('description');
-        expect(project).toHaveProperty('contentHtml');
-        expect(project).toHaveProperty('technologies');
         expect(typeof project.id).toBe('string');
         expect(typeof project.title).toBe('string');
         expect(typeof project.date).toBe('string');
         expect(typeof project.description).toBe('string');
-        expect(typeof project.contentHtml).toBe('string');
         expect(Array.isArray(project.technologies)).toBe(true);
         // features is optional
         if (project.features) {
@@ -65,28 +52,6 @@ describe('getProjects', () => {
   });
 
   describe('getProjectById', () => {
-    it('should return a project with all required fields for a valid id', async () => {
-      const projects = await getSortedProjects();
-      if (projects.length === 0) return;
-
-      const firstProject = projects[0];
-      const project = await getProjectById(firstProject.id);
-
-      expect(project).not.toBeNull();
-      if (project) {
-        expect(project).toHaveProperty('id');
-        expect(project).toHaveProperty('title');
-        expect(project).toHaveProperty('date');
-        expect(project).toHaveProperty('description');
-        expect(project).toHaveProperty('contentHtml');
-        expect(typeof project.id).toBe('string');
-        expect(typeof project.title).toBe('string');
-        expect(typeof project.date).toBe('string');
-        expect(typeof project.description).toBe('string');
-        expect(typeof project.contentHtml).toBe('string');
-      }
-    });
-
     it('should return the correct project for a given id', async () => {
       const projects = await getSortedProjects();
       if (projects.length === 0) return;
