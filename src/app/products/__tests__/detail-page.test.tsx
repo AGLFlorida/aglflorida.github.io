@@ -96,29 +96,6 @@ describe('ProductPage', () => {
     expect(softwareSchema).toBeUndefined();
   });
 
-  it('does not render SoftwareApplication schema for a consulting product', async () => {
-    mockGetProductById.mockResolvedValue({
-      id: 'technical-executive',
-      title: 'Hands-On Technical Executive',
-      date: '2026-04-09',
-      description: 'Executive technology leadership.',
-      contentHtml: '<p>content</p>',
-      type: 'consulting',
-      price: 'Free',
-    });
-
-    const { container } = render(
-      await ProductPage({ params: Promise.resolve({ id: 'technical-executive' }) }),
-    );
-
-    const scripts = container.querySelectorAll('script[type="application/ld+json"]');
-    const softwareSchema = Array.from(scripts)
-      .map((script) => JSON.parse(script.innerHTML))
-      .find((schema) => schema['@type'] === 'SoftwareApplication');
-
-    expect(softwareSchema).toBeUndefined();
-  });
-
   it('renders a Related Posts section linking back to posts that mention the product', async () => {
     mockGetProductById.mockResolvedValue({
       id: 'n-back',

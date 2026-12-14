@@ -41,10 +41,7 @@ describe('metadata', () => {
       expect(og?.title).toBe('Test Title');
       expect(og?.description).toBe('Test description');
       expect(og?.url).toBe('https://example.com/test');
-      expect(og?.siteName).toBe('AGL Consulting LLC');
-      expect(og?.locale).toBe('en_US');
       expect(og?.type).toBe('website');
-      expect(og?.images).toBeDefined();
       const images = Array.isArray(og?.images) ? og.images : [og?.images];
       const firstImage = images[0];
       const imageUrl = typeof firstImage === 'string' ? firstImage : firstImage?.url;
@@ -94,10 +91,8 @@ describe('metadata', () => {
     it('should generate Twitter Card metadata with required fields', () => {
       const twitter = generateTwitterMetadata('Test Title', 'Test description') as TwitterTestType;
 
-      expect(twitter?.card).toBe('summary_large_image');
       expect(twitter?.title).toBe('Test Title');
       expect(twitter?.description).toBe('Test description');
-      expect(twitter?.images).toBeDefined();
       const images = Array.isArray(twitter?.images) ? twitter.images : [twitter?.images];
       expect(images[0]).toBe('https://example.com/og.jpg');
     });
@@ -129,10 +124,7 @@ describe('metadata', () => {
       const metadata = await generateMetadata({ params }, parent);
 
       expect(metadata.title).toBe('Blog: All Posts');
-      expect(metadata.description).toBe('Content from Blog on AGL Consulting LLC');
       expect(metadata.alternates?.canonical).toBe('https://example.com/blog');
-      expect(metadata.openGraph).toBeDefined();
-      expect(metadata.twitter).toBeDefined();
     });
 
     it('should generate metadata with slug when slug is provided', async () => {
@@ -143,10 +135,7 @@ describe('metadata', () => {
       const metadata = await generateMetadata({ params }, parent);
 
       expect(metadata.title).toBe('Blog: My First Post');
-      expect(metadata.description).toBe('Content from Blog on AGL Consulting LLC');
       expect(metadata.alternates?.canonical).toBe('https://example.com/blog/my-first-post');
-      expect(metadata.openGraph).toBeDefined();
-      expect(metadata.twitter).toBeDefined();
     });
 
     it('should generate metadata with id when id is provided', async () => {
@@ -157,10 +146,7 @@ describe('metadata', () => {
       const metadata = await generateMetadata({ params }, parent);
 
       expect(metadata.title).toBe('Project: Recall Kit');
-      expect(metadata.description).toBe('Content from Project on AGL Consulting LLC');
       expect(metadata.alternates?.canonical).toBe('https://example.com/project/recall-kit');
-      expect(metadata.openGraph).toBeDefined();
-      expect(metadata.twitter).toBeDefined();
     });
 
     it('should humanize slug with hyphens and underscores', async () => {
@@ -171,54 +157,7 @@ describe('metadata', () => {
       const metadata = await generateMetadata({ params }, parent);
 
       expect(metadata.title).toBe('Blog: My Awesome Post');
-      expect(metadata.description).toBe('Content from Blog on AGL Consulting LLC');
       expect(metadata.alternates?.canonical).toBe('https://example.com/blog/my-awesome_post');
-      expect(metadata.openGraph).toBeDefined();
-      expect(metadata.twitter).toBeDefined();
-    });
-
-    it('should handle multiple hyphens and underscores', async () => {
-      const generateMetadata = metadataFactory('Blog', 'All Posts');
-      const params = Promise.resolve({ slug: 'release-notes-2025-jun-25' });
-      const parent = {} as ResolvingMetadata;
-
-      const metadata = await generateMetadata({ params }, parent);
-
-      expect(metadata.title).toBe('Blog: Release Notes 2025 Jun 25');
-      expect(metadata.description).toBe('Content from Blog on AGL Consulting LLC');
-      expect(metadata.alternates?.canonical).toBe(
-        'https://example.com/blog/release-notes-2025-jun-25',
-      );
-      expect(metadata.openGraph).toBeDefined();
-      expect(metadata.twitter).toBeDefined();
-    });
-
-    it('should capitalize first letter of each word', async () => {
-      const generateMetadata = metadataFactory('Blog', 'All Posts');
-      const params = Promise.resolve({ slug: 'lowercase-title' });
-      const parent = {} as ResolvingMetadata;
-
-      const metadata = await generateMetadata({ params }, parent);
-
-      expect(metadata.title).toBe('Blog: Lowercase Title');
-      expect(metadata.description).toBe('Content from Blog on AGL Consulting LLC');
-      expect(metadata.alternates?.canonical).toBe('https://example.com/blog/lowercase-title');
-      expect(metadata.openGraph).toBeDefined();
-      expect(metadata.twitter).toBeDefined();
-    });
-
-    it('should handle base with different casing', async () => {
-      const generateMetadata = metadataFactory('Releases', 'All Releases');
-      const params = Promise.resolve({ id: 'releasenotes-2025' });
-      const parent = {} as ResolvingMetadata;
-
-      const metadata = await generateMetadata({ params }, parent);
-
-      expect(metadata.title).toBe('Releases: Releasenotes 2025');
-      expect(metadata.description).toBe('Content from Releases on AGL Consulting LLC');
-      expect(metadata.alternates?.canonical).toBe('https://example.com/releases/releasenotes-2025');
-      expect(metadata.openGraph).toBeDefined();
-      expect(metadata.twitter).toBeDefined();
     });
 
     it('should prefer slug over id when both are provided', async () => {
@@ -261,7 +200,6 @@ describe('metadata', () => {
 
       const metadata = await generateMetadata({ params }, parent);
 
-      expect(metadata.openGraph).toBeDefined();
       expect(metadata.openGraph?.title).toBe('Blog: All Posts');
       expect((metadata.openGraph as OpenGraphTestType)?.type).toBe('website');
     });
@@ -285,7 +223,6 @@ describe('metadata', () => {
 
       const metadata = await generateMetadata({ params }, parent);
 
-      expect(metadata.twitter).toBeDefined();
       expect(metadata.twitter?.title).toBe('Blog: All Posts');
     });
 

@@ -31,6 +31,7 @@ export default async function PeoplePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="panel">
               <Image
+                loading="eager"
                 src="/people/face2.png"
                 alt="Aliza Shoop"
                 width={256}
@@ -47,7 +48,7 @@ export default async function PeoplePage() {
                   Aliza Shoop <IconLinkedIn className="inline h-4 w-4" />
                 </a>
               </h2>
-              <p className="text-gray-600">Vice President</p>
+              <p className="text-gray-600">Co-founder</p>
             </div>
             <div className="panel">
               <Image
@@ -68,7 +69,7 @@ export default async function PeoplePage() {
                   Brandon Shoop <IconLinkedIn className="inline h-4 w-4" />
                 </a>
               </h2>
-              <p className="text-gray-600">Managing Partner</p>
+              <p className="text-gray-600">Co-founder</p>
             </div>
           </div>
         </div>

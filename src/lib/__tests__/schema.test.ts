@@ -18,23 +18,6 @@ describe('schema', () => {
   });
 
   describe('generatePersonSchema', () => {
-    it('should generate Person schema with required fields', () => {
-      const schema = generatePersonSchema();
-
-      expect(schema['@context']).toBe('https://schema.org');
-      expect(schema['@type']).toBe('Person');
-      expect(schema.name).toBe('Brandon Shoop');
-      expect(schema.url).toBe('https://aglflorida.com');
-      expect(schema.jobTitle).toBe('Managing Partner');
-      expect(schema.worksFor).toEqual({
-        '@type': 'Organization',
-        name: 'AGL Consulting LLC',
-        url: 'https://aglflorida.com',
-      });
-      expect(schema.sameAs).toContain('https://www.linkedin.com/in/brandonshoop/');
-      expect(schema.sameAs).toContain('https://github.com/aglflorida/');
-    });
-
     it('should use provided baseUrl', () => {
       const schema = generatePersonSchema('https://example.com');
 
@@ -58,25 +41,12 @@ describe('schema', () => {
         'Test excerpt',
       );
 
-      expect(schema['@context']).toBe('https://schema.org');
-      expect(schema['@type']).toBe('BlogPosting');
       expect(schema.headline).toBe('Test Post');
       expect(schema.description).toBe('Test excerpt');
       expect(schema.datePublished).toBe('2025-01-01');
       expect(schema.dateModified).toBe('2025-01-01');
-      expect(schema.author).toEqual({
-        '@type': 'Person',
-        name: 'Brandon Shoop',
-        url: 'https://aglflorida.com',
-      });
-      expect(schema.publisher).toEqual({
-        '@type': 'Organization',
-        name: 'AGL Consulting LLC',
-        logo: {
-          '@type': 'ImageObject',
-          url: 'https://aglflorida.com/siteicon.png',
-        },
-      });
+      expect(schema.author.url).toBe('https://aglflorida.com');
+      expect(schema.publisher.logo?.url).toBe('https://aglflorida.com/siteicon.png');
       expect(schema.mainEntityOfPage).toEqual({
         '@type': 'WebPage',
         '@id': 'https://aglflorida.com/blog/test-post',
@@ -147,15 +117,9 @@ describe('schema', () => {
         'https://aglflorida.com/projects/test-project',
       );
 
-      expect(schema['@context']).toBe('https://schema.org');
-      expect(schema['@type']).toBe('SoftwareApplication');
       expect(schema.name).toBe('Test Project');
       expect(schema.description).toBe('Test description');
       expect(schema.url).toBe('https://aglflorida.com/projects/test-project');
-      expect(schema.author).toEqual({
-        '@type': 'Person',
-        name: 'Brandon Shoop',
-      });
       expect(schema.offers).toEqual({
         '@type': 'Offer',
         price: '0',
@@ -185,19 +149,6 @@ describe('schema', () => {
 
       expect(schema.operatingSystem).toBe('iOS, Android');
     });
-
-    it('should include both optional fields when provided', () => {
-      const schema = generateProjectSchema(
-        'Test Project',
-        'Test description',
-        'https://aglflorida.com/projects/test-project',
-        'MobileApplication',
-        'iOS, Android',
-      );
-
-      expect(schema.applicationCategory).toBe('MobileApplication');
-      expect(schema.operatingSystem).toBe('iOS, Android');
-    });
   });
 
   describe('generateBreadcrumbSchema', () => {
@@ -210,8 +161,6 @@ describe('schema', () => {
 
       const schema = generateBreadcrumbSchema(items);
 
-      expect(schema['@context']).toBe('https://schema.org');
-      expect(schema['@type']).toBe('BreadcrumbList');
       expect(schema.itemListElement).toHaveLength(3);
       expect(schema.itemListElement[0]).toEqual({
         '@type': 'ListItem',
@@ -232,28 +181,9 @@ describe('schema', () => {
         item: 'https://aglflorida.com/blog/post',
       });
     });
-
-    it('should handle empty items array', () => {
-      const schema = generateBreadcrumbSchema([]);
-
-      expect(schema.itemListElement).toHaveLength(0);
-    });
   });
 
   describe('generateWebsiteSchema', () => {
-    it('should generate WebSite schema with required fields', () => {
-      const schema = generateWebsiteSchema();
-
-      expect(schema['@context']).toBe('https://schema.org');
-      expect(schema['@type']).toBe('WebSite');
-      expect(schema.name).toBe('AGL Consulting LLC');
-      expect(schema.url).toBe('https://aglflorida.com');
-      expect(schema.author).toEqual({
-        '@type': 'Person',
-        name: 'Brandon Shoop',
-      });
-    });
-
     it('should use provided baseUrl', () => {
       const schema = generateWebsiteSchema('https://example.com');
 

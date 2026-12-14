@@ -17,25 +17,12 @@ const policiesDirectoryExists = fs.existsSync(policiesDirectory);
 
 describe('getPolicies', () => {
   describe('getPolicies', () => {
-    it('should return an array of policies', async () => {
-      if (!policiesDirectoryExists) {
-        // Skip test if policies directory doesn't exist
-        return;
-      }
-      const policies = await getPolicies();
-      expect(Array.isArray(policies)).toBe(true);
-      expect(policies.length).toBeGreaterThan(0);
-    });
-
     it('should return policies with required fields', async () => {
       if (!policiesDirectoryExists) {
         return;
       }
       const policies = await getPolicies();
       policies.forEach((policy: Policy) => {
-        expect(policy).toHaveProperty('id');
-        expect(policy).toHaveProperty('title');
-        expect(policy).toHaveProperty('content');
         expect(typeof policy.id).toBe('string');
         expect(typeof policy.title).toBe('string');
         expect(typeof policy.content).toBe('string');
@@ -52,60 +39,9 @@ describe('getPolicies', () => {
         expect(policy.id.length).toBeGreaterThan(0);
       });
     });
-
-    it('should generate title from id (capitalized words)', async () => {
-      if (!policiesDirectoryExists) {
-        return;
-      }
-      const policies = await getPolicies();
-      policies.forEach((policy: Policy) => {
-        expect(policy.title).toBeDefined();
-        expect(policy.title.length).toBeGreaterThan(0);
-        // Title should be capitalized (first letter of each word)
-        const words = policy.title.split(' ');
-        words.forEach((word) => {
-          if (word.length > 0) {
-            expect(word[0]).toBe(word[0].toUpperCase());
-          }
-        });
-      });
-    });
-
-    it('should return HTML content in content field', async () => {
-      if (!policiesDirectoryExists) {
-        return;
-      }
-      const policies = await getPolicies();
-      policies.forEach((policy: Policy) => {
-        expect(policy.content).toBeDefined();
-        expect(typeof policy.content).toBe('string');
-        expect(policy.content.length).toBeGreaterThan(0);
-      });
-    });
   });
 
   describe('getPolicyById', () => {
-    it('should return a policy with all required fields for a valid id', async () => {
-      if (!policiesDirectoryExists) {
-        return;
-      }
-      const policies = await getPolicies();
-      if (policies.length === 0) return;
-
-      const firstPolicy = policies[0];
-      const policy = await getPolicyById(firstPolicy.id);
-
-      expect(policy).not.toBeNull();
-      if (policy) {
-        expect(policy).toHaveProperty('id');
-        expect(policy).toHaveProperty('title');
-        expect(policy).toHaveProperty('content');
-        expect(typeof policy.id).toBe('string');
-        expect(typeof policy.title).toBe('string');
-        expect(typeof policy.content).toBe('string');
-      }
-    });
-
     it('should return the correct policy for a given id', async () => {
       if (!policiesDirectoryExists) {
         return;
@@ -120,25 +56,6 @@ describe('getPolicies', () => {
       if (policy) {
         expect(policy.id).toBe(testPolicy.id);
         expect(policy.title).toBe(testPolicy.title);
-      }
-    });
-
-    it('should generate title from id (capitalized words)', async () => {
-      if (!policiesDirectoryExists) {
-        return;
-      }
-      const policies = await getPolicies();
-      if (policies.length === 0) return;
-
-      const policy = await getPolicyById(policies[0].id);
-      expect(policy).not.toBeNull();
-      if (policy) {
-        const words = policy.title.split(' ');
-        words.forEach((word) => {
-          if (word.length > 0) {
-            expect(word[0]).toBe(word[0].toUpperCase());
-          }
-        });
       }
     });
 

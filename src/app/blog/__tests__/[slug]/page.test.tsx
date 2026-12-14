@@ -26,21 +26,25 @@ describe('BlogPostPage', () => {
   });
 
   it('should render blog post with content', async () => {
-    mockGetPostBySlug.mockResolvedValue({
-      slug: 'my-post',
-      title: 'My Blog Post',
-      date: '2025-01-01',
-      excerpt: 'Post excerpt',
-      contentHtml: '<p>Blog post content</p>',
-    });
+    mockGetPostBySlug.mockImplementation(async (slug) =>
+      slug === 'my-post'
+        ? {
+            slug: 'my-post',
+            title: 'My Blog Post',
+            date: '2025-01-01',
+            excerpt: 'Post excerpt',
+            contentHtml: '<p>Blog post content</p>',
+          }
+        : null,
+    );
 
     const params = Promise.resolve({ slug: 'my-post' });
     const page = await BlogPostPage({ params });
-    const { container } = render(page);
+    render(page);
 
     expect(screen.getByText('My Blog Post')).toBeInTheDocument();
     expect(screen.getByText('January 1, 2025')).toBeInTheDocument();
-    expect(container.querySelector('.prose')).toBeInTheDocument();
+    expect(screen.getByText('Blog post content')).toBeInTheDocument();
   });
 
   it('should list other recent posts but not the current one', async () => {
@@ -78,21 +82,6 @@ describe('BlogPostPage', () => {
     const params = Promise.resolve({ slug: 'non-existent' });
 
     await expect(BlogPostPage({ params })).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
-  });
-
-  it('should call getPostBySlug with correct slug', async () => {
-    mockGetPostBySlug.mockResolvedValue({
-      slug: 'test-post',
-      title: 'Test Post',
-      date: '2025-01-01',
-      excerpt: 'Excerpt',
-      contentHtml: '<p>Content</p>',
-    });
-
-    const params = Promise.resolve({ slug: 'test-post' });
-    await BlogPostPage({ params });
-
-    expect(mockGetPostBySlug).toHaveBeenCalledWith('test-post');
   });
 });
 

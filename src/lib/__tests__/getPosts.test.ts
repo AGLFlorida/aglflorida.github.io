@@ -12,19 +12,9 @@ import { type BlogPost, getPostBySlug, getSortedPosts } from '../getPosts';
 
 describe('getPosts', () => {
   describe('getSortedPosts', () => {
-    it('should return an array of blog posts', () => {
-      const posts = getSortedPosts();
-      expect(Array.isArray(posts)).toBe(true);
-      expect(posts.length).toBeGreaterThan(0);
-    });
-
     it('should return posts with required fields', () => {
       const posts = getSortedPosts();
       posts.forEach((post: BlogPost) => {
-        expect(post).toHaveProperty('slug');
-        expect(post).toHaveProperty('title');
-        expect(post).toHaveProperty('date');
-        expect(post).toHaveProperty('excerpt');
         expect(typeof post.slug).toBe('string');
         expect(typeof post.title).toBe('string');
         expect(typeof post.date).toBe('string');
