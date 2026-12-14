@@ -86,14 +86,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-paper text-ink">
         <header className="sticky top-0 z-50 border-b bg-white">
-          <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-            <Link href="/" className="flex items-center gap-3">
-              <picture className="h-12 w-12 shrink-0">
+          <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:gap-x-8">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3">
+              <picture className="h-10 w-10 shrink-0 sm:h-12 sm:w-12">
                 <source srcSet="/logo-mark.avif" type="image/avif" />
                 <source srcSet="/logo-mark.webp" type="image/webp" />
-                <img src="/logo-mark.png" alt="" width={48} height={48} className="h-12 w-12" />
+                <img
+                  src="/logo-mark.png"
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="h-10 w-10 sm:h-12 sm:w-12"
+                />
               </picture>
-              <span className="font-heading text-xl font-bold">AGL Consulting</span>
+              <span className="font-heading text-lg font-bold sm:text-xl">AGL Consulting</span>
             </Link>
 
             <nav className="order-last w-full flex gap-8 md:order-none md:w-auto md:ml-auto">
@@ -195,7 +201,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <h2 className="text-caption font-semibold text-gray-100 uppercase tracking-wider mb-4">
                   Connect
                 </h2>
-                <div className="flex gap-4 mb-4">
+                <div className="flex flex-wrap gap-4 mb-4">
                   <a
                     href="https://www.linkedin.com/company/agl-consulting-llc/"
                     target="_blank"

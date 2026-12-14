@@ -18,7 +18,7 @@ export function NavLinks() {
       <Link
         key={href}
         href={href}
-        aria-current={isCurrent ? 'page' : undefined}
+        aria-current={isCurrent ? (pathname === href ? 'page' : 'true') : undefined}
         className={`border-b-2 py-1 font-semibold hover:text-brand ${isCurrent ? 'border-brand-light' : 'border-transparent'}`}
       >
         {label}

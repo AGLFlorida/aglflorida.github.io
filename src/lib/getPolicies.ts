@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { remark } from 'remark';
 import html from 'remark-html';
+import { APP_NAMES } from './appNames';
 
 const policiesDirectory = path.join(process.cwd(), 'src/content/policies');
 
@@ -10,13 +11,6 @@ export type Policy = {
   app: string;
   title: string;
   content: string;
-};
-
-const APP_NAMES: Record<string, string> = {
-  'n-back': 'Dual N-Back',
-  'recall-kit': 'RecallKit',
-  swoleapp: 'SwoleApp',
-  vesselog: 'VesseLog',
 };
 
 const DOCUMENT_NAMES: Record<string, string> = {

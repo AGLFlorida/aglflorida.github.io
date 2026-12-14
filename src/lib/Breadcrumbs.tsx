@@ -3,7 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSyncExternalStore } from 'react';
+import { APP_NAMES } from './appNames';
 import { getCrumbs } from './crumbs';
+
+// Product names keep their spelling; version numbers keep their hyphens
+function toLabel(segment: string) {
+  return Object.entries(APP_NAMES)
+    .reduce((label, [slug, name]) => label.replace(slug, name), segment)
+    .replace(/(?<!\d|\bN)-|-(?!\d|Back\b)/g, ' ');
+}
 
 let clientMounted = false;
 
@@ -54,7 +62,7 @@ export const Breadcrumbs = () => {
   }
 
   const crumbs = getCrumbs(pathname).map(({ segment, href }) => {
-    const label = decodeURIComponent(segment).replaceAll('-', ' ');
+    const label = toLabel(decodeURIComponent(segment));
     return (
       <span key={href} className="text-sm">
         {' / '}

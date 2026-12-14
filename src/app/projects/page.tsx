@@ -55,7 +55,7 @@ export default async function ProjectsPage() {
                   ))}
                   {/* <Link
                     href={`/projects/${project.id}`}
-                    className="text-blue-600 hover:text-brand-dark"
+                    className="text-blue-600 hover:text-blue-800"
                   >
                     Details {'\u2192'}
                   </Link> */}

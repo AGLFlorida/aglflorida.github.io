@@ -10,20 +10,19 @@ const mockUsePathname = usePathname as jest.MockedFunction<typeof usePathname>;
 
 describe('NavLinks', () => {
   it.each([
-    ['/products', '/products'],
-    ['/products/sample-service', '/products'],
-    ['/about', '/about'],
-    ['/blog/my-post', '/blog/page/1'],
-    ['/blog/page/2', '/blog/page/1'],
-  ])('should mark only the section of %s as current', (pathname, href) => {
+    ['/products', '/products', 'page'],
+    ['/products/sample-service', '/products', 'true'],
+    ['/about', '/about', 'page'],
+    ['/blog/my-post', '/blog/page/1', 'true'],
+    ['/blog/page/1', '/blog/page/1', 'page'],
+  ])('should mark only the section of %s as current', (pathname, href, state) => {
     mockUsePathname.mockReturnValue(pathname);
 
     render(<NavLinks />);
 
-    const current = screen
-      .getAllByRole('link')
-      .filter((link) => link.getAttribute('aria-current') === 'page');
+    const current = screen.getAllByRole('link').filter((link) => link.hasAttribute('aria-current'));
     expect(current.map((link) => link.getAttribute('href'))).toEqual([href]);
+    expect(current[0]).toHaveAttribute('aria-current', state);
   });
 
   it('should mark no link as current outside the nav sections', () => {

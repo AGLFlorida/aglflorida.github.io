@@ -72,7 +72,7 @@ describe('Breadcrumbs', () => {
 
     expect(screen.getByText('Home').closest('a')).toHaveAttribute('href', '/');
     expect(screen.getByText('projects').closest('a')).toHaveAttribute('href', '/projects');
-    expect(screen.getByText('recall kit').closest('a')).toHaveAttribute(
+    expect(screen.getByText('RecallKit').closest('a')).toHaveAttribute(
       'href',
       '/projects/recall-kit',
     );
@@ -94,5 +94,16 @@ describe('Breadcrumbs', () => {
     expect(screen.getByText('blog').closest('a')).toHaveAttribute('href', '/blog/page/1');
     expect(screen.queryByText('page')).not.toBeInTheDocument();
     expect(screen.queryByText('2')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['/blog/vesselog-1-2-2-web', 'VesseLog 1-2-2 web'],
+    ['/policies/n-back-policy', 'Dual N-Back policy'],
+  ])('should label %s with product names and versions intact', (path, label) => {
+    mockUsePathname.mockReturnValue(path);
+
+    render(<Breadcrumbs />);
+
+    expect(screen.getByText(label)).toBeInTheDocument();
   });
 });
