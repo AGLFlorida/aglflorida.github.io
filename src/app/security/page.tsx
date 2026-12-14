@@ -16,12 +16,12 @@ export default function SecurityPage() {
   return (
     <div className="max-w-6xl mx-auto py-8">
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,11rem)_1fr] gap-8">
-        <aside className="md:sticky md:top-4 md:self-start">
+        <aside className="md:sticky md:top-24 md:self-start">
           <SiteInfoNav currentPath="/security" />
         </aside>
         <div className="min-w-0">
           <h1 className="font-heading text-h1 font-bold mb-8">Security Policy</h1>
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100 prose max-w-none">
+          <div className="panel prose max-w-none">
             <h2>Reporting a Vulnerability</h2>
             <p>
               At AGL Consulting, we take security seriously and welcome reports from the security

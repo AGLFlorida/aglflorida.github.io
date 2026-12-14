@@ -11,6 +11,8 @@ export function getCrumbs(pathname: string) {
 
   return visible.map((segment, index) => {
     const href = `/${visible.slice(0, index + 1).join('/')}`;
-    return { segment, href: href === '/blog' ? BLOG_INDEX_HREF : href };
+    // The products section is called Services everywhere in the UI
+    const name = segment === 'products' ? 'services' : segment;
+    return { segment: name, href: href === '/blog' ? BLOG_INDEX_HREF : href };
   });
 }

@@ -3,6 +3,16 @@
 
 @theme {
   --font-heading: var(--font-source-serif);
+  --font-sans: var(--font-source-sans), Arial, Helvetica, sans-serif;
+
+  --color-ink: #0b2545;
+  --color-brand: #1b4f8a;
+  --color-brand-dark: #0b2545;
+  --color-brand-light: #c9a84c;
+  --color-mist: #eaf4f4;
+  --color-paper: #f7f9fb;
+  --color-contact: #1e7a46;
+  --color-contact-dark: #17603a;
 
   --text-display: 2.5rem;
   --text-display--line-height: 1.1;
@@ -25,23 +35,81 @@
     border-color: var(--color-gray-200);
   }
 
-  :root {
-    --background: #ffffff;
-    --foreground: #171717;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --background: #0a0a0a;
-      --foreground: #ededed;
-    }
-  }
-
   body {
-    color: var(--foreground);
-    background: var(--background);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    overflow-x: clip;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  :is(.bg-hero, footer) :focus-visible {
+    outline-color: var(--color-brand-light);
+  }
+}
+
+/* Ruled section, used in place of a boxed card */
+@utility panel {
+  border-top: 2px solid var(--color-ink);
+  padding-top: 1.25rem;
+}
+
+@utility btn {
+  display: inline-block;
+  border-radius: 0.25rem;
+  background: var(--color-brand-light);
+  color: var(--color-ink);
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  &:hover {
+    background: #d9bc66;
+  }
+}
+
+/* Every button that leads to or sends a message */
+@utility btn-contact {
+  @apply btn;
+  background: var(--color-contact);
+  color: #fff;
+  &:hover {
+    background: var(--color-contact-dark);
+  }
+}
+
+@utility btn-outline {
+  @apply btn;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+  &:hover {
+    background: var(--color-mist);
+  }
+}
+
+@utility bg-hero {
+  background-image: linear-gradient(to right, #111724, #2f3e57);
+}
+
+/* Full-width band inside the centered main column */
+@utility bleed {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+}
+
+/* Keep lines near 75 characters */
+.prose :where(p, ul, ol, blockquote) {
+  max-width: 66ch;
+}
+
+.prose a {
+  color: var(--color-brand);
+}
+
+.prose a:hover {
+  color: var(--color-brand-dark);
 }
 
 /* Blog and project prose: captions and callouts */

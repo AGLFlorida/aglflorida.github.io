@@ -82,7 +82,7 @@ export function ExternalLinkItem({ link, compact = false }: ExternalLinkItemProp
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-blue-800 hover:text-blue-900 flex items-center space-x-1"
+      className="text-brand hover:text-brand-dark flex items-center space-x-1"
     >
       {badge ? (
         <StoreBadgeImage badge={badge} scale={scale} />

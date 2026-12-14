@@ -22,6 +22,7 @@ const mockGetSortedPosts = getSortedPosts as jest.MockedFunction<typeof getSorte
 describe('BlogPostPage', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockGetSortedPosts.mockReturnValue([]);
   });
 
   it('should render blog post with content', async () => {
@@ -38,8 +39,37 @@ describe('BlogPostPage', () => {
     const { container } = render(page);
 
     expect(screen.getByText('My Blog Post')).toBeInTheDocument();
-    expect(screen.getByText('2025-01-01')).toBeInTheDocument();
+    expect(screen.getByText('January 1, 2025')).toBeInTheDocument();
     expect(container.querySelector('.prose')).toBeInTheDocument();
+  });
+
+  it('should list other recent posts but not the current one', async () => {
+    const post = { date: '2025-01-01', excerpt: '', contentHtml: '' };
+    mockGetPostBySlug.mockResolvedValue({ ...post, slug: 'my-post', title: 'My Blog Post' });
+    mockGetSortedPosts.mockReturnValue([
+      { ...post, slug: 'my-post', title: 'My Blog Post' },
+      { ...post, slug: 'other-post', title: 'Other Post' },
+    ]);
+
+    render(await BlogPostPage({ params: Promise.resolve({ slug: 'my-post' }) }));
+
+    expect(screen.getByRole('link', { name: 'Other Post' })).toHaveAttribute(
+      'href',
+      '/blog/other-post',
+    );
+    expect(screen.queryByRole('link', { name: 'My Blog Post' })).not.toBeInTheDocument();
+  });
+
+  it('should list at most three recent posts', async () => {
+    const post = { date: '2025-01-01', excerpt: '', contentHtml: '' };
+    mockGetPostBySlug.mockResolvedValue({ ...post, slug: 'my-post', title: 'My Blog Post' });
+    mockGetSortedPosts.mockReturnValue(
+      [1, 2, 3, 4].map((n) => ({ ...post, slug: `post-${n}`, title: `Recent ${n}` })),
+    );
+
+    render(await BlogPostPage({ params: Promise.resolve({ slug: 'my-post' }) }));
+
+    expect(screen.getAllByRole('link', { name: /^Recent \d$/ })).toHaveLength(3);
   });
 
   it('should return a 404 when post does not exist', async () => {

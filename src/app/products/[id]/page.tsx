@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Main Content Column */}
         <div className="w-full lg:w-2/3">
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100 mb-8">
+          <div className="panel mb-8">
             {product.links && (
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 {product.links.map((link) => (
@@ -191,14 +191,14 @@ export default async function ProductPage({ params }: { params: Params }) {
         {/* Right Rail */}
         <div className="w-full lg:w-1/3">
           {relatedPosts.length > 0 && (
-            <div className="bg-white p-6 rounded-lg shadow border border-gray-100 mb-8">
+            <div className="panel mb-8">
               <h2 className="font-heading text-h3 font-semibold mb-4">Related Posts</h2>
               <ul className="space-y-3">
                 {relatedPosts.map((post) => (
                   <li key={post.slug}>
                     <Link
                       href={blogPostHref(post.slug)}
-                      className="text-blue-800 hover:text-blue-900 font-semibold"
+                      className="text-brand hover:text-brand-dark font-semibold"
                     >
                       {post.title}
                     </Link>
@@ -207,22 +207,16 @@ export default async function ProductPage({ params }: { params: Params }) {
               </ul>
             </div>
           )}
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100 sticky top-8">
+          <div className="panel sticky top-24">
             <h2 className="font-heading text-h3 font-semibold mb-4">Contact Us</h2>
             <p className="text-gray-600 mb-4">
               Interested in learning more about this product or service? Get in touch with us to
               discuss how we can help.
             </p>
-            <Link
-              href="/contact/"
-              className="inline-block bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-700 hover:shadow-md transition-all text-center font-semibold w-full mb-4"
-            >
+            <Link href="/contact/" className="btn-contact w-full mb-4">
               Contact Us
             </Link>
-            <Link
-              href="/products/"
-              className="inline-block border-2 border-gray-800 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-50 hover:shadow-md transition-all text-center font-semibold w-full"
-            >
+            <Link href="/products/" className="btn-outline w-full">
               See All Services
             </Link>
           </div>

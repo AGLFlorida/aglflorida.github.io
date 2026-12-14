@@ -1,5 +1,5 @@
 ---
-title: "Mobile App Project: N-back"
+title: "N-Back"
 date: "2025-03-20"
 description: "N-Back: A Memory Game"
 # features:

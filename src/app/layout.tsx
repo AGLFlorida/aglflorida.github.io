@@ -7,6 +7,7 @@ import { Breadcrumbs } from '@/lib/Breadcrumbs';
 import { IconAppStore, IconGithub, IconGooglePlay, IconLinkedIn, IconX } from '@/lib/icons';
 import { jsonLdScript } from '@/lib/jsonLd';
 import { generateOpenGraphMetadata, generateTwitterMetadata } from '@/lib/metadata';
+import { NavLinks } from '@/lib/NavLinks';
 import {
   generateOrganizationSchema,
   generatePersonSchema,
@@ -83,56 +84,38 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: jsonLdScript(personSchema) }}
         />
       </head>
-      <body className="bg-gray-100 text-gray-900">
-        <header className="sticky top-0 z-50 bg-gray-800 shadow-sm">
-          <div className="w-full px-4 grid grid-cols-3 items-center h-14">
-            <Link
-              href="/"
-              className="col-start-1 flex items-center space-x-3 hover:text-gray-300 transition justify-self-start"
-            >
-              <picture className="h-10 w-10 shrink-0">
-                <source srcSet="/siteicon.avif" type="image/avif" />
-                <source srcSet="/siteicon.webp" type="image/webp" />
+      <body className="bg-paper text-ink">
+        <header className="sticky top-0 z-50 border-b bg-white">
+          <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:gap-x-8">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3">
+              <picture className="h-10 w-10 shrink-0 sm:h-12 sm:w-12">
+                <source srcSet="/logo-mark.avif" type="image/avif" />
+                <source srcSet="/logo-mark.webp" type="image/webp" />
                 <img
-                  src="/siteicon.png"
-                  alt="Site Icon"
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 rounded-full"
+                  src="/logo-mark.png"
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="h-10 w-10 sm:h-12 sm:w-12"
                 />
               </picture>
-              <span className="font-heading text-lg font-bold text-gray-100">
-                AGL <span className="hidden md:inline">Consulting</span>
-              </span>
+              <span className="font-heading text-lg font-bold sm:text-xl">AGL Consulting</span>
             </Link>
 
-            <nav className="col-start-2 hidden md:flex items-center justify-center space-x-8 justify-self-center">
-              <Link href="/products" className="text-gray-100 hover:text-gray-300 transition">
-                Services
-              </Link>
-              <Link href="/about" className="text-gray-100 hover:text-gray-300 transition">
-                About
-              </Link>
-              <Link href="/blog/page/1" className="text-gray-100 hover:text-gray-300 transition">
-                Blog
-              </Link>
+            <nav className="order-last w-full flex gap-8 md:order-none md:w-auto md:ml-auto">
+              <NavLinks />
             </nav>
 
-            <div className="col-start-3 flex items-center space-x-4 justify-self-end">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-900 font-medium rounded-md"
-              >
-                Contact
-              </Link>
-            </div>
+            <Link href="/contact" className="btn-contact py-2! px-4!">
+              Contact
+            </Link>
           </div>
         </header>
         <main className="max-w-7xl mx-auto p-4">
           <Breadcrumbs />
           {children}
         </main>
-        <footer className="mt-16 bg-gray-800 text-gray-300">
+        <footer className="mt-24 bg-ink text-gray-300">
           <div className="max-w-7xl mx-auto px-4 py-12">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div>
@@ -218,7 +201,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <h2 className="text-caption font-semibold text-gray-100 uppercase tracking-wider mb-4">
                   Connect
                 </h2>
-                <div className="flex gap-4 mb-4">
+                <div className="flex flex-wrap gap-4 mb-4">
                   <a
                     href="https://www.linkedin.com/company/agl-consulting-llc/"
                     target="_blank"

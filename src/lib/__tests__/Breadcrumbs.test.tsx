@@ -37,18 +37,15 @@ describe('Breadcrumbs', () => {
 
     expect(screen.getByText('Home')).toBeInTheDocument();
     expect(screen.getByText('blog')).toBeInTheDocument();
-    expect(screen.getByText('my-post')).toBeInTheDocument();
+    expect(screen.getByText('my post')).toBeInTheDocument();
   });
 
-  it('should render breadcrumbs for root path', () => {
+  it('should render nothing on the home page', () => {
     mockUsePathname.mockReturnValue('/');
 
     render(<Breadcrumbs />);
 
-    const nav = screen.getByLabelText('Breadcrumbs');
-    expect(nav).toBeInTheDocument();
-    expect(screen.getByText('Home')).toBeInTheDocument();
-    expect(nav.querySelectorAll('a')).toHaveLength(1);
+    expect(screen.queryByLabelText('Breadcrumbs')).not.toBeInTheDocument();
   });
 
   it('should handle URL-encoded segments', () => {
@@ -75,10 +72,18 @@ describe('Breadcrumbs', () => {
 
     expect(screen.getByText('Home').closest('a')).toHaveAttribute('href', '/');
     expect(screen.getByText('projects').closest('a')).toHaveAttribute('href', '/projects');
-    expect(screen.getByText('recall-kit').closest('a')).toHaveAttribute(
+    expect(screen.getByText('RecallKit').closest('a')).toHaveAttribute(
       'href',
       '/projects/recall-kit',
     );
+  });
+
+  it('should label the products section as services', () => {
+    mockUsePathname.mockReturnValue('/products/sample');
+
+    render(<Breadcrumbs />);
+
+    expect(screen.getByText('services').closest('a')).toHaveAttribute('href', '/products');
   });
 
   it('should link the blog crumb to the first page and hide pagination', () => {
@@ -89,5 +94,16 @@ describe('Breadcrumbs', () => {
     expect(screen.getByText('blog').closest('a')).toHaveAttribute('href', '/blog/page/1');
     expect(screen.queryByText('page')).not.toBeInTheDocument();
     expect(screen.queryByText('2')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['/blog/vesselog-1-2-2-web', 'VesseLog 1-2-2 web'],
+    ['/policies/n-back-policy', 'Dual N-Back policy'],
+  ])('should label %s with product names and versions intact', (path, label) => {
+    mockUsePathname.mockReturnValue(path);
+
+    render(<Breadcrumbs />);
+
+    expect(screen.getByText(label)).toBeInTheDocument();
   });
 });

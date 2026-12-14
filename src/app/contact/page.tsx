@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { blogPostHref } from '@/lib/blogHref';
+import { formatDate } from '@/lib/formatDate';
 import { getSortedPosts } from '@/lib/getPosts';
 import { IconLink } from '@/lib/icons';
 import ContactForm from './ContactForm';
@@ -37,7 +38,7 @@ export default function ContactPage() {
 
         {/* Right Rail */}
         <div className="w-full lg:w-1/3">
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100 sticky top-8">
+          <div className="panel sticky top-24">
             <h2 className="font-heading text-h3 font-semibold mb-4">
               <Link href="/blog/page/1" className="inline-flex items-center gap-1">
                 Company Blog <IconLink className="h-5 w-5" />
@@ -48,18 +49,20 @@ export default function ContactPage() {
                 <Link
                   key={blogPostHref(post.slug)}
                   href={blogPostHref(post.slug)}
-                  className="block hover:bg-gray-50 hover:shadow-sm p-2 -mx-2 rounded transition"
+                  className="group block"
                 >
-                  <h3 className="font-heading text-h3 font-semibold text-blue-800 mb-2">
+                  <h3 className="font-heading text-h3 font-semibold mb-2 group-hover:text-brand">
                     {post.title}
                   </h3>
-                  <p className="text-sm text-gray-600 mb-2">{post.excerpt || post.date}</p>
-                  <p className="text-xs text-gray-700">{post.date}</p>
+                  {post.excerpt && <p className="text-sm text-gray-600 mb-2">{post.excerpt}</p>}
+                  <p className="text-xs text-gray-700">{formatDate(post.date)}</p>
                 </Link>
               ))}
-              <hr />
-              <Link href="/blog/page/1" className="text-blue-800 hover:text-blue-900">
-                More...
+              <Link
+                href="/blog/page/1"
+                className="block border-t pt-4 font-semibold text-brand hover:text-brand-dark"
+              >
+                All posts
               </Link>
             </div>
           </div>

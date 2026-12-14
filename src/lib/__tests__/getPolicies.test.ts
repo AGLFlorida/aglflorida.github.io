@@ -148,6 +148,33 @@ describe('getPolicies', () => {
     });
   });
 
+  describe('app and document names', () => {
+    // Names come from the id, so no content file is needed
+    beforeEach(() => {
+      jest.spyOn(fs, 'readFileSync').mockReturnValueOnce('# Policy');
+    });
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    it.each([
+      ['n-back-policy', 'Dual N-Back', 'Privacy Policy'],
+      ['recall-kit-policy-sp', 'RecallKit', 'Privacy Policy (Spanish)'],
+      ['vesselog-age-suitability', 'VesseLog', 'Age Suitability'],
+    ])('should name %s by app and document', async (id, app, title) => {
+      const policy = await getPolicyById(id);
+
+      expect(policy).toMatchObject({ app, title });
+    });
+
+    it('should assign a policy with no known app prefix to Other', async () => {
+      const policy = await getPolicyById('terms-of-use');
+
+      expect(policy).toMatchObject({ app: 'Other', title: 'Terms Of Use' });
+    });
+  });
+
   describe('age suitability policies', () => {
     const ageSuitabilityIds = [
       'n-back-age-suitability',

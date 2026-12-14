@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { generateBreadcrumbSchemaForPath } from '@/lib/BreadcrumbSchema';
 import { blogPostHref } from '@/lib/blogHref';
+import { formatDate } from '@/lib/formatDate';
 import { getSortedPosts } from '@/lib/getPosts';
 import { IconExternalLink } from '@/lib/icons';
 import { jsonLdScript } from '@/lib/jsonLd';
@@ -46,17 +47,16 @@ export default async function BlogPostPage({ params }: { params: Params }) {
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Main Content Column */}
         <div className="w-full lg:w-2/3">
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100">
-            <PaginationControls currentPage={currentPage} totalPages={totalPages} />
+          <div className="panel">
             <div className="space-y-6">
               {currentPosts.map((post) => (
                 <div key={post.slug} className="border-b last:border-0 pb-6 last:pb-0">
                   <Link href={blogPostHref(post.slug)} className="block group">
-                    <h2 className="font-heading text-h2 font-semibold text-blue-800 group-hover:text-blue-900 mb-2">
+                    <h2 className="font-heading text-h2 font-semibold text-brand group-hover:text-brand-dark mb-2">
                       {post.title}
                     </h2>
                     <div className="flex items-center gap-4 text-sm text-gray-700 mb-3">
-                      <p>{post.date}</p>
+                      <p>{formatDate(post.date)}</p>
                       <span className="text-gray-300">•</span>
                       <p>By Brandon Shoop</p>
                     </div>
@@ -71,21 +71,18 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
         {/* Right Rail */}
         <div className="w-full lg:w-1/3">
-          <div className="sticky top-8 space-y-8">
-            <div className="bg-white p-6 rounded-lg shadow border border-gray-100">
+          <div className="sticky top-24 space-y-8">
+            <div className="panel">
               <h2 className="font-heading text-h3 font-semibold mb-4">The Team</h2>
               <p className="text-gray-600 mb-4">
                 Learn more about the people behind AGL Consulting and our human-centered approach to
                 technology.
               </p>
-              <Link
-                href="/people"
-                className="inline-block bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-700 hover:shadow-md transition-all text-center font-semibold w-full"
-              >
+              <Link href="/people" className="btn w-full">
                 Meet Our People
               </Link>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow border border-gray-100">
+            <div className="panel">
               <h2 className="font-heading text-h3 font-semibold mb-4">Founder&apos;s Blog</h2>
               <p className="text-gray-600 mb-4">
                 Check out Brandon Shoop&apos;s personal blog for more insights on technology,
@@ -95,7 +92,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                 href="https://brandonshoop.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-700 hover:shadow-md transition-all text-center font-semibold w-full"
+                className="btn w-full"
               >
                 Visit Founder&apos;s Blog{' '}
                 <IconExternalLink className="text-sm ml-1 h-4 w-4 inline" />
@@ -119,10 +116,7 @@ function PaginationControls({
     <div className="flex justify-between items-center py-4">
       <div>
         {currentPage > 1 && (
-          <Link
-            href={`/blog/page/${currentPage - 1}`}
-            className="text-blue-800 hover:text-blue-900"
-          >
+          <Link href={`/blog/page/${currentPage - 1}`} className="text-brand hover:text-brand-dark">
             ← Previous
           </Link>
         )}
@@ -133,7 +127,7 @@ function PaginationControls({
             key={pageNum}
             href={`/blog/page/${pageNum}`}
             className={`px-3 py-1 rounded ${
-              pageNum === currentPage ? 'bg-gray-800 text-white' : 'text-blue-800 hover:bg-blue-100'
+              pageNum === currentPage ? 'bg-ink text-white' : 'text-brand hover:bg-mist'
             }`}
           >
             {pageNum}
@@ -142,10 +136,7 @@ function PaginationControls({
       </div>
       <div>
         {currentPage < totalPages && (
-          <Link
-            href={`/blog/page/${currentPage + 1}`}
-            className="text-blue-800 hover:text-blue-900"
-          >
+          <Link href={`/blog/page/${currentPage + 1}`} className="text-brand hover:text-brand-dark">
             Next →
           </Link>
         )}

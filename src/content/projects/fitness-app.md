@@ -1,5 +1,5 @@
 ---
-title: "Mobile App Project: Fitness Log"
+title: "Fitness Log"
 date: "2025-03-20"
 description: "Currently in development"
 # features:

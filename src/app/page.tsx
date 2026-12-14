@@ -1,8 +1,10 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { blogPostHref } from '@/lib/blogHref';
+import { formatDate } from '@/lib/formatDate';
 import { getSortedPosts } from '@/lib/getPosts';
 import { getSortedProducts } from '@/lib/getProducts';
-import { IconLink } from '@/lib/icons';
+import { RestructureRows } from '@/lib/RestructureRows';
 
 export default async function Home() {
   const posts = getSortedPosts();
@@ -11,89 +13,118 @@ export default async function Home() {
   const services = products.filter((product) => product.type === 'consulting');
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8 mt-8">
-      {/* Main Content Column */}
-      <div className="w-full lg:w-2/3 space-y-8">
-        <div className="bg-white p-6 rounded-lg shadow border border-gray-100">
-          <h1 className="font-heading text-h1 font-bold mb-4">
-            AI changed who does the work. Your development practice has to change with it.
-          </h1>
-          <p className="font-heading text-h2 font-semibold mb-4">
-            We don&apos;t just advise. We build.
-          </p>
-          <p className="text-body mb-4">
-            Codebases, infrastructure, and teams were structured for people alone. We help you
-            restructure them for developers working with AI.{' '}
-            <Link
-              href={blogPostHref('development-was-built-for-people-alone')}
-              className="text-blue-800 hover:text-blue-900 underline"
-            >
-              Read the argument
-            </Link>
-            .
-          </p>
-          <p className="text-body mb-4">
-            AGL Consulting provides hands-on technical executive leadership from Miami, remotely
-            nationwide. We coach software developers and entry-level managers 1:1, and we teach
-            teams to increase velocity with AI by structuring code and infrastructure so AI has the
-            context it needs. We also take on AI consulting and technology consulting in Miami and
-            South Florida.
-          </p>
+    <>
+      <section className="bleed -mt-4 bg-hero text-white">
+        <div className="grid gap-12 py-16 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+          <div>
+            <h1 className="font-heading text-4xl leading-tight font-bold text-balance md:text-5xl">
+              AI changed who does the work. Your development practice has to change with it.
+            </h1>
+            <p className="mt-6 text-xl text-gray-200">
+              We don&apos;t just advise. We build. Codebases, infrastructure, and teams were
+              structured for people alone. We help you restructure them for developers working with
+              AI.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <Link href="/contact" className="btn-contact">
+                Start a conversation
+              </Link>
+              <Link
+                href={blogPostHref('development-was-built-for-people-alone')}
+                className="underline underline-offset-4 hover:text-brand-light"
+              >
+                Read the argument
+              </Link>
+            </div>
+          </div>
+          <Image
+            src="/beads.webp"
+            alt=""
+            width={582}
+            height={454}
+            loading="eager"
+            className="mx-auto w-full max-w-md"
+          />
         </div>
+      </section>
 
-        <div className="bg-white p-6 rounded-lg shadow border border-gray-100">
-          <h2 className="font-heading text-h2 font-semibold mb-4">
-            <Link href="/products">Services</Link>
-          </h2>
-          <ul className="space-y-3">
-            {services.map((product) => (
-              <li key={product.id}>
-                <Link
-                  href={product.href || `/products/${product.id}`}
-                  className="block hover:bg-gray-50 hover:shadow-sm p-2 -mx-2 rounded transition"
-                >
-                  <h3 className="font-medium text-blue-800 hover:text-blue-900">{product.title}</h3>
-                  <p className="text-sm text-gray-700">{product.description}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <br />
-          <hr />
-          <Link href="/products" className="text-blue-800 hover:text-blue-900">
-            More...
-          </Link>
-        </div>
-      </div>
+      <section className="py-20">
+        <h2 className="font-heading text-h1 font-bold mb-8">
+          <Link href="/products">Services</Link>
+        </h2>
+        <ul className="grid gap-8 md:grid-cols-3">
+          {services.map((product) => (
+            <li key={product.id} className="panel">
+              <Link href={product.href || `/products/${product.id}`} className="group block">
+                <h3 className="font-heading text-h3 font-semibold mb-3 group-hover:text-brand">
+                  {product.title}
+                </h3>
+                <p className="text-gray-700">{product.description}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      {/* Sidebar */}
-      <div className="w-full lg:w-1/3 space-y-8">
-        <div className="bg-white p-6 rounded-lg shadow border border-gray-100">
-          <h2 className="font-heading text-h3 font-semibold mb-4">
-            <Link href="/blog/page/1" className="inline-flex items-center gap-1">
-              Company Blog <IconLink className="h-5 w-5" />
-            </Link>
-          </h2>
-          <ul className="space-y-3">
-            {featuredPosts.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  href={blogPostHref(post.slug)}
-                  className="block hover:bg-gray-50 hover:shadow-sm p-2 -mx-2 rounded transition"
-                >
-                  <h3 className="font-medium text-blue-800 hover:text-blue-900">{post.title}</h3>
-                  <p className="text-sm text-gray-700">{post.excerpt || post.date}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <br />
-          <hr />
-          <Link href="/blog/page/1" className="text-blue-800 hover:text-blue-900">
-            More...
-          </Link>
+      <section className="pb-20">
+        <h2 className="font-heading text-h1 font-bold mb-8">What restructuring changes</h2>
+        <RestructureRows />
+      </section>
+
+      <section className="bleed bg-mist">
+        <div className="grid gap-10 py-16 md:grid-cols-[auto_1fr] md:items-center">
+          <figure>
+            <Image
+              src="/people/brandon.jpg"
+              alt="Brandon Shoop"
+              width={256}
+              height={256}
+              className="h-56 w-56 rounded-sm object-cover md:h-64 md:w-64"
+            />
+            <figcaption className="mt-2 text-sm">
+              <span className="block font-semibold">Brandon Shoop</span>
+              Managing Partner
+            </figcaption>
+          </figure>
+          <div className="max-w-2xl">
+            <h2 className="font-heading text-h2 font-semibold mb-3">Who you work with</h2>
+            <p>
+              AGL Consulting provides hands-on technical executive leadership from Miami, remotely
+              nationwide. We coach software developers and entry-level managers 1:1, and we teach
+              teams to increase velocity with AI by structuring code and infrastructure so AI has
+              the context it needs. We also take on AI consulting and technology consulting in Miami
+              and South Florida.
+            </p>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="pt-20">
+        <h2 className="font-heading text-h1 font-bold mb-8">
+          <Link href="/blog/page/1">Company Blog</Link>
+        </h2>
+        <ul>
+          {featuredPosts.map((post) => (
+            <li key={post.slug} className="border-t">
+              <Link
+                href={blogPostHref(post.slug)}
+                className="group grid gap-2 py-6 md:grid-cols-[12rem_1fr]"
+              >
+                <p className="text-sm text-gray-600">{formatDate(post.date)}</p>
+                <div className="max-w-2xl">
+                  <h3 className="font-heading text-h3 font-semibold group-hover:text-brand">
+                    {post.title}
+                  </h3>
+                  <p className="text-gray-700">{post.excerpt}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/blog/page/1" className="font-semibold text-brand hover:text-brand-dark">
+          All posts
+        </Link>
+      </section>
+    </>
   );
 }

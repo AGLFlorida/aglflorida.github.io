@@ -6,7 +6,7 @@ technologies:
   - "Electron"
   - "Typescript"
 links:
-  - text: "Github"
+  - text: "GitHub"
     url: "https://github.com/AGLFlorida/punch-in"
 applicationCategory: "Desktop Application"
 operatingSystem: "MacOS"

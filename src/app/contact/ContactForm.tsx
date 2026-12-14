@@ -231,7 +231,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="p-6 bg-white rounded-lg shadow-md border border-gray-100">
+    <div className="panel">
       <h2 className="font-heading text-h3 font-semibold mb-4">Contact Us</h2>
       {!sent && (
         <>
@@ -258,8 +258,8 @@ export default function ContactForm() {
                 required
                 aria-invalid={!!validationErrors.name}
                 aria-describedby={validationErrors.name ? 'name-error' : undefined}
-                className={`w-full p-2 border rounded-md ${
-                  validationErrors.name ? 'border-red-500' : ''
+                className={`w-full p-2 border rounded bg-white ${
+                  validationErrors.name ? 'border-red-500' : 'border-gray-300'
                 }`}
               />
               {validationErrors.name && (
@@ -284,8 +284,8 @@ export default function ContactForm() {
                 required
                 aria-invalid={!!validationErrors.email}
                 aria-describedby={validationErrors.email ? 'email-error' : undefined}
-                className={`w-full p-2 border rounded-md ${
-                  validationErrors.email ? 'border-red-500' : ''
+                className={`w-full p-2 border rounded bg-white ${
+                  validationErrors.email ? 'border-red-500' : 'border-gray-300'
                 }`}
               />
               {validationErrors.email && (
@@ -310,8 +310,8 @@ export default function ContactForm() {
                 rows={5}
                 aria-invalid={!!validationErrors.message}
                 aria-describedby={validationErrors.message ? 'message-error' : undefined}
-                className={`w-full p-2 border rounded-md ${
-                  validationErrors.message ? 'border-red-500' : ''
+                className={`w-full p-2 border rounded bg-white ${
+                  validationErrors.message ? 'border-red-500' : 'border-gray-300'
                 }`}
               />
               {validationErrors.message && (
@@ -348,7 +348,7 @@ export default function ContactForm() {
             </div>
             <button
               type="submit"
-              className="w-full bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 hover:shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-contact w-full disabled:opacity-50 disabled:cursor-not-allowed"
               disabled={status === 'sending' || !siteKey}
               aria-busy={status === 'sending'}
             >

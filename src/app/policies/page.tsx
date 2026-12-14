@@ -15,24 +15,33 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PoliciesPage() {
   const policies = await getPolicies();
+  const apps = [...new Set(policies.map((policy) => policy.app))];
 
   return (
     <div className="max-w-4xl mx-auto py-8">
       <h1 className="font-heading text-h1 font-bold mb-8">Policies</h1>
       <p className="mb-4">How AGL Works with Clarity and Care.</p>
-      <div className="bg-white p-6 rounded-lg shadow border border-gray-100">
-        <ul className="space-y-3">
-          {policies.map((policy) => (
-            <li key={policy.id}>
-              <Link
-                href={`/policies/${policy.id}`}
-                className="block hover:bg-gray-50 p-2 -mx-2 rounded transition"
-              >
-                <h2 className="font-medium text-blue-800 hover:text-blue-900">{policy.title}</h2>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <div className="grid gap-8 mt-8 sm:grid-cols-2">
+        {apps.map((app) => (
+          <section key={app} className="panel">
+            <h2 className="font-heading text-h3 font-semibold mb-3">{app}</h2>
+            <ul className="space-y-2">
+              {policies
+                .filter((policy) => policy.app === app)
+                .map((policy) => (
+                  <li key={policy.id}>
+                    <Link
+                      href={`/policies/${policy.id}`}
+                      className="text-brand hover:text-brand-dark"
+                    >
+                      <span className="sr-only">{app} </span>
+                      {policy.title}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </div>
   );

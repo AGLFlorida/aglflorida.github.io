@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Main Content Column */}
         <div className="w-full lg:w-2/3">
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100 mb-8">
+          <div className="panel mb-8">
             <h2 className="font-heading text-h3 font-semibold mb-4">Overview</h2>
             <div
               className="prose max-w-none mb-6"
@@ -111,15 +111,12 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
         {/* Right Rail */}
         <div className="w-full lg:w-1/3">
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100 sticky top-8">
+          <div className="panel sticky top-24">
             <h2 className="font-heading text-h3 font-semibold mb-4">All Projects</h2>
             <p className="text-gray-600 mb-4">
               Explore all of our projects and see the technology solutions we&apos;ve built.
             </p>
-            <Link
-              href="/projects"
-              className="inline-block bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-700 hover:shadow-md transition-all text-center font-semibold w-full"
-            >
+            <Link href="/projects" className="btn w-full">
               View All Projects
             </Link>
           </div>
