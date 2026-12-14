@@ -1,5 +1,5 @@
 ---
-title: "Mobile App Project: RecallKit"
+title: "RecallKit"
 date: "2025-07-25"
 description: "RecallKit: flashcards for studying and recall."
 features:

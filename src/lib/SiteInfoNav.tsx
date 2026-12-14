@@ -19,10 +19,7 @@ interface SiteInfoNavProps {
  */
 export function SiteInfoNav({ currentPath }: SiteInfoNavProps) {
   return (
-    <nav
-      className="bg-white border border-gray-200 rounded-lg shadow p-2 w-full"
-      aria-label="Site information"
-    >
+    <nav className="panel w-full" aria-label="Site information">
       <p className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-3">
         Site information
       </p>
@@ -38,7 +35,7 @@ export function SiteInfoNav({ currentPath }: SiteInfoNavProps) {
               ) : (
                 <Link
                   href={href}
-                  className="text-blue-800 hover:text-blue-900 hover:underline block"
+                  className="text-brand hover:text-brand-dark hover:underline block"
                 >
                   {label}
                 </Link>

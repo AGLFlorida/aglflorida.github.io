@@ -29,41 +29,41 @@ export default async function PeoplePage() {
       <div className="flex flex-col lg:flex-row gap-8">
         <div className="w-full lg:w-2/3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-lg shadow border border-gray-100 text-center">
+            <div className="panel">
               <Image
                 src="/people/face2.png"
-                alt="Co-founder 1"
-                width={96}
-                height={96}
-                className="rounded-full mx-auto mb-4"
+                alt="Aliza Shoop"
+                width={256}
+                height={256}
+                className="w-full max-w-64 aspect-square rounded-sm object-cover mb-4"
               />
               <h2 className="font-heading text-h3 font-semibold">
                 <a
                   href="https://www.linkedin.com/in/aliza-shoop-a668a138/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-gray-300"
+                  className="hover:text-brand"
                 >
                   Aliza Shoop <IconLinkedIn className="inline h-4 w-4" />
                 </a>
               </h2>
               <p className="text-gray-600">Vice President</p>
             </div>
-            <div className="bg-white p-6 rounded-lg shadow border border-gray-100 text-center">
+            <div className="panel">
               <Image
                 loading="eager"
-                src="/people/face.png"
-                alt="Co-founder 2"
-                width={96}
-                height={96}
-                className="rounded-full mx-auto mb-4"
+                src="/people/brandon.jpg"
+                alt="Brandon Shoop"
+                width={256}
+                height={256}
+                className="w-full max-w-64 aspect-square rounded-sm object-cover mb-4"
               />
               <h2 className="font-heading text-h3 font-semibold">
                 <a
                   href="https://www.linkedin.com/in/brandonshoop/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-gray-300"
+                  className="hover:text-brand"
                 >
                   Brandon Shoop <IconLinkedIn className="inline h-4 w-4" />
                 </a>
@@ -73,13 +73,10 @@ export default async function PeoplePage() {
           </div>
         </div>
         <aside className="w-full lg:w-1/3">
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100 sticky top-8">
+          <div className="panel sticky top-24">
             <h2 className="font-heading text-h3 font-semibold mb-4">Company Blog</h2>
             <p className="text-gray-600 mb-4">Ideas, updates, and practical tech from the team.</p>
-            <Link
-              href="/blog/page/1"
-              className="inline-block bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-700 hover:shadow-md transition-all text-center font-semibold w-full"
-            >
+            <Link href="/blog/page/1" className="btn w-full">
               Read the blog
             </Link>
           </div>

@@ -1,7 +1,10 @@
 import type { ResolvingMetadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { generateBreadcrumbSchemaForPath } from '@/lib/BreadcrumbSchema';
+import { blogPostHref } from '@/lib/blogHref';
+import { formatDate } from '@/lib/formatDate';
 import { getPostBySlug, getSortedPosts } from '@/lib/getPosts';
 import { jsonLdScript } from '@/lib/jsonLd';
 import { metadataFactory } from '@/lib/metadata';
@@ -50,6 +53,10 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   );
   const breadcrumbSchema = generateBreadcrumbSchemaForPath(`/blog/${slug}`);
 
+  const recentPosts = getSortedPosts()
+    .filter((recent) => recent.slug !== post.slug)
+    .slice(0, 3);
+
   return (
     <div className="max-w-7xl mx-auto py-8 px-4">
       <script
@@ -63,10 +70,10 @@ export default async function BlogPostPage({ params }: { params: Params }) {
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Main Content Column */}
         <div className="w-full lg:w-2/3">
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100">
+          <div className="panel">
             <h1 className="font-heading text-h1 font-bold mb-2">{post.title}</h1>
             <div className="flex items-center gap-4 text-sm text-gray-700 mb-6">
-              <p>{post.date}</p>
+              <p>{formatDate(post.date)}</p>
               <span className="text-gray-300">•</span>
               <p>By Brandon Shoop</p>
             </div>
@@ -79,18 +86,47 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
         {/* Right Rail */}
         <div className="w-full lg:w-1/3">
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100 sticky top-8">
-            <h2 className="font-heading text-h3 font-semibold mb-4">All Blog Posts</h2>
-            <p className="text-gray-600 mb-4">
-              Explore all of our blog posts on technology, development, and technical product
-              management.
-            </p>
-            <Link
-              href="/blog/page/1"
-              className="inline-block bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-700 hover:shadow-md transition-all text-center font-semibold w-full"
-            >
-              View All Posts
-            </Link>
+          <div className="sticky top-24 space-y-8">
+            <div className="panel">
+              <div className="flex items-center gap-4 mb-3">
+                <Image
+                  src="/people/brandon.jpg"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 rounded-sm object-cover"
+                />
+                <div>
+                  <h2 className="font-heading text-h3 font-semibold">Brandon Shoop</h2>
+                  <p className="text-sm text-gray-700">Managing Partner</p>
+                </div>
+              </div>
+              <p className="text-gray-600 mb-4">
+                Hands-on technical executive leadership, 1:1 coaching, and AI training for software
+                teams.
+              </p>
+              <Link href="/contact/" className="btn-contact w-full">
+                Contact Us
+              </Link>
+            </div>
+            <div className="panel">
+              <h2 className="font-heading text-h3 font-semibold mb-4">Recent Posts</h2>
+              <ul className="space-y-3 mb-4">
+                {recentPosts.map((recent) => (
+                  <li key={recent.slug}>
+                    <Link
+                      href={blogPostHref(recent.slug)}
+                      className="font-semibold text-brand hover:text-brand-dark"
+                    >
+                      {recent.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/blog/page/1" className="btn w-full">
+                View All Posts
+              </Link>
+            </div>
           </div>
         </div>
       </div>

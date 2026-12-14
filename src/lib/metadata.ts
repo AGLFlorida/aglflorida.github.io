@@ -19,7 +19,7 @@ export function generateOpenGraphMetadata(
   type: 'website' | 'article' = 'website',
 ): Metadata['openGraph'] {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
-  const imageUrl = image || `${baseUrl}/siteicon.png`;
+  const imageUrl = image || `${baseUrl}/og.jpg`;
 
   return {
     title,
@@ -41,7 +41,7 @@ export function generateTwitterMetadata(
   image?: string,
 ): Metadata['twitter'] {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aglflorida.com';
-  const imageUrl = image || `${baseUrl}/siteicon.png`;
+  const imageUrl = image || `${baseUrl}/og.jpg`;
 
   return {
     card: 'summary_large_image',

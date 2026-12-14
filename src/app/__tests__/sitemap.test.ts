@@ -50,7 +50,9 @@ describe('sitemap', () => {
         contentHtml: '',
       },
     ]);
-    mockGetPolicies.mockResolvedValue([{ id: 'policy-1', title: 'Policy 1', content: 'Content' }]);
+    mockGetPolicies.mockResolvedValue([
+      { id: 'policy-1', app: 'Other', title: 'Policy 1', content: 'Content' },
+    ]);
 
     const result = await sitemap();
 
@@ -91,7 +93,7 @@ describe('sitemap', () => {
     mockGetSortedPosts.mockReturnValue([]);
     mockGetSortedProducts.mockResolvedValue([]);
     mockGetPolicies.mockResolvedValue([
-      { id: 'privacy-policy', title: 'Privacy Policy', content: 'Content' },
+      { id: 'privacy-policy', app: 'Other', title: 'Privacy Policy', content: 'Content' },
     ]);
 
     const result = await sitemap();

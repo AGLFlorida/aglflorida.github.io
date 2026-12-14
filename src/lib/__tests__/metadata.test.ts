@@ -48,7 +48,7 @@ describe('metadata', () => {
       const images = Array.isArray(og?.images) ? og.images : [og?.images];
       const firstImage = images[0];
       const imageUrl = typeof firstImage === 'string' ? firstImage : firstImage?.url;
-      expect(imageUrl).toBe('https://example.com/siteicon.png');
+      expect(imageUrl).toBe('https://example.com/og.jpg');
     });
 
     it('should use article type when specified', () => {
@@ -86,7 +86,7 @@ describe('metadata', () => {
       const images = Array.isArray(og?.images) ? og.images : [og?.images];
       const firstImage = images[0];
       const imageUrl = typeof firstImage === 'string' ? firstImage : firstImage?.url;
-      expect(imageUrl).toBe('https://aglflorida.com/siteicon.png');
+      expect(imageUrl).toBe('https://aglflorida.com/og.jpg');
     });
   });
 
@@ -99,7 +99,7 @@ describe('metadata', () => {
       expect(twitter?.description).toBe('Test description');
       expect(twitter?.images).toBeDefined();
       const images = Array.isArray(twitter?.images) ? twitter.images : [twitter?.images];
-      expect(images[0]).toBe('https://example.com/siteicon.png');
+      expect(images[0]).toBe('https://example.com/og.jpg');
     });
 
     it('should use custom image when provided', () => {
@@ -116,7 +116,7 @@ describe('metadata', () => {
       delete process.env.NEXT_PUBLIC_BASE_URL;
       const twitter = generateTwitterMetadata('Test Title', 'Test description') as TwitterTestType;
       const images = Array.isArray(twitter?.images) ? twitter.images : [twitter?.images];
-      expect(images[0]).toBe('https://aglflorida.com/siteicon.png');
+      expect(images[0]).toBe('https://aglflorida.com/og.jpg');
     });
   });
 

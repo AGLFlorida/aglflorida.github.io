@@ -42,10 +42,7 @@ export default async function ProjectsPage() {
         <div className="w-full lg:w-2/3">
           <div className="space-y-6">
             {projects.map((project) => (
-              <div
-                key={project.id}
-                className="bg-white p-6 rounded-lg shadow border border-gray-100"
-              >
+              <div key={project.id} className="panel">
                 <h2 className="font-heading text-h2 font-semibold mb-2">
                   <Link href={`/projects/${project.id}`}>
                     {project.title} <IconLink className="h-5 w-5 inline" />
@@ -58,7 +55,7 @@ export default async function ProjectsPage() {
                   ))}
                   {/* <Link
                     href={`/projects/${project.id}`}
-                    className="text-blue-600 hover:text-blue-800"
+                    className="text-blue-600 hover:text-brand-dark"
                   >
                     Details {'\u2192'}
                   </Link> */}
@@ -68,13 +65,10 @@ export default async function ProjectsPage() {
           </div>
         </div>
         <aside className="w-full lg:w-1/3">
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100 sticky top-8">
+          <div className="panel sticky top-24">
             <h2 className="font-heading text-h3 font-semibold mb-4">Company Blog</h2>
             <p className="text-gray-600 mb-4">Ideas, updates, and practical tech from the team.</p>
-            <Link
-              href="/blog/page/1"
-              className="inline-block bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-700 hover:shadow-md transition-all text-center font-semibold w-full"
-            >
+            <Link href="/blog/page/1" className="btn w-full">
               Read the blog
             </Link>
           </div>

@@ -36,11 +36,16 @@ export const Breadcrumbs = () => {
   const pathname = usePathname();
   const mounted = useSyncExternalStore(subscribeToMounted, getClientSnapshot, getServerSnapshot);
 
+  // The home page has no trail to show
+  if (pathname === '/') {
+    return null;
+  }
+
   if (!mounted) {
     return (
       <nav aria-label="Breadcrumbs">
         <span className="text-sm">
-          <Link href="/" className="text-blue-800 hover:underline">
+          <Link href="/" className="text-brand hover:underline">
             Home
           </Link>
         </span>
@@ -49,11 +54,14 @@ export const Breadcrumbs = () => {
   }
 
   const crumbs = getCrumbs(pathname).map(({ segment, href }) => {
-    const label = decodeURIComponent(segment);
+    const label = decodeURIComponent(segment).replaceAll('-', ' ');
     return (
       <span key={href} className="text-sm">
         {' / '}
-        <Link href={href} className="text-blue-800 hover:underline">
+        <Link
+          href={href}
+          className="inline-block text-brand first-letter:uppercase hover:underline"
+        >
           {label}
         </Link>
       </span>
@@ -63,7 +71,7 @@ export const Breadcrumbs = () => {
   return (
     <nav aria-label="Breadcrumbs">
       <span className="text-sm">
-        <Link href="/" className="text-blue-800 hover:underline">
+        <Link href="/" className="text-brand hover:underline">
           Home
         </Link>
       </span>

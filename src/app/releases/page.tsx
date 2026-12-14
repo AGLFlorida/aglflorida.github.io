@@ -25,7 +25,7 @@ export default async function ReleasesPage() {
       </p>
       <div className="space-y-6">
         {releases.map((release) => (
-          <div key={release.id} className="bg-white p-6 rounded-lg shadow border border-gray-100">
+          <div key={release.id} className="panel">
             <h2 className="font-heading text-h2 font-semibold mb-2">
               <Link href={`/releases/${release.id}`}>
                 {release.title} <IconLink className="h-5 w-5 inline" />

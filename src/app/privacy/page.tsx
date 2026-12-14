@@ -16,12 +16,12 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-6xl mx-auto py-8">
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,11rem)_1fr] gap-8">
-        <aside className="md:sticky md:top-4 md:self-start">
+        <aside className="md:sticky md:top-24 md:self-start">
           <SiteInfoNav currentPath="/privacy" />
         </aside>
         <div className="min-w-0">
           <h1 className="font-heading text-h1 font-bold mb-8">Privacy Policy</h1>
-          <div className="bg-white p-6 rounded-lg shadow border border-gray-100 prose max-w-none">
+          <div className="panel prose max-w-none">
             <h2>Overview</h2>
             <p>
               This privacy policy describes how aglflorida.com (&quot;the Site&quot;) handles
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
               refer to{' '}
               <a
                 href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement"
-                className="text-blue-800 hover:text-blue-900"
+                className="text-brand hover:text-brand-dark"
               >
                 GitHub&apos;s Privacy Statement
               </a>{' '}

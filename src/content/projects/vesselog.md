@@ -1,5 +1,5 @@
 ---
-title: "Mobile App Project: Vesselog"
+title: "VesseLog"
 date: "2026-9-01"
 description: "VesseLog: Your Boatman's AI Assistant."
 features:

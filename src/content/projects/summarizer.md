@@ -1,12 +1,12 @@
 ---
-title: "CLI/LLM Project: Summarizer"
+title: "Summarizer"
 date: "2025-06-27"
 description: "Local LLM Git Commit Summarizer"
 technologies:
   - "Shell"
   - "Javascript"
 links:
-  - text: "Github"
+  - text: "GitHub"
     url: "https://github.com/AGLFlorida/summarizer"
 applicationCategory: "GenAI utilility"
 operatingSystem: "MacOS"
